@@ -1,0 +1,8 @@
+{
+  "name": "be.michielhuygen.flexcore",
+  "displayName": "FlexCore",
+  "version": "0.1.0",
+  "unity": "6000.0",
+  "description": "Core shared code for the flex projects. Consumed by git tag; switch to a local checkout with tools/flexcore-link.ps1 in the flexcore repo.",
+  "dependencies": {}
+}
