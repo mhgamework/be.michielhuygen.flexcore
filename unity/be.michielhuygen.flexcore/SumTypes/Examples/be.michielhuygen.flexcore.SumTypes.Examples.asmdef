@@ -1,0 +1,36 @@
+{
+    "name": "be.michielhuygen.flexcore.SumTypes.Examples",
+    "rootNamespace": "FlexCore.SumTypes.Examples",
+    "references": [
+        "be.michielhuygen.flexcore.SumTypes",
+        "be.michielhuygen.FlexSourceGenerators",
+        "Unity.Burst",
+        "Unity.Collections",
+        "Unity.Mathematics"
+    ],
+    "includePlatforms": [
+        "Editor"
+    ],
+    "excludePlatforms": [],
+    "allowUnsafeCode": true,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [
+        "FLEXCORE_HAS_COLLECTIONS",
+        "FLEXCORE_HAS_BURST"
+    ],
+    "versionDefines": [
+        {
+            "name": "com.unity.collections",
+            "expression": "2.0.0",
+            "define": "FLEXCORE_HAS_COLLECTIONS"
+        },
+        {
+            "name": "com.unity.burst",
+            "expression": "1.8.0",
+            "define": "FLEXCORE_HAS_BURST"
+        }
+    ],
+    "noEngineReferences": false
+}

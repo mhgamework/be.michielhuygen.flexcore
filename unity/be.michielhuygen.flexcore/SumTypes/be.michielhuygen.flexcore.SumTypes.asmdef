@@ -1,0 +1,16 @@
+{
+    "name": "be.michielhuygen.flexcore.SumTypes",
+    "rootNamespace": "FlexCore.SumTypes",
+    "references": [],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "FlexGenerators.Contracts.dll"
+    ],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

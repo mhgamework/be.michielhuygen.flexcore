@@ -4,6 +4,7 @@ Core shared library for flex related projects, for now a catch all monorepo/mult
 ## Layout
 ```
 unity/<package>/   one folder per Unity (UPM) package: package.json, asmdefs, .meta files committed
+  be.michielhuygen.flexcore/             source package (SumTypes rule assembly)
   be.michielhuygen.flexcore.generators/  prebuilt Roslyn generator/analyzer DLLs only
 dotnet/            pure .NET projects. Unity never sees these.
   FlexSourceGenerators/   generator + analyzer source (FlexSourceGenerators.sln)
@@ -17,6 +18,12 @@ The generator source lives in `dotnet/FlexSourceGenerators`, its DLLs in the sep
 - Hot Reload's CodePatcherCLI keeps the generator DLLs open: stop Hot Reload before publishing.
 - Known: `SourceRuleGeneratorTests.Runs_GeneratorRule_From_Target_Source` and `Attribute_Fields_Are_Visible_To_Rules` already failed before the move.
 
+### Shared SourceRules (rule assemblies)
+A SourceRule (`[GeneratorRule] IGenRule`) in an assembly's own source runs on that assembly. To share rules, put them in their own asmdef (`noEngineReferences`, precompiled reference `FlexGenerators.Contracts.dll` only) and reference that asmdef: `SourceRuleGenerator` also runs the rules of every referenced assembly, loaded from bytes, so editing a rule is a normal recompile (no DLL publish, no editor restart). A rule runs on every assembly that references it, so it generates only for types from source (`ITypeInfo.IsFromSource`) and reads the rest. A failing rule reports warning `FLEXSR000` (source rules) or `FLEXSR001` (referenced rules) instead of vanishing.
+
+### Sum types (`unity/be.michielhuygen.flexcore/SumTypes`)
+Rule assembly `be.michielhuygen.flexcore.SumTypes`: `[SumTypeUnion]` / `[SumTypeCollectPartials]` sum types, `[SumDispatch]` / `[SumSwitchTemplate]` dispatch, `[SumExpandFieldsWIP]` / `[SumExpandVariantsWIP]` / `[SumExpandVariantsToAssemblyWIP]` expands, `SumDeriveWIP` recipes. To use it, an asmdef references `be.michielhuygen.flexcore.SumTypes` and `be.michielhuygen.FlexSourceGenerators`. Examples: `SumTypes/Examples` (Editor-only, compiled only when Collections and Burst are present), each file with a static `Example()`.
+
 Unity rules that keep the .NET side out of the games:
 - A game imports only the `?path=` folder of its git dependency, so nothing outside `unity/<package>/` reaches Unity.
 - Inside a package, Unity ignores folders ending in `~` (e.g. `Source~`) or starting with `.`.
@@ -27,6 +34,7 @@ Unity rules that keep the .NET side out of the games:
 ## Using it from a game
 Pin a release tag in the game's `Packages/manifest.json`:
 ```
+"be.michielhuygen.flexcore": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore#vX.Y.Z",
 "be.michielhuygen.flexcore.generators": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore.generators#vX.Y.Z"
 ```
 Unity fetches it with the `git` on PATH, so the machine's SSH key needs read access to this repo (CI agents too).

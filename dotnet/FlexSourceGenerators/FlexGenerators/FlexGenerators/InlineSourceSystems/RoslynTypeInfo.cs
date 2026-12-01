@@ -129,6 +129,8 @@ internal sealed class RoslynTypeInfo : ITypeInfo
 
     public bool IsUnmanagedType => _symbol.IsUnmanagedType;
 
+    public bool IsFromSource => _symbol.Locations.Any(l => l.IsInSource);
+
     public IEnumerable<IFieldInfo> GetFields()
     {
         return _symbol.GetMembers()
