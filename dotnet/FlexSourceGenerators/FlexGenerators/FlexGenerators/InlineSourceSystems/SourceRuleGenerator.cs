@@ -326,6 +326,56 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
             return;
         }
 
+        // The rule texts rarely change between compiles: reuse the compiled rule assembly while they are the same.
+        var key = RuleSetKey(texts, parseOptions);
+        Assembly asm;
+        lock (CompiledRuleAssemblies)
+        {
+            if (CompiledRuleAssemblies.TryGetValue(key, out var cached))
+            {
+                DebugLog(spc, "Rule assembly cache hit", DiagnosticSeverity.Info);
+                CompiledRuleOrder.Remove(key);
+                CompiledRuleOrder.AddLast(key);
+                asm = cached.Assembly;
+            }
+            else
+            {
+                var compiled = CompileRuleAssembly(spc, texts, parseOptions);
+                CompiledRuleAssemblies[key] = compiled;
+                CompiledRuleOrder.AddLast(key);
+                asm = compiled.Assembly;
+                // Least recently used out: an edited rule set leaves its old assembly behind once.
+                while (CompiledRuleOrder.Count > MaxCompiledRuleAssemblies)
+                {
+                    var oldest = CompiledRuleOrder.First!.Value;
+                    CompiledRuleOrder.RemoveFirst();
+                    CompiledRuleAssemblies[oldest].Context.Unload();
+                    CompiledRuleAssemblies.Remove(oldest);
+                }
+            }
+        }
+
+        RunRuleTypes(spc, compilation, asm);
+        DebugLog(spc, "=== CompileAndExecute: Complete ===", DiagnosticSeverity.Info);
+    }
+
+    // Compiled source-rule assemblies by rule set (language version + rule texts), least recently used first.
+    private const int MaxCompiledRuleAssemblies = 16;
+    private static readonly Dictionary<string, (RuleAssemblyLoadContext Context, Assembly Assembly)> CompiledRuleAssemblies = new();
+    private static readonly LinkedList<string> CompiledRuleOrder = new();
+
+    /// <summary>A hash of the language version and the rule texts in a fixed order: same key, same rule assembly.</summary>
+    private static string RuleSetKey(List<string> texts, CSharpParseOptions parseOptions)
+    {
+        using var sha = System.Security.Cryptography.SHA256.Create();
+        var all = parseOptions.LanguageVersion + "\0" + string.Join("\0", texts.OrderBy(t => t, StringComparer.Ordinal));
+        return Convert.ToBase64String(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(all)));
+    }
+
+    /// <summary>Compiles the rule texts in memory and loads them into their own collectible load context.</summary>
+    private static (RuleAssemblyLoadContext Context, Assembly Assembly) CompileRuleAssembly(
+        SourceProductionContext spc, List<string> texts, CSharpParseOptions parseOptions)
+    {
         var ruleTrees = texts.Select(t => CSharpSyntaxTree.ParseText(t, parseOptions));
 
         var refs = new List<MetadataReference>
@@ -393,9 +443,7 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         DebugLog(spc, "Loading assembly from stream...", DiagnosticSeverity.Info);
         var asm = alc.LoadFromStream(pe);
         DebugLog(spc, $"Assembly loaded: {asm.FullName}", DiagnosticSeverity.Info);
-
-        RunRuleTypes(spc, compilation, asm);
-        DebugLog(spc, "=== CompileAndExecute: Complete ===", DiagnosticSeverity.Info);
+        return (alc, asm);
     }
 
     /// <summary>Runs every non-abstract [GeneratorRule] IGenRule type of a loaded rule assembly on the compilation.</summary>
