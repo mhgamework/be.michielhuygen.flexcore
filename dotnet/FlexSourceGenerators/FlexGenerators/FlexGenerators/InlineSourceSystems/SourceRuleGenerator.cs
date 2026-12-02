@@ -149,17 +149,21 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
                 if (SymbolEqualityComparer.Default.Equals(rule.ContainingAssembly, compilation.Assembly))
                     throw new InvalidOperationException("it is declared in this assembly, where it already runs as a source rule; name only rules from referenced assemblies");
 
-                var reference = compilation.References.OfType<PortableExecutableReference>()
+                var reference = compilation.References
                     .FirstOrDefault(r => SymbolEqualityComparer.Default.Equals(compilation.GetAssemblyOrModuleSymbol(r), rule.ContainingAssembly));
-                if (reference?.FilePath == null)
-                    throw new InvalidOperationException($"no file for its assembly {rule.ContainingAssembly.Name}");
-
-                var path = ImplementationPath(reference.FilePath);
-                var type = LoadReferenced(path).GetType(MetadataName(rule), throwOnError: true)!;
+                // Unity's Bee passes built files; Hot Reload compiles the solution in a Roslyn workspace, where a project
+                // reference is the referenced project's compilation.
+                var (assembly, from) = reference switch
+                {
+                    PortableExecutableReference { FilePath: { } file } => (LoadReferenced(ImplementationPath(file)), ImplementationPath(file)),
+                    CompilationReference c => (LoadCompiled(c.Compilation), "compilation " + c.Compilation.AssemblyName),
+                    _ => throw new InvalidOperationException($"no file or compilation for its assembly {rule.ContainingAssembly.Name}")
+                };
+                var type = assembly.GetType(MetadataName(rule), throwOnError: true)!;
                 if (!typeof(IGenRule).IsAssignableFrom(type) || !type.IsDefined(typeof(GeneratorRuleAttribute), inherit: false))
                     throw new InvalidOperationException("it is not a [GeneratorRule] IGenRule");
 
-                DebugLog(spc, $"Named rule: {name} from {path}", DiagnosticSeverity.Info);
+                DebugLog(spc, $"Named rule: {name} from {from}", DiagnosticSeverity.Info);
                 genContext ??= new RoslynGenContext(spc, compilation);
                 ((IGenRule)Activator.CreateInstance(type)!).Run(genContext);
             }
@@ -213,6 +217,31 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         }
 #pragma warning restore RS1035
     }
+
+    /// <summary>
+    /// A referenced project's compilation, emitted in memory once per compilation object: a workspace reuses the object
+    /// while that project is unchanged. The entry, and with it the collectible load context, goes when the compilation does.
+    /// </summary>
+    private static Assembly LoadCompiled(Compilation referenced)
+    {
+        lock (CompiledReferences)
+        {
+            if (CompiledReferences.TryGetValue(referenced, out var cached)) return cached;
+
+            using var pe = new MemoryStream();
+            var emit = referenced.Emit(pe);
+            if (!emit.Success)
+                throw new InvalidOperationException($"its assembly {referenced.AssemblyName} does not compile: " +
+                    string.Join("; ", emit.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error).Take(5)));
+            pe.Position = 0;
+            var context = new RuleAssemblyLoadContext(typeof(IGenRule).Assembly, typeof(FlexGenerators.PluginRules.RoslynGenContext).Assembly);
+            var assembly = context.LoadFromStream(pe);
+            CompiledReferences.Add(referenced, assembly);
+            return assembly;
+        }
+    }
+
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<Compilation, Assembly> CompiledReferences = new();
 
     // private static IncrementalValueProvider<ImmutableArray<string>> getRulesFilesPTComplicado(IncrementalGeneratorInitializationContext context)
     // {
@@ -340,7 +369,7 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
             }
             else
             {
-                var compiled = CompileRuleAssembly(spc, texts, parseOptions);
+                var compiled = CompileRuleAssembly(spc, compilation, texts, parseOptions);
                 CompiledRuleAssemblies[key] = compiled;
                 CompiledRuleOrder.AddLast(key);
                 asm = compiled.Assembly;
@@ -372,47 +401,43 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         return Convert.ToBase64String(sha.ComputeHash(System.Text.Encoding.UTF8.GetBytes(all)));
     }
 
-    /// <summary>Compiles the rule texts in memory and loads them into their own collectible load context.</summary>
-    private static (RuleAssemblyLoadContext Context, Assembly Assembly) CompileRuleAssembly(
-        SourceProductionContext spc, List<string> texts, CSharpParseOptions parseOptions)
+    /// <summary>
+    /// The references source rules compile against: the BCL and FlexGenerators.Contracts, taken from the compilation being
+    /// built, never from this process. Hot Reload's compiler is a single-file app: its runtime assemblies have no file
+    /// (Assembly.Location is empty), so references built from this process's locations throw there.
+    /// </summary>
+    internal static List<MetadataReference> RuleReferences(Compilation compilation)
     {
-        var ruleTrees = texts.Select(t => CSharpSyntaxTree.ParseText(t, parseOptions));
-
-        var refs = new List<MetadataReference>
+        var contractsName = typeof(IGenRule).Assembly.GetName().Name;
+        var refs = new List<MetadataReference>();
+        var hasContracts = false;
+        foreach (var reference in compilation.References)
         {
-            MetadataReference.CreateFromFile(typeof(object).Assembly.Location),
-            MetadataReference.CreateFromFile(typeof(Attribute).Assembly.Location),
-            MetadataReference.CreateFromFile(typeof(Enumerable).Assembly.Location),
-            MetadataReference.CreateFromFile(typeof(List<>).Assembly.Location),
-            MetadataReference.CreateFromFile(typeof(ArrayList).Assembly.Location)
-        };
-
-
-        var tpa = (string?)AppContext.GetData("TRUSTED_PLATFORM_ASSEMBLIES");
-        if (!string.IsNullOrEmpty(tpa))
-        {
-            foreach (var path in tpa.Split(new[] { Path.PathSeparator }, StringSplitOptions.RemoveEmptyEntries))
-            {
-                var fileName = Path.GetFileNameWithoutExtension(path);
-                if (string.Equals(fileName, "System.Runtime", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(fileName, "netstandard", StringComparison.OrdinalIgnoreCase) ||
-                    string.Equals(fileName, "System.Collections", StringComparison.OrdinalIgnoreCase)
-                    )
-                {
-#pragma warning disable RS1035
-                    refs.Add(MetadataReference.CreateFromFile(path));
-#pragma warning restore RS1035
-                }
-            }
+            if (compilation.GetAssemblyOrModuleSymbol(reference) is not IAssemblySymbol assembly)
+                continue;
+            var name = assembly.Identity.Name;
+            var isContracts = string.Equals(name, contractsName, StringComparison.OrdinalIgnoreCase);
+            hasContracts |= isContracts;
+            if (isContracts || IsBclAssembly(name))
+                refs.Add(reference);
         }
 
+        if (!hasContracts)
+            throw new InvalidOperationException($"The compilation does not reference {contractsName}, which source rules compile against");
+        return refs;
+    }
 
+    private static bool IsBclAssembly(string name) =>
+        name is "mscorlib" or "netstandard" or "System" or "System.Private.CoreLib" ||
+        name.StartsWith("System.", StringComparison.Ordinal);
+
+    /// <summary>Compiles the rule texts in memory and loads them into their own collectible load context.</summary>
+    private static (RuleAssemblyLoadContext Context, Assembly Assembly) CompileRuleAssembly(
+        SourceProductionContext spc, Compilation compilation, List<string> texts, CSharpParseOptions parseOptions)
+    {
+        var ruleTrees = texts.Select(t => CSharpSyntaxTree.ParseText(t, parseOptions));
+        var refs = RuleReferences(compilation);
         var contractsAsm = typeof(IGenRule).Assembly;
-        if (string.IsNullOrEmpty(contractsAsm.Location))
-            throw new InvalidOperationException("Contracts assembly has no location");
-
-        DebugLog(spc, $"Contracts assembly: {contractsAsm.Location}", DiagnosticSeverity.Info);
-        refs.Add(MetadataReference.CreateFromFile(contractsAsm.Location));
 
         DebugLog(spc, $"Creating compilation with {refs.Count} references", DiagnosticSeverity.Info);
         var ruleCompilation = CSharpCompilation.Create(
