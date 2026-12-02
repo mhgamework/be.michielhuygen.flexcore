@@ -16,6 +16,7 @@ The generator source lives in `dotnet/FlexSourceGenerators`, its DLLs in the sep
 - Generators run only on assemblies that reference the `be.michielhuygen.FlexSourceGenerators` asmdef (`RunOnlyOnAssembliesWithReference`). A game that doesn't reference it is unaffected.
 - The asmdef name and every `.meta` GUID are the ones Darkie used, so existing asmdef references keep working.
 - Hot Reload's CodePatcherCLI keeps the generator DLLs open: stop Hot Reload before publishing.
+- Hot Reload runs the generators itself, in a single-file exe where the runtime's assemblies have no file (`Assembly.Location` is empty). Generators never build references from their own process's paths; source rules compile against the BCL and Contracts references of the assembly being compiled.
 - Known: `SourceRuleGeneratorTests.Runs_GeneratorRule_From_Target_Source` and `Attribute_Fields_Are_Visible_To_Rules` already failed before the move.
 
 ### Shared SourceRules (rule assemblies)
@@ -23,7 +24,7 @@ A SourceRule (`[GeneratorRule] IGenRule`) in an assembly's own source runs on th
 ```
 [assembly: UseGeneratorRules(typeof(SumTypeRule), typeof(SumExpandRule))]
 ```
-Only the named types run, and only their assemblies are loaded (from bytes, reloaded when the file changes, so editing a rule is a normal recompile). Referencing a rule assembly alone runs nothing. A rule runs on every assembly that names it, so it generates only for types from source (`ITypeInfo.IsFromSource`) and reads the rest. A named rule that can't load or run is error `FLEXSR001`; a failing source rule is warning `FLEXSR000`. Source rules are compiled in memory once per rule set (hash of the rule texts) and reused while the texts are unchanged.
+Only the named types run, and only their assemblies are loaded (from bytes, reloaded when the file changes, so editing a rule is a normal recompile; under Hot Reload a rule assembly is a project reference without a file, and its compilation is emitted in memory). Referencing a rule assembly alone runs nothing. A rule runs on every assembly that names it, so it generates only for types from source (`ITypeInfo.IsFromSource`) and reads the rest. A named rule that can't load or run is error `FLEXSR001`; a failing source rule is warning `FLEXSR000`. Source rules are compiled in memory once per rule set (hash of the rule texts) and reused while the texts are unchanged.
 
 ### Sum types (`unity/be.michielhuygen.flexcore/SumTypes`)
 Rule assembly `be.michielhuygen.flexcore.SumTypes`: `[SumTypeUnion]` / `[SumTypeCollectPartials]` sum types, `[SumDispatch]` / `[SumSwitchTemplate]` dispatch, `[SumExpandFieldsWIP]` / `[SumExpandVariantsWIP]` / `[SumExpandVariantsToAssemblyWIP]` expands, `SumDeriveWIP` recipes. To use it, an asmdef references `be.michielhuygen.flexcore.SumTypes` and `be.michielhuygen.FlexSourceGenerators` and names the rules with `[assembly: UseGeneratorRules(typeof(SumTypeRule), typeof(SumExpandRule))]`. Examples: `SumTypes/Examples` (Editor-only, compiled only when Collections and Burst are present), each file with a static `Example()`.

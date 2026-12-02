@@ -50,6 +50,15 @@ namespace Rules
         Assert.Equal(new[] { "Mine.Marked.g.cs" }, hints);
     }
 
+    /// <summary>Hot Reload compiles in a Roslyn workspace: the rule assembly is a project reference, a compilation, no file.</summary>
+    [Fact]
+    public void Runs_Named_Rules_From_A_Referenced_Compilation()
+    {
+        var hints = Run("[assembly: FlexGenerators.Contracts.UseGeneratorRules(typeof(Rules.MarkedRule))]\nnamespace App { [Rules.Marked] public partial class Mine { } }", out var errors, rulesAsCompilation: true);
+        Assert.Empty(errors);
+        Assert.Equal(new[] { "Mine.Marked.g.cs" }, hints);
+    }
+
     [Fact]
     public void Referencing_A_Rule_Assembly_Alone_Runs_Nothing()
     {
@@ -67,7 +76,7 @@ namespace Rules
     }
 
     /// <summary>Builds the rule assembly and an upstream assembly with a [Marked] type to disk, then runs the generator on the target.</summary>
-    static string[] Run(string targetSource, out Diagnostic[] errors)
+    static string[] Run(string targetSource, out Diagnostic[] errors, bool rulesAsCompilation = false)
     {
         var dir = Path.Combine(Path.GetTempPath(), "flexgen-referenced-rules-" + Guid.NewGuid().ToString("N"));
         Directory.CreateDirectory(dir);
@@ -76,9 +85,10 @@ namespace Rules
             var contracts = MetadataReference.CreateFromFile(typeof(FlexGenerators.Contracts.IGenRule).Assembly.Location);
 
             var rulesPath = Path.Combine(dir, "Rules.dll");
-            var emit = GeneratorTestHelpers.CreateCompilation(RuleSource, "Rules").AddReferences(contracts).Emit(rulesPath);
+            var rulesCompilation = GeneratorTestHelpers.CreateCompilation(RuleSource, "Rules").AddReferences(contracts);
+            var emit = rulesCompilation.Emit(rulesPath);
             Assert.True(emit.Success, string.Join("\n", emit.Diagnostics));
-            var rules = MetadataReference.CreateFromFile(rulesPath);
+            MetadataReference rules = rulesAsCompilation ? rulesCompilation.ToMetadataReference() : MetadataReference.CreateFromFile(rulesPath);
 
             // Upstream: a marked type in an assembly the target references; the rule must not generate for it.
             var upstreamPath = Path.Combine(dir, "Upstream.dll");

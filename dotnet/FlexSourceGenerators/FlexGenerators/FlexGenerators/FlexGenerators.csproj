@@ -35,6 +35,10 @@
         <ProjectReference Include="..\FlexGenerators.Contracts\FlexGenerators.Contracts.csproj"/>
     </ItemGroup>
 
+    <ItemGroup>
+        <InternalsVisibleTo Include="FlexGenerators.Tests"/>
+    </ItemGroup>
+
     <!-- Contracts are compiled into this assembly for minimal POC -->
 
     <!-- ======== copy DLL & PDB after "dotnet publish" ========-->
