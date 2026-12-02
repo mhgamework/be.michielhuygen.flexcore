@@ -22,7 +22,7 @@ A SourceRule (`[GeneratorRule] IGenRule`) in an assembly's own source runs on th
 ```
 [assembly: UseGeneratorRules(typeof(MyRule), typeof(MyOtherRule))]
 ```
-Only the named types run, and only their assemblies are loaded (from bytes, reloaded when the file changes, so editing a rule is a normal recompile). Referencing a rule assembly alone runs nothing. A rule runs on every assembly that names it, so it generates only for types from source (`ITypeInfo.IsFromSource`) and reads the rest. A named rule that can't load or run is error `FLEXSR001`; a failing source rule is warning `FLEXSR000`.
+Only the named types run, and only their assemblies are loaded (from bytes, reloaded when the file changes, so editing a rule is a normal recompile). Referencing a rule assembly alone runs nothing. A rule runs on every assembly that names it, so it generates only for types from source (`ITypeInfo.IsFromSource`) and reads the rest. A named rule that can't load or run is error `FLEXSR001`; a failing source rule is warning `FLEXSR000`. Source rules are compiled in memory once per rule set (hash of the rule texts) and reused while the texts are unchanged.
 
 Unity rules that keep the .NET side out of the games:
 - A game imports only the `?path=` folder of its git dependency, so nothing outside `unity/<package>/` reaches Unity.
