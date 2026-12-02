@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Collections.Immutable;
@@ -8,6 +8,7 @@ using System.Linq;
 using System.Reflection;
 using System.Runtime.Loader;
 using FlexGenerators.Contracts;
+using FlexGenerators.PluginRules;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -81,9 +82,8 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
             DebugLog(spc, $"Syntax trees: {compilation.SyntaxTrees.Count()}", DiagnosticSeverity.Info);
             DebugLog(spc, $"Rule files found: {files.Length}", DiagnosticSeverity.Info);
 
-            // Rules from referenced assemblies: a rule assembly (e.g. a package asmdef referencing the contracts) is shared
-            // by referencing it, its rules run on every assembly that does.
-            RunReferencedRules(spc, compilation);
+            // Rules from referenced assemblies, only the ones this assembly names: [assembly: UseGeneratorRules(typeof(X))].
+            RunNamedRules(spc, compilation);
 
             if (files.IsDefaultOrEmpty)
             {
@@ -107,12 +107,13 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         });
     }
 
-    /// <summary>A failing rule must not disappear: one warning with the exception, the other rules still run.</summary>
-    private static void ReportFailure(SourceProductionContext spc, string id, string what, Exception ex)
+    /// <summary>A failing rule must not disappear: one diagnostic with the exception, the other rules still run.</summary>
+    private static void ReportFailure(SourceProductionContext spc, string id, string what, Exception ex,
+        DiagnosticSeverity severity = DiagnosticSeverity.Warning)
     {
         if (ex is TargetInvocationException { InnerException: not null } tie) ex = tie.InnerException;
         var descriptor = new DiagnosticDescriptor(id, "Source rule failed", "{0} failed: {1}", "FlexGenerators.SourceRules",
-            DiagnosticSeverity.Warning, isEnabledByDefault: true);
+            severity, isEnabledByDefault: true);
         spc.ReportDiagnostic(Diagnostic.Create(descriptor, Location.None, what, $"{ex.GetType().Name}: {ex.Message}"));
     }
 
@@ -121,41 +122,61 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>
-    /// Runs the [GeneratorRule] types of every referenced assembly that holds one. Only assemblies that reference the
-    /// contracts can, so the others cost one check each.
+    /// Runs the rules this assembly names in [assembly: UseGeneratorRules(typeof(...))]. Only the named types run and only
+    /// their assemblies are loaded; nothing else among the references is looked at.
     /// </summary>
-    private static void RunReferencedRules(SourceProductionContext spc, Compilation compilation)
+    private static void RunNamedRules(SourceProductionContext spc, Compilation compilation)
     {
-        var contractsName = typeof(IGenRule).Assembly.GetName().Name;
-        foreach (var reference in compilation.References.OfType<PortableExecutableReference>())
-        {
-            if (string.IsNullOrEmpty(reference.FilePath)) continue;
-            if (compilation.GetAssemblyOrModuleSymbol(reference) is not IAssemblySymbol assembly) continue;
-            if (string.Equals(assembly.Name, contractsName, StringComparison.OrdinalIgnoreCase)) continue;
-            if (!assembly.Modules.Any(m => m.ReferencedAssemblies.Any(r => string.Equals(r.Name, contractsName, StringComparison.OrdinalIgnoreCase)))) continue;
-            if (!HasGeneratorRule(assembly.GlobalNamespace)) continue;
+        var named = compilation.Assembly.GetAttributes()
+            .Where(a => a.AttributeClass?.ToDisplayString() == "FlexGenerators.Contracts.UseGeneratorRulesAttribute")
+            .SelectMany(a => a.ConstructorArguments.Length == 1 && a.ConstructorArguments[0].Kind == TypedConstantKind.Array
+                ? a.ConstructorArguments[0].Values
+                : ImmutableArray<TypedConstant>.Empty)
+            .Select(v => v.Value as INamedTypeSymbol)
+            .Where(t => t != null)
+            .Distinct(SymbolEqualityComparer.Default)
+            .Cast<INamedTypeSymbol>()
+            .ToList();
+        if (named.Count == 0) return;
 
+        RoslynGenContext? genContext = null;
+        foreach (var rule in named)
+        {
+            var name = rule.ToDisplayString();
             try
             {
-                var path = ImplementationPath(reference.FilePath!);
-                DebugLog(spc, $"Referenced rule assembly: {assembly.Name} from {path}", DiagnosticSeverity.Info);
-                RunRuleTypes(spc, compilation, LoadReferenced(path));
+                // A rule in this assembly's own source already runs as a source rule.
+                if (SymbolEqualityComparer.Default.Equals(rule.ContainingAssembly, compilation.Assembly))
+                    throw new InvalidOperationException("it is declared in this assembly, where it already runs as a source rule; name only rules from referenced assemblies");
+
+                var reference = compilation.References.OfType<PortableExecutableReference>()
+                    .FirstOrDefault(r => SymbolEqualityComparer.Default.Equals(compilation.GetAssemblyOrModuleSymbol(r), rule.ContainingAssembly));
+                if (reference?.FilePath == null)
+                    throw new InvalidOperationException($"no file for its assembly {rule.ContainingAssembly.Name}");
+
+                var path = ImplementationPath(reference.FilePath);
+                var type = LoadReferenced(path).GetType(MetadataName(rule), throwOnError: true)!;
+                if (!typeof(IGenRule).IsAssignableFrom(type) || !type.IsDefined(typeof(GeneratorRuleAttribute), inherit: false))
+                    throw new InvalidOperationException("it is not a [GeneratorRule] IGenRule");
+
+                DebugLog(spc, $"Named rule: {name} from {path}", DiagnosticSeverity.Info);
+                genContext ??= new RoslynGenContext(spc, compilation);
+                ((IGenRule)Activator.CreateInstance(type)!).Run(genContext);
             }
             catch (Exception ex)
             {
-                ReportFailure(spc, "FLEXSR001", $"rules of referenced assembly {assembly.Name} ({reference.FilePath})", ex);
+                // Named on purpose, so a rule that can't run fails the build.
+                ReportFailure(spc, "FLEXSR001", $"rule {name} named in UseGeneratorRules", ex, DiagnosticSeverity.Error);
             }
         }
     }
 
-    private static bool HasGeneratorRule(INamespaceSymbol ns)
+    /// <summary>The reflection name: Namespace.Outer+Inner`1.</summary>
+    private static string MetadataName(INamedTypeSymbol type)
     {
-        foreach (var type in ns.GetTypeMembers())
-            if (type.GetAttributes().Any(a => a.AttributeClass?.ToDisplayString() == "FlexGenerators.Contracts.GeneratorRuleAttribute"))
-                return true;
-        foreach (var child in ns.GetNamespaceMembers())
-            if (HasGeneratorRule(child)) return true;
-        return false;
+        var name = type.MetadataName;
+        for (var c = type.ContainingType; c != null; c = c.ContainingType) name = c.MetadataName + "+" + name;
+        return type.ContainingNamespace is { IsGlobalNamespace: false } ns ? ns.ToDisplayString() + "." + name : name;
     }
 
     /// <summary>

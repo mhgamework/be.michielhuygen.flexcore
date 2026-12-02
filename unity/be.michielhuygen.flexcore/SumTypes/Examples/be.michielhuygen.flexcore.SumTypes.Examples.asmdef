@@ -13,8 +13,10 @@
     ],
     "excludePlatforms": [],
     "allowUnsafeCode": true,
-    "overrideReferences": false,
-    "precompiledReferences": [],
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "FlexGenerators.Contracts.dll"
+    ],
     "autoReferenced": false,
     "defineConstraints": [
         "FLEXCORE_HAS_COLLECTIONS",
