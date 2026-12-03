@@ -197,8 +197,9 @@ namespace Rts2.Bootstrap
         // Explicit layout: the members overlap, so the flat proxy below would convert every member from the active member's bytes (a float read
         // as an entity handle, ...): never deterministic across clients. Only a declared discriminated union is supported, see tryAddDiscriminatedUnionProxy
         var isExplicitLayout = hasExplicitLayout(t);
-        if (hasChecksumOption(t, "IsDiscriminatedUnion"))
-            return tryAddDiscriminatedUnionProxy(context, t, isExplicitLayout, outHasDeterministicProxy);
+        var isSumTypeUnion = t.HasAttribute("SumTypeUnionAttribute");
+        if (isSumTypeUnion || hasChecksumOption(t, "IsDiscriminatedUnion"))
+            return tryAddDiscriminatedUnionProxy(context, t, isExplicitLayout, isSumTypeUnion, outHasDeterministicProxy);
         if (isExplicitLayout)
             context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS007",
                 $"{t.Name} has [StructLayout(LayoutKind.Explicit)] and is checksummed: overlapping members reinterpret each other's bytes, a deterministic proxy of it can never be right. Mark it [EcsChecksumOptions(IsDiscriminatedUnion = true)] (one public enum discriminator field, members named after its values), or make the field holding it [NetworkIgnored], or UseRaw when it holds no entity handles",
@@ -400,37 +401,59 @@ public struct {t.Name}Deterministic
     /// (AbilityStep: Types.Sleep and the field Sleep). The proxy is an explicit layout union too: the discriminator at 0, every member's
     /// deterministic form at UnionMemberOffset, and From converts only the active member (switch on the discriminator). The rest of the proxy stays
     /// the zero bytes of its initialization, so the hashed bytes are a pure function of the active member on every client.
+    /// A [SumTypeUnion] (FlexCore SumTypes) is such a union without the option: SumTypeRule generates the discriminator, Types Type at offset 0 with
+    /// one value per field named after it. Generators never see each other's output, so here that discriminator is implied and every field is a member.
     /// Returns true when the proxy was generated (it always is for a union: the switch itself is the mapping)
     /// </summary>
-    private bool tryAddDiscriminatedUnionProxy(IGenContext context, ITypeInfo t, bool isExplicitLayout, HashSet<string> outHasDeterministicProxy)
+    private bool tryAddDiscriminatedUnionProxy(IGenContext context, ITypeInfo t, bool isExplicitLayout, bool isSumTypeUnion, HashSet<string> outHasDeterministicProxy)
     {
         if (!isExplicitLayout)
         {
-            context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS008", $"[EcsChecksumOptions(IsDiscriminatedUnion = true)] on {t.Name} needs [StructLayout(LayoutKind.Explicit)]: a sequential struct is not a union, drop the option", t);
+            context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS008", isSumTypeUnion
+                ? $"[SumTypeUnion] {t.Name} is checksummed as a discriminated union and needs [StructLayout(LayoutKind.Explicit)]"
+                : $"[EcsChecksumOptions(IsDiscriminatedUnion = true)] on {t.Name} needs [StructLayout(LayoutKind.Explicit)]: a sequential struct is not a union, drop the option", t);
             return false;
         }
 
-        var publicFields = t.GetFields().Where(f => !f.IsStatic && f.Accessibility == Accessibility.Public).ToList();
-        var discriminators = publicFields.Where(f => f.Type.Kind == TypeKind.Enum).ToList();
-        if (discriminators.Count != 1)
+        string discriminatorName;
+        string discriminatorType;
+        HashSet<string> enumValueNames;
+        List<IFieldInfo> members;
+        if (isSumTypeUnion)
         {
-            context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS009", $"[EcsChecksumOptions(IsDiscriminatedUnion = true)] on {t.Name} needs exactly one public enum field as the discriminator, found {discriminators.Count}", t);
-            return false;
+            // Every instance field is a variant (SumTypeRule reports any other), so one the proxy cannot read would drop out of the checksum silently
+            var instanceFields = t.GetFields().Where(f => !f.IsStatic).ToList();
+            foreach (var f in instanceFields.Where(f => f.Accessibility != Accessibility.Public && !f.GetAttributes().Any(a => a.Name == "NetworkIgnoredAttribute")))
+                context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS011", $"[SumTypeUnion] {t.Name}.{f.Name} is not public: the checksum proxy reads every variant field, make it public or mark it [NetworkIgnored]", t);
+            discriminatorName = "Type";
+            discriminatorType = $"{t.FullyQualifiedName}.Types";
+            members = instanceFields.Where(f => f.Accessibility == Accessibility.Public).ToList();
+            enumValueNames = members.Select(f => f.Name).ToHashSet();
+        }
+        else
+        {
+            var publicFields = t.GetFields().Where(f => !f.IsStatic && f.Accessibility == Accessibility.Public).ToList();
+            var discriminators = publicFields.Where(f => f.Type.Kind == TypeKind.Enum).ToList();
+            if (discriminators.Count != 1)
+            {
+                context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS009", $"[EcsChecksumOptions(IsDiscriminatedUnion = true)] on {t.Name} needs exactly one public enum field as the discriminator, found {discriminators.Count}", t);
+                return false;
+            }
+
+            discriminatorName = discriminators[0].Name;
+            discriminatorType = discriminators[0].Type.FullyQualifiedName;
+            enumValueNames = discriminators[0].Type.GetFields().Where(f => f.IsStatic).Select(f => f.Name).ToHashSet();
+            members = publicFields.Where(f => f != discriminators[0]).ToList();
         }
 
-        var discriminator = discriminators[0];
-        var enumValueNames = discriminator.Type.GetFields().Where(f => f.IsStatic).Select(f => f.Name).ToHashSet();
-        var discriminatorType = discriminator.Type.FullyQualifiedName;
-
-        var fields = $"[System.Runtime.InteropServices.FieldOffset(0)] public {discriminatorType} {discriminator.Name};\n";
+        var fields = $"[System.Runtime.InteropServices.FieldOffset(0)] public {discriminatorType} {discriminatorName};\n";
         var cases = "";
-        foreach (var f in publicFields)
+        foreach (var f in members)
         {
-            if (f == discriminator) continue;
             if (f.GetAttributes().Any(a => a.Name == "NetworkIgnoredAttribute")) continue;
             if (!enumValueNames.Contains(f.Name))
             {
-                context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS010", $"Union member {t.Name}.{f.Name} has no matching {discriminator.Type.Name}.{f.Name} value: members are matched to the discriminator by name, rename the field or the enum value, or mark the field [NetworkIgnored]", t);
+                context.ReportDiagnostic(DiagnosticSeverity2.Error, "ECS010", $"Union member {t.Name}.{f.Name} has no matching discriminator value {f.Name}: members are matched to the discriminator by name, rename the field or the enum value, or mark the field [NetworkIgnored]", t);
                 continue;
             }
 
@@ -478,8 +501,8 @@ public struct {t.Name}Deterministic : System.IEquatable<{t.Name}Deterministic>
     public static {t.Name}Deterministic From(in {t.FullyQualifiedName} c, global::Rts2.Bootstrap.EcsChecksumCalculator.WriteDeterministicContext ctx)
     {{
         var ret = new {t.Name}Deterministic();
-        ret.{discriminator.Name} = c.{discriminator.Name};
-        switch (c.{discriminator.Name})
+        ret.{discriminatorName} = c.{discriminatorName};
+        switch (c.{discriminatorName})
         {{
 {cases}
         }}

@@ -32,6 +32,8 @@ Only the named types run, and only their assemblies are loaded (from bytes, relo
 ### Sum types (`unity/be.michielhuygen.flexcore/SumTypes`)
 Rule assembly `be.michielhuygen.flexcore.SumTypes`: `[SumTypeUnion]` / `[SumTypeCollectPartials]` sum types, `[SumDispatch]` / `[SumSwitchTemplate]` dispatch, `[SumExpandFieldsWIP]` / `[SumExpandVariantsWIP]` / `[SumExpandVariantsToAssemblyWIP]` expands, `SumDeriveWIP` recipes. To use it, an asmdef references `be.michielhuygen.flexcore.SumTypes` and `be.michielhuygen.FlexSourceGenerators` and names the rules with `[assembly: UseGeneratorRules(typeof(SumTypeRule), typeof(SumExpandRule))]`. Examples: `SumTypes/Examples` (Editor-only, compiled only when Collections and Burst are present), each file with a static `Example()`.
 
+`[SumTypeUnion(typeof(I), MaxSizeBytes = N)]` (opt-in) generates `public const int MaxSizeBytes = N` on the union; the generator cannot measure a struct, so a test compares `UnsafeUtility.SizeOf` against it. The FlexSourceGenerators checksum generator (`EcsChecksumCalculatorGen`) treats a `[SumTypeUnion]` as a discriminated union on its own, no `[EcsChecksumOptions(IsDiscriminatedUnion = true)]` needed: the discriminator is the generated `Types Type`, every field is a member.
+
 Unity rules that keep the .NET side out of the games:
 - A game imports only the `?path=` folder of its git dependency, so nothing outside `unity/<package>/` reaches Unity.
 - Inside a package, Unity ignores folders ending in `~` (e.g. `Source~`) or starting with `.`.
