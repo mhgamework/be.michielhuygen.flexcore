@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Release FlexCore: bump every unity/*/package.json on origin/master, commit, tag vX.Y.Z and push. See Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>FlexCore.Bump</RootNamespace>
+  </PropertyGroup>
+
+</Project>
