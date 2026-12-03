@@ -54,4 +54,4 @@ How it works: a folder in `Packages/<name>` overrides the manifest entry with th
 - Pinned removes the junction only, never the checkout's files.
 - Hot Reload keeps generator DLLs loaded: restart it after switching `be.michielhuygen.flexcore.generators`.
 
-While FlexCore is local, the editor title shows `[FlexCore LOCAL]` and the console logs one warning per session. Commit and tag FlexCore changes here, then bump the game's `#tag`.
+While any package is local, the editor title shows `[LOCAL: <count>]` and the console logs one warning naming them (again when the set changes). Commit and tag FlexCore changes here, then bump the game's `#tag`.
