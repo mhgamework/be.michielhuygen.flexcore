@@ -1,0 +1,6 @@
+﻿<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="Publish Generators to Unity" type="PowerShellRunType" factoryName="PowerShell" scriptUrl="D:\_Data\be.michielhuygen.flexcore\dotnet\FlexSourceGenerators\FlexGenerators\FlexGenerators\publishToUnity.ps1" workingDirectory="$SolutionDir$\FlexGenerators\FlexGenerators" executablePath="C:/WINDOWS/System32/WindowsPowerShell/v1.0/powershell.exe">
+    <envs />
+    <method v="2" />
+  </configuration>
+</component>

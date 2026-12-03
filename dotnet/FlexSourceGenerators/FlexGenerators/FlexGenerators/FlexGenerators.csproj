@@ -1,0 +1,58 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <!--        <TargetFramework>netstandard2.0</TargetFramework>-->
+        <TargetFramework>net5.0</TargetFramework>
+        <IsPackable>false</IsPackable>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+
+        <EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+        <IsRoslynComponent>true</IsRoslynComponent>
+
+        <RootNamespace>FlexGenerators</RootNamespace>
+        <PackageId>FlexGenerators</PackageId>
+
+        <!-- ======= where “dotnet publish” puts its files ======= -->
+        <!--  $(MSBuildThisFileDirectory) == <flexcore>/dotnet/FlexSourceGenerators/FlexGenerators/FlexGenerators/ -->
+        <_PkgRoot>$(MSBuildThisFileDirectory)..\..\..\..\unity\be.michielhuygen.flexcore.generators\</_PkgRoot>  <!-- the Unity package that ships the DLLs -->
+        <PublishDir>$(MSBuildThisFileDirectory)bin\$(Configuration)\publish\</PublishDir>
+        <UnityOutDir>$([System.IO.Path]::GetFullPath('$(_PkgRoot)'))</UnityOutDir>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Microsoft.CodeAnalysis.Analyzers" Version="3.3.4">
+            <PrivateAssets>all</PrivateAssets>
+            <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+        </PackageReference>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.3.0"/>
+        <PackageReference Include="Microsoft.CodeAnalysis.CSharp.Workspaces" Version="4.3.0"/>
+        <!-- Required for loading plugin assemblies at runtime -->
+        <PackageReference Include="System.Runtime.Loader" Version="4.3.0"/>
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\FlexGenerators.Contracts\FlexGenerators.Contracts.csproj"/>
+    </ItemGroup>
+
+    <!-- Contracts are compiled into this assembly for minimal POC -->
+
+    <!-- ======== copy DLL & PDB after "dotnet publish" ========-->
+    <Target Name="CopyToUnityPackage"
+            AfterTargets="Publish">
+        <Message Text="Copying generator to $(UnityOutDir)" Importance="high"/>
+        <MakeDir Directories="$(UnityOutDir)"/>
+        <Copy SourceFiles="$(PublishDir)$(AssemblyName).dll;$(PublishDir)$(AssemblyName).pdb"
+              DestinationFolder="$(UnityOutDir)"
+              SkipUnchangedFiles="true"/>
+        <!--Copy the contracts dll as well, it needs to be included as analyzer as the core generator will load dependencies from its fellow analyzers, not sure why probably i mis-setup the generator-->
+        <Copy SourceFiles="$(PublishDir)FlexGenerators.Contracts.dll;$(PublishDir)FlexGenerators.Contracts.pdb"
+              DestinationFolder="$(UnityOutDir)"
+              SkipUnchangedFiles="true"/>
+        <!--Copy the contracts dll twice, this one is as Plugin so we can us it to write generators in unity asmdefs-->
+        <Copy SourceFiles="$(PublishDir)FlexGenerators.Contracts.dll;$(PublishDir)FlexGenerators.Contracts.pdb"
+              DestinationFolder="$(UnityOutDir)Plugins/"
+              SkipUnchangedFiles="true"/>
+    </Target>
+
+</Project>
