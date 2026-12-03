@@ -7,8 +7,8 @@ namespace FlexCore.Editor
 {
     /// <summary>
     /// Shows when FlexCore comes from a local checkout instead of the git tag pinned in Packages/manifest.json.
-    /// tools/flexcore-link.ps1 junctions the checkout into Packages/, which makes Unity load it as an embedded
-    /// package. Nothing else in the editor shows that switch, so a fix that "doesn't reproduce" can be local code.
+    /// FlexCore > Local Packages junctions the checkout into Packages/, which makes Unity load it as an embedded
+    /// package. Outside that window nothing shows the switch, so a fix that "doesn't reproduce" can be local code.
     /// </summary>
     [InitializeOnLoad]
     static class FlexCoreLocalIndicator
