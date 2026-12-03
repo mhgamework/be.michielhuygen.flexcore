@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The Local Packages switcher without Unity, for agents and scripts. Compiles the same file the Unity window uses. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>FlexCore.LocalPackages</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Include="../../unity/be.michielhuygen.flexcore/Editor/LocalPackageSwitch.cs" Link="LocalPackageSwitch.cs" />
+  </ItemGroup>
+
+</Project>
