@@ -4,10 +4,11 @@ Core shared library for flex related projects, for now a catch all monorepo/mult
 ## Layout
 ```
 unity/<package>/   one folder per Unity (UPM) package: package.json, asmdefs, .meta files committed
-  be.michielhuygen.flexcore/             source package (SumTypes rule assembly)
+  be.michielhuygen.flexcore/             source package (SumTypes rule assembly, Local Packages editor window)
   be.michielhuygen.flexcore.generators/  prebuilt Roslyn generator/analyzer DLLs only
 dotnet/            pure .NET projects. Unity never sees these.
   FlexSourceGenerators/   generator + analyzer source (FlexSourceGenerators.sln)
+  FlexLocalPackages/      the Local Packages switcher as a command, for agents and scripts
 flexcoreunityexample/     Unity project that uses the packages straight from unity/, to try and test FlexCore without a game
 ```
 
@@ -55,3 +56,24 @@ Pin a release tag in the game's `Packages/manifest.json`:
 Unity fetches it with the `git` on PATH, so the machine's SSH key needs read access to this repo (CI agents too).
 
 Releases are `vX.Y.Z` tags, one tag for all packages. Bump `version` in each `package.json` to match. Upgrading a game is editing the `#tag`.
+
+## Editing packages live from a game
+Clone this repo (or any repo with Unity packages) anywhere, then in the game: **FlexCore > Local Packages**.
+- **Checkouts on this machine**: add the clone's folder once. The list is per machine, in `%LOCALAPPDATA%\FlexCore\local-checkouts.json`, never in a repo; every `package.json` under a checkout is found by its `name`.
+- **Packages in manifest.json**: one row per package a checkout has, with a Pinned / Local toggle. "show all" lists the rest of the manifest too.
+
+The same from a shell, for agents and scripts (no Unity needed; an open editor picks the change up on focus):
+```
+dotnet run --project dotnet/FlexLocalPackages -- list <game>
+dotnet run --project dotnet/FlexLocalPackages -- link <game> be.michielhuygen.flexcore
+dotnet run --project dotnet/FlexLocalPackages -- unlink <game> be.michielhuygen.flexcore
+dotnet run --project dotnet/FlexLocalPackages -- add-checkout <folder>
+```
+
+How it works: a folder in `Packages/<name>` overrides the manifest entry with the same name, so Local is a junction there to the checkout's package folder, and Pinned is no junction. The junction is the only state; the manifest never changes.
+- The junction must never be committed. Local adds a comment and `/<name>/` to `Packages/.gitignore` when that line isn't there yet, then checks `git status` doesn't list the junction. The change shows in `git status`: commit it once. Pinned leaves the lines in place.
+- Unity rewrites `Packages/packages-lock.json` to `embedded` while a package is local. That change stays visible in `git status`, on purpose: don't commit it. Switching back lets Unity write the pinned entry again; if the file is still modified with nothing local, the window offers "Restore committed lock file".
+- Pinned removes the junction only, never the checkout's files.
+- Hot Reload keeps generator DLLs loaded: restart it after switching `be.michielhuygen.flexcore.generators`.
+
+While any package is local, the editor title shows `[LOCAL: <count>]` and the console logs one warning naming them (again when the set changes). Commit and tag FlexCore changes here, then bump the game's `#tag`.
