@@ -146,10 +146,8 @@ namespace FlexCore.Editor
 
             var link = LinkPath(project, package);
             if (IsJunction(link)) Unlink(project, package);
-            else if (Directory.Exists(link))
-                throw new InvalidOperationException($"{link} is a real folder, not a junction ({Directory.GetFileSystemEntries(link).Length} entries, created {Directory.GetCreationTime(link):HH:mm:ss}). Move it away first.");
-            else if (File.Exists(link))
-                throw new InvalidOperationException($"{link} is a file. Move it away first.");
+            else if (GetFileAttributesW(link) != invalidAttributes)
+                throw new InvalidOperationException($"{link} is a real folder or file on disk, not a junction. Move it away first.");
 
             // The junction must never be committed: its own line in Packages/.gitignore, a visible change committed
             // once. Always this line, not "unless git check-ignore says ignored": check-ignore on a folder path that
@@ -223,8 +221,15 @@ namespace FlexCore.Editor
 
         static string LinkPath(string project, string package) => Path.Combine(project, "Packages", package);
 
-        public static bool IsJunction(string path) =>
-            Directory.Exists(path) && (File.GetAttributes(path) & FileAttributes.ReparsePoint) != 0;
+        /// <summary>
+        /// Asks the disk through Win32, never System.IO: inside the Unity editor System.IO maps Packages/&lt;name&gt; onto the
+        /// resolved package, so a git package in Library/PackageCache looks like a real folder there with nothing on disk.
+        /// </summary>
+        public static bool IsJunction(string path)
+        {
+            var attributes = GetFileAttributesW(path);
+            return attributes != invalidAttributes && (attributes & directoryAttribute) != 0 && (attributes & reparsePointAttribute) != 0;
+        }
 
         static bool SamePath(string a, string b) =>
             string.Equals(Path.GetFullPath(a).TrimEnd('\\', '/'), Path.GetFullPath(b).TrimEnd('\\', '/'), StringComparison.OrdinalIgnoreCase);
@@ -250,7 +255,7 @@ namespace FlexCore.Editor
             return (process.ExitCode, stdout + stderr.Result);
         }
 
-        // ---- Win32: junction target and removal, the same in Unity's Mono and in .NET ----
+        // ---- Win32: what is on disk under Packages/, junction target and removal; Unity's System.IO remaps those paths ----
 
         static string JunctionTarget(string path)
         {
@@ -273,6 +278,11 @@ namespace FlexCore.Editor
 
         [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
         static extern bool RemoveDirectoryW(string path);
+
+        const uint invalidAttributes = 0xFFFFFFFF, directoryAttribute = 0x10, reparsePointAttribute = 0x400;
+
+        [DllImport("kernel32.dll", CharSet = CharSet.Unicode, SetLastError = true)]
+        static extern uint GetFileAttributesW(string path);
 
         // ---- JSON: just enough for manifest.json, package.json and the checkout list, no package dependency ----
 
