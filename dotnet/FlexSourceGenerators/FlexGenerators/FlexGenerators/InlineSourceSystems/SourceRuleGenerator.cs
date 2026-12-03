@@ -330,6 +330,8 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         var parseOptions = compilation.SyntaxTrees.FirstOrDefault()?.Options as CSharpParseOptions
                            ?? new CSharpParseOptions(LanguageVersion.Latest);
 
+        // The rule files' own trees: a rule compile error then points into the rule file.
+        var trees = new List<SyntaxTree>();
         var texts = new List<string>();
         foreach (var path in filePaths)
         {
@@ -343,8 +345,10 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
             }
 
             var text = tree.GetText(spc.CancellationToken)?.ToString();
-            if (!string.IsNullOrEmpty(text))
-                texts.Add(text!);
+            if (string.IsNullOrEmpty(text))
+                continue;
+            trees.Add(tree);
+            texts.Add(text!);
         }
 
         DebugLog(spc, $"Extracted {texts.Count} source texts", DiagnosticSeverity.Info);
@@ -369,7 +373,9 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
             }
             else
             {
-                var compiled = CompileRuleAssembly(spc, compilation, texts, parseOptions);
+                // Not cached when it fails: the errors are reported again on every run until the rule is fixed.
+                if (CompileRuleAssembly(spc, compilation, trees) is not { } compiled)
+                    return;
                 CompiledRuleAssemblies[key] = compiled;
                 CompiledRuleOrder.AddLast(key);
                 asm = compiled.Assembly;
@@ -431,11 +437,27 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         name is "mscorlib" or "netstandard" or "System" or "System.Private.CoreLib" ||
         name.StartsWith("System.", StringComparison.Ordinal);
 
-    /// <summary>Compiles the rule texts in memory and loads them into their own collectible load context.</summary>
-    private static (RuleAssemblyLoadContext Context, Assembly Assembly) CompileRuleAssembly(
-        SourceProductionContext spc, Compilation compilation, List<string> texts, CSharpParseOptions parseOptions)
+    // A rule file is compiled on its own, against RuleReferences only: a game type or namespace in it does not resolve.
+    private static readonly DiagnosticDescriptor RuleDoesNotCompile = new(
+        "FLEXSR002", "Source rule does not compile",
+        "Source rule does not compile: {0} {1} (source rules see only the .NET base libraries and FlexGenerators.Contracts)",
+        "FlexGenerators.SourceRules", DiagnosticSeverity.Error, isEnabledByDefault: true);
+
+    private const int MaxReportedRuleErrors = 20;
+
+    // A rule that throws while it runs; the other rules still run.
+    private static readonly DiagnosticDescriptor RuleThrew = new(
+        "FLEXSR003", "Source rule failed", "Source rule {0} failed: {1}",
+        "FlexGenerators.SourceRules", DiagnosticSeverity.Error, isEnabledByDefault: true);
+
+    /// <summary>
+    /// Compiles the rule files in memory and loads them into their own collectible load context. Null when they do not
+    /// compile: each error is reported as FLEXSR002 at its place in the rule file. Syntax errors are left to the compilation
+    /// itself, which reports them already.
+    /// </summary>
+    private static (RuleAssemblyLoadContext Context, Assembly Assembly)? CompileRuleAssembly(
+        SourceProductionContext spc, Compilation compilation, List<SyntaxTree> ruleTrees)
     {
-        var ruleTrees = texts.Select(t => CSharpSyntaxTree.ParseText(t, parseOptions));
         var refs = RuleReferences(compilation);
         var contractsAsm = typeof(IGenRule).Assembly;
 
@@ -451,11 +473,12 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
         var emit = ruleCompilation.Emit(pe);
         if (!emit.Success)
         {
-            var messages = string.Join("; ", emit.Diagnostics
-                                           .Where(d => d.Severity == DiagnosticSeverity.Error)
-                                           .Select(d => d.ToString()));
-            DebugLog(spc, $"Compilation failed: {messages}", DiagnosticSeverity.Info);
-            throw new InvalidOperationException($"Failed to compile source rules: {messages}");
+            var hasSyntaxErrors = ruleTrees.Any(t => t.GetDiagnostics(spc.CancellationToken).Any(d => d.Severity == DiagnosticSeverity.Error));
+            DebugLog(spc, $"Compilation failed, syntax errors: {hasSyntaxErrors}", DiagnosticSeverity.Info);
+            if (!hasSyntaxErrors)
+                foreach (var error in emit.Diagnostics.Where(d => d.Severity == DiagnosticSeverity.Error).Take(MaxReportedRuleErrors))
+                    spc.ReportDiagnostic(Diagnostic.Create(RuleDoesNotCompile, error.Location, error.Id, error.GetMessage()));
+            return null;
         }
 
         DebugLog(spc, "Compilation successful", DiagnosticSeverity.Info);
@@ -516,8 +539,18 @@ public sealed class SourceRuleGenerator : IIncrementalGenerator
             }
 
             DebugLog(spc, $"  Invoking Run method...", DiagnosticSeverity.Info);
-            runMethod.Invoke(instance, new object[] { genContext });
-            DebugLog(spc, $"  Rule executed successfully", DiagnosticSeverity.Info);
+            try
+            {
+                runMethod.Invoke(instance, new object[] { genContext });
+                DebugLog(spc, $"  Rule executed successfully", DiagnosticSeverity.Info);
+            }
+            catch (TargetInvocationException ex) when (ex.InnerException != null)
+            {
+                // At the rule's declaration: the rule assembly was compiled from this compilation's own trees.
+                var declaration = compilation.GetTypeByMetadataName(type.FullName!)?.Locations.FirstOrDefault(l => l.IsInSource) ?? Location.None;
+                spc.ReportDiagnostic(Diagnostic.Create(RuleThrew, declaration, type.FullName,
+                    $"{ex.InnerException.GetType().Name}: {ex.InnerException.Message}"));
+            }
         }
 
     }
