@@ -39,6 +39,8 @@ ScaffoldingReadMe.txt
 # Others
 ~$*
 *~
+# Keep Unity package folders that end in ~ (Source~, Samples~, Documentation~): the line above would hide them
+!*~/
 CodeCoverage/
 
 # MSBuild Binary and Structured Log

@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <TargetFramework>net5.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <LangVersion>latest</LangVersion>
+        <RootNamespace>FlexGenerators.Sample</RootNamespace>
+    </PropertyGroup>
+    
+    <ItemGroup>
+
+        <!-- Add Contracts reference so we can use GeneratorRuleAttribute and IGenRule in source rules -->
+        <ProjectReference Include="..\FlexGenerators.Contracts\FlexGenerators.Contracts.csproj"/>
+        <ProjectReference Include="..\FlexGenerators\FlexGenerators.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false"/>
+        <ProjectReference Include="..\FlexGenerators.Contracts\FlexGenerators.Contracts.csproj"
+                          ReferenceOutputAssembly="false"
+                          OutputItemType="Analyzer" />
+    </ItemGroup>
+    
+    <ItemGroup>
+        <None Remove="DDD.UbiquitousLanguageRegistry.txt"/>
+        <AdditionalFiles Include="DDD.UbiquitousLanguageRegistry.txt"/>
+    </ItemGroup>
+</Project>
