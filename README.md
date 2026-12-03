@@ -4,6 +4,7 @@ Core shared library for flex related projects, for now a catch all monorepo/mult
 ## Layout
 ```
 unity/<package>/   one folder per Unity (UPM) package: package.json, asmdefs, .meta files committed
+  be.michielhuygen.flexcore/             source package (SumTypes rule assembly)
   be.michielhuygen.flexcore.generators/  prebuilt Roslyn generator/analyzer DLLs only
 dotnet/            pure .NET projects. Unity never sees these.
   FlexSourceGenerators/   generator + analyzer source (FlexSourceGenerators.sln)
@@ -20,9 +21,12 @@ The generator source lives in `dotnet/FlexSourceGenerators`, its DLLs in the sep
 ### Shared SourceRules (rule assemblies)
 A SourceRule (`[GeneratorRule] IGenRule`) in an assembly's own source runs on that assembly. To share rules, put them in their own asmdef (`noEngineReferences`, precompiled reference `FlexGenerators.Contracts.dll` only, rule classes `public`). A consuming assembly references that asmdef and names the rules it wants:
 ```
-[assembly: UseGeneratorRules(typeof(MyRule), typeof(MyOtherRule))]
+[assembly: UseGeneratorRules(typeof(SumTypeRule), typeof(SumExpandRule))]
 ```
 Only the named types run, and only their assemblies are loaded (from bytes, reloaded when the file changes, so editing a rule is a normal recompile). Referencing a rule assembly alone runs nothing. A rule runs on every assembly that names it, so it generates only for types from source (`ITypeInfo.IsFromSource`) and reads the rest. A named rule that can't load or run is error `FLEXSR001`; a failing source rule is warning `FLEXSR000`.
+
+### Sum types (`unity/be.michielhuygen.flexcore/SumTypes`)
+Rule assembly `be.michielhuygen.flexcore.SumTypes`: `[SumTypeUnion]` / `[SumTypeCollectPartials]` sum types, `[SumDispatch]` / `[SumSwitchTemplate]` dispatch, `[SumExpandFieldsWIP]` / `[SumExpandVariantsWIP]` / `[SumExpandVariantsToAssemblyWIP]` expands, `SumDeriveWIP` recipes. To use it, an asmdef references `be.michielhuygen.flexcore.SumTypes` and `be.michielhuygen.FlexSourceGenerators` and names the rules with `[assembly: UseGeneratorRules(typeof(SumTypeRule), typeof(SumExpandRule))]`. Examples: `SumTypes/Examples` (Editor-only, compiled only when Collections and Burst are present), each file with a static `Example()`.
 
 Unity rules that keep the .NET side out of the games:
 - A game imports only the `?path=` folder of its git dependency, so nothing outside `unity/<package>/` reaches Unity.
@@ -34,6 +38,7 @@ Unity rules that keep the .NET side out of the games:
 ## Using it from a game
 Pin a release tag in the game's `Packages/manifest.json`:
 ```
+"be.michielhuygen.flexcore": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore#vX.Y.Z",
 "be.michielhuygen.flexcore.generators": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore.generators#vX.Y.Z"
 ```
 Unity fetches it with the `git` on PATH, so the machine's SSH key needs read access to this repo (CI agents too).
