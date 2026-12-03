@@ -104,7 +104,13 @@ public interface ITypeInfo : IEquatable<ITypeInfo>
 
     /// <summary>True if the type is unmanaged (can be copied as raw memory, no references).</summary>
     bool IsUnmanagedType { get; }
-    
+
+    /// <summary>
+    /// True if the type is declared in the source of the compilation being generated, false for a type from a referenced
+    /// assembly. A rule runs on every assembly that references it: generate only for types from source, read the rest.
+    /// </summary>
+    bool IsFromSource { get; }
+
     /// <summary>All fields declared in this type</summary>
     IEnumerable<IFieldInfo> GetFields();
     

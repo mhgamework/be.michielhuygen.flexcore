@@ -17,6 +17,13 @@ The generator source lives in `dotnet/FlexSourceGenerators`, its DLLs in the sep
 - Hot Reload's CodePatcherCLI keeps the generator DLLs open: stop Hot Reload before publishing.
 - Known: `SourceRuleGeneratorTests.Runs_GeneratorRule_From_Target_Source` and `Attribute_Fields_Are_Visible_To_Rules` already failed before the move.
 
+### Shared SourceRules (rule assemblies)
+A SourceRule (`[GeneratorRule] IGenRule`) in an assembly's own source runs on that assembly. To share rules, put them in their own asmdef (`noEngineReferences`, precompiled reference `FlexGenerators.Contracts.dll` only, rule classes `public`). A consuming assembly references that asmdef and names the rules it wants:
+```
+[assembly: UseGeneratorRules(typeof(MyRule), typeof(MyOtherRule))]
+```
+Only the named types run, and only their assemblies are loaded (from bytes, reloaded when the file changes, so editing a rule is a normal recompile). Referencing a rule assembly alone runs nothing. A rule runs on every assembly that names it, so it generates only for types from source (`ITypeInfo.IsFromSource`) and reads the rest. A named rule that can't load or run is error `FLEXSR001`; a failing source rule is warning `FLEXSR000`.
+
 Unity rules that keep the .NET side out of the games:
 - A game imports only the `?path=` folder of its git dependency, so nothing outside `unity/<package>/` reaches Unity.
 - Inside a package, Unity ignores folders ending in `~` (e.g. `Source~`) or starting with `.`.
