@@ -149,9 +149,18 @@ namespace FlexCore.Editor
             else if (Directory.Exists(link) || File.Exists(link))
                 throw new InvalidOperationException($"{link} is a real folder, not a junction. Move it away first.");
 
-            // The trailing slash asks as a folder, so a "Packages/x/" pattern matches before the junction exists.
+            // The junction must never be committed. When nothing ignores it yet, two lines go into Packages/.gitignore:
+            // a visible change in git status, committed once. The trailing slash asks git about a folder, so a
+            // "Packages/x/" pattern matches before the junction exists.
             if (Git(project, $"check-ignore -q \"Packages/{package}/\"").ExitCode != 0)
-                throw new InvalidOperationException($"Packages/{package} is not gitignored in {project}. Add it to the project's .gitignore first, so the junction can't be committed.");
+            {
+                var gitignore = Path.Combine(project, "Packages", ".gitignore");
+                var existing = File.Exists(gitignore) ? File.ReadAllText(gitignore) : "";
+                var separator = existing.Length == 0 || existing.EndsWith("\n") ? "" : "\n";
+                File.AppendAllText(gitignore, $"{separator}# Added by FlexCore Local Packages: local checkout junction, never committed\n/{package}/\n");
+                if (Git(project, $"check-ignore -q \"Packages/{package}/\"").ExitCode != 0)
+                    throw new InvalidOperationException($"Packages/{package} is still not gitignored after adding it to {gitignore}: a negating pattern (!) overrides it.");
+            }
 
             var mklink = Run("cmd.exe", $"/c mklink /J \"{link}\" \"{folder}\"", project);
             if (mklink.ExitCode != 0) throw new InvalidOperationException($"mklink failed: {mklink.Output}");

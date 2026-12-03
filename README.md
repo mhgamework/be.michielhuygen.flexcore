@@ -49,7 +49,7 @@ dotnet run --project dotnet/FlexLocalPackages -- add-checkout <folder>
 ```
 
 How it works: a folder in `Packages/<name>` overrides the manifest entry with the same name, so Local is a junction there to the checkout's package folder, and Pinned is no junction. The junction is the only state; the manifest never changes.
-- The junction path must be gitignored in the game (`Packages/be.michielhuygen.flexcore/` etc.). Local refuses a path that isn't, so a junction can't be committed.
+- The junction must never be committed. When nothing in the game ignores it yet, Local adds a comment and `/<name>/` to `Packages/.gitignore`. That change shows in `git status`: commit it once. Pinned leaves the lines in place.
 - Unity rewrites `Packages/packages-lock.json` to `embedded` while a package is local. That change stays visible in `git status`, on purpose: don't commit it. Switching back lets Unity write the pinned entry again; if the file is still modified with nothing local, the window offers "Restore committed lock file".
 - Pinned removes the junction only, never the checkout's files.
 - Hot Reload keeps generator DLLs loaded: restart it after switching `be.michielhuygen.flexcore.generators`.
