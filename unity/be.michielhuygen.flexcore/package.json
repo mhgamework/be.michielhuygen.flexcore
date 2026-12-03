@@ -1,7 +1,7 @@
 {
   "name": "be.michielhuygen.flexcore",
   "displayName": "FlexCore",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "unity": "6000.0",
   "description": "Core shared code for the flex projects, consumed by git tag; switch to a local checkout with FlexCore > Local Packages.",
   "dependencies": {}
