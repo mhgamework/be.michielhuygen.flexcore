@@ -136,7 +136,7 @@ namespace FlexCore.Editor
             return rows;
         }
 
-        /// <summary>Junctions the package's checkout folder into Packages/, gitignoring that path first when nothing does yet.</summary>
+        /// <summary>Junctions the package's checkout folder into Packages/, with its ignore line in Packages/.gitignore.</summary>
         public static void Link(string project, string package)
         {
             if (!ManifestDependencies(project).Exists(d => d.Name == package))
@@ -146,24 +146,32 @@ namespace FlexCore.Editor
 
             var link = LinkPath(project, package);
             if (IsJunction(link)) Unlink(project, package);
-            else if (Directory.Exists(link) || File.Exists(link))
-                throw new InvalidOperationException($"{link} is a real folder, not a junction. Move it away first.");
+            else if (Directory.Exists(link))
+                throw new InvalidOperationException($"{link} is a real folder, not a junction ({Directory.GetFileSystemEntries(link).Length} entries, created {Directory.GetCreationTime(link):HH:mm:ss}). Move it away first.");
+            else if (File.Exists(link))
+                throw new InvalidOperationException($"{link} is a file. Move it away first.");
 
-            // The junction must never be committed. When nothing ignores it yet, two lines go into Packages/.gitignore:
-            // a visible change in git status, committed once. The trailing slash asks git about a folder, so a
-            // "Packages/x/" pattern matches before the junction exists.
-            if (Git(project, $"check-ignore -q \"Packages/{package}/\"").ExitCode != 0)
+            // The junction must never be committed: its own line in Packages/.gitignore, a visible change committed
+            // once. Always this line, not "unless git check-ignore says ignored": check-ignore on a folder path that
+            // doesn't exist yet also matches a whitespace-only .gitignore line that git status ignores.
+            var gitignore = Path.Combine(project, "Packages", ".gitignore");
+            var ignoreLine = $"/{package}/";
+            var existing = File.Exists(gitignore) ? File.ReadAllText(gitignore) : "";
+            if (Array.IndexOf(existing.Replace("\r", "").Split('\n'), ignoreLine) < 0)
             {
-                var gitignore = Path.Combine(project, "Packages", ".gitignore");
-                var existing = File.Exists(gitignore) ? File.ReadAllText(gitignore) : "";
                 var separator = existing.Length == 0 || existing.EndsWith("\n") ? "" : "\n";
-                File.AppendAllText(gitignore, $"{separator}# Added by FlexCore Local Packages: local checkout junction, never committed\n/{package}/\n");
-                if (Git(project, $"check-ignore -q \"Packages/{package}/\"").ExitCode != 0)
-                    throw new InvalidOperationException($"Packages/{package} is still not gitignored after adding it to {gitignore}: a negating pattern (!) overrides it.");
+                File.AppendAllText(gitignore, $"{separator}# Added by FlexCore Local Packages: local checkout junction, never committed\n{ignoreLine}\n");
             }
 
             var mklink = Run("cmd.exe", $"/c mklink /J \"{link}\" \"{folder}\"", project);
             if (mklink.ExitCode != 0) throw new InvalidOperationException($"mklink failed: {mklink.Output}");
+
+            // Verify with git status, the view a commit uses: a later "!" pattern could still un-ignore the junction.
+            if (Git(project, $"status --porcelain --untracked-files=all -- \"Packages/{package}\"").Output.Trim().Length > 0)
+            {
+                RemoveDirectoryW(link);
+                throw new InvalidOperationException($"git status still shows Packages/{package} with the line in {gitignore}: a negating pattern (!) un-ignores it. Linking undone.");
+            }
             ClearOldLockHiding(project);
         }
 
