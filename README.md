@@ -9,6 +9,7 @@ unity/<package>/   one folder per Unity (UPM) package: package.json, asmdefs, .m
 dotnet/            pure .NET projects. Unity never sees these.
   FlexSourceGenerators/   generator + analyzer source (FlexSourceGenerators.sln)
   FlexLocalPackages/      the Local Packages switcher as a command, for agents and scripts
+  FlexBump/               release command: bump the package versions on origin/master, tag, push
 flexcoreunityexample/     Unity project that uses the packages straight from unity/, to try and test FlexCore without a game
 ```
 
@@ -56,7 +57,14 @@ Pin a release tag in the game's `Packages/manifest.json`:
 ```
 Unity fetches it with the `git` on PATH, so the machine's SSH key needs read access to this repo (CI agents too).
 
-Releases are `vX.Y.Z` tags, one tag for all packages. Bump `version` in each `package.json` to match. Upgrading a game is editing the `#tag`.
+Releases are `vX.Y.Z` tags, one tag for all packages, with `version` in each `package.json` to match. Upgrading a game is editing the `#tag`.
+
+Release what is on origin/master (patch: 0.x.y -> 0.x.y+1, minor: 0.x.y -> 0.x+1.0):
+```
+dotnet run --project dotnet/FlexBump -- patch --message "<one-line summary>" [--dry-run]
+dotnet run --project dotnet/FlexBump -- minor --message "<one-line summary>" [--dry-run]
+```
+It bumps every `unity/*/package.json`, commits `Release vX.Y.Z` with the commits since the last tag, tags `vX.Y.Z` (annotated) and pushes commit and tag in one atomic push. It works in a temporary worktree of origin/master, so your checkout and unpushed work are left alone; pull afterwards. In Claude Code: "bump flexcore" / "bump flexcore minor" (`.claude/skills/bump-flexcore`).
 
 ## Editing packages live from a game
 Clone this repo (or any repo with Unity packages) anywhere, then in the game: **FlexCore > Local Packages**.
