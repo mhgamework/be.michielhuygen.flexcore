@@ -66,7 +66,8 @@ namespace FlexCore.Editor
                 foreach (var folder in found.Values)
                     if (folder.StartsWith(checkout, StringComparison.OrdinalIgnoreCase)) count++;
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField(checkout, $"{count} package{(count == 1 ? "" : "s")}");
+                GUILayout.Label(new GUIContent(checkout, checkout), GUILayout.ExpandWidth(true));
+                GUILayout.Label($"{count} package{(count == 1 ? "" : "s")}", GUILayout.Width(80));
                 if (GUILayout.Button("Remove", GUILayout.Width(70))) remove = checkout;
                 EditorGUILayout.EndHorizontal();
             }
@@ -81,8 +82,11 @@ namespace FlexCore.Editor
             foreach (var row in rows)
             {
                 if (!showAll && row.CheckoutFolder == null && !row.IsLocal) continue;
+                // Name and source in their own labels: LabelField's fixed label column cuts long package names.
+                var source = row.IsLocal ? $"LOCAL  {row.LocalTarget}" : Shorten(row.Pinned);
                 EditorGUILayout.BeginHorizontal();
-                EditorGUILayout.LabelField(row.Name, row.IsLocal ? $"LOCAL  {row.LocalTarget}" : Shorten(row.Pinned));
+                GUILayout.Label(row.Name, GUILayout.Width(position.width * 0.4f));
+                GUILayout.Label(new GUIContent(source, row.IsLocal ? row.LocalTarget : row.Pinned), GUILayout.ExpandWidth(true));
                 using (new EditorGUI.DisabledScope(row.CheckoutFolder == null && !row.IsLocal))
                 {
                     var local = GUILayout.Toggle(row.IsLocal, row.IsLocal ? "Local" : "Pinned", "Button", GUILayout.Width(70));
