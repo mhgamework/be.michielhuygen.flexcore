@@ -8,6 +8,7 @@ unity/<package>/   one folder per Unity (UPM) package: package.json, asmdefs, .m
   be.michielhuygen.flexcore.generators/  prebuilt Roslyn generator/analyzer DLLs only
 dotnet/            pure .NET projects. Unity never sees these.
   FlexSourceGenerators/   generator + analyzer source (FlexSourceGenerators.sln)
+flexcoreunityexample/     Unity project that uses the packages straight from unity/, to try and test FlexCore without a game
 ```
 
 ### Source generators
@@ -34,6 +35,16 @@ Unity rules that keep the .NET side out of the games:
 - Never put a `.csproj` next to Unity sources outside a `~` folder: its `obj/*.cs` files get imported and break compilation.
 - Commit the `.meta` files. Git packages are read-only in the games, so Unity can't create them there.
 - A package is either all source or all prebuilt DLLs, never both for the same assembly.
+
+## Trying it in Unity: `flexcoreunityexample/`
+A Unity project (6000.3.3f1) whose manifest points at the packages in this repo with `file:../../unity/<package>`, so every edit here shows up on the next compile: no tag, no git URL, no switching.
+- `Assets/FlexCoreExample`: an assembly set up the way a game consumes FlexCore (references the rule assembly and `be.michielhuygen.FlexSourceGenerators`, names the rules). `Tests/`: EditMode tests on what the generators wrote.
+- Package tests: the manifest lists `be.michielhuygen.flexcore` under `testables`, so tests in the package (a `Tests/` asmdef with the `UNITY_INCLUDE_TESTS` constraint) run here and never compile in a game.
+- Collections, Burst and Mathematics are in the manifest, so `SumTypes/Examples` compiles here too.
+- Headless, with no editor open on the project: `Unity.exe -batchmode -projectPath flexcoreunityexample -runTests -testPlatform EditMode -testResults <file.xml>`.
+- Missing `.meta` files: `file:` packages are writable, so Unity creates any missing one in `unity/<package>/` and it shows in `git status`. Commit it; a game can't create it.
+- While this project's editor is open, it keeps the generator DLLs loaded: close it before publishing them.
+- `Library/`, `Temp/`, `Logs/`, `UserSettings/` and the generated `.csproj` / `.sln` stay local (`flexcoreunityexample/.gitignore`).
 
 ## Using it from a game
 Pin a release tag in the game's `Packages/manifest.json`:

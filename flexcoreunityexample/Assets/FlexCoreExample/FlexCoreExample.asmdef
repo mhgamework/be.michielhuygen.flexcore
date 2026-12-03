@@ -1,0 +1,19 @@
+{
+    "name": "FlexCoreExample",
+    "rootNamespace": "FlexCoreExample",
+    "references": [
+        "be.michielhuygen.flexcore.SumTypes",
+        "be.michielhuygen.FlexSourceGenerators"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": true,
+    "precompiledReferences": [
+        "FlexGenerators.Contracts.dll"
+    ],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
