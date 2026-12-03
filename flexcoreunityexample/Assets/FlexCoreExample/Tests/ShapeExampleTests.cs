@@ -3,7 +3,7 @@ using static FlexCoreExample.ShapeExample;
 
 namespace FlexCoreExample.Tests
 {
-    /// <summary>The generated union members work in a consuming assembly: conversion, kind, dispatch, ToString, expand.</summary>
+    /// <summary>The generated union members work in a consuming assembly: conversion, kind, dispatch, ToString, size budget, expand.</summary>
     public class ShapeExampleTests
     {
         [Test]
@@ -17,6 +17,12 @@ namespace FlexCoreExample.Tests
             Assert.AreEqual(3.14159f * 4, circle.Area(), 1e-4f);
             Assert.AreEqual(9f, square.Area());
             StringAssert.Contains("Square", square.ToString());
+        }
+
+        [Test]
+        public void Union_Fits_Its_MaxSizeBytes()
+        {
+            Assert.LessOrEqual(System.Runtime.InteropServices.Marshal.SizeOf<Shape>(), Shape.MaxSizeBytes);
         }
 
         [Test]

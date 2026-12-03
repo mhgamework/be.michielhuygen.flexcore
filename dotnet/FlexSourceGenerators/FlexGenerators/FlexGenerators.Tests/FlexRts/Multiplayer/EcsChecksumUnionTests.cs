@@ -139,6 +139,82 @@ namespace Rts2.Abilities
         Assert.Contains("case global::Rts2.Abilities.AbilityStep.Types.Sleep:", text);
     }
 
+    // [SumTypeUnion] from FlexCore SumTypes: SumTypeRule generates Types and the Type field, which this generator never sees
+    private const string SumTypeUnionSource = Preamble + @"
+namespace FlexCore.SumTypes
+{
+    [AttributeUsage(AttributeTargets.Struct)]
+    public sealed class SumTypeUnionAttribute : Attribute
+    {
+        public SumTypeUnionAttribute(Type interfaceType) { }
+    }
+}
+
+namespace Rts2.Abilities
+{
+    public interface IAbilityStepDesc { }
+
+    public struct SleepStep : IAbilityStepDesc
+    {
+        public float Duration;
+    }
+
+    public struct ThrowStep : IAbilityStepDesc
+    {
+        public FlexEntity Rock;
+        public float Height;
+    }
+
+    [StructLayout(LayoutKind.Explicit)]
+    [FlexCore.SumTypes.SumTypeUnion(typeof(IAbilityStepDesc))]
+    public partial struct AbilityStep
+    {
+        [FieldOffset(8)] public SleepStep Sleep;
+        [FieldOffset(8)] public ThrowStep Throw;
+    }
+
+    public struct CastComponent : IFlexComponent
+    {
+        public AbilityStep RunningStep;
+    }
+}
+";
+
+    [Fact]
+    public void SumTypeUnion_IsAUnionWithoutTheOption_DiscriminatorImplied()
+    {
+        var runResult = run(SumTypeUnionSource);
+        assertNoErrors(runResult);
+
+        var text = generated(runResult, "Deterministic.AbilityStep.gen.cs");
+        output.WriteLine(text);
+
+        Assert.Contains("[System.Runtime.InteropServices.StructLayout(System.Runtime.InteropServices.LayoutKind.Explicit)]", text);
+        Assert.Contains("[System.Runtime.InteropServices.FieldOffset(0)] public global::Rts2.Abilities.AbilityStep.Types Type;", text);
+        Assert.Contains("ret.Type = c.Type;", text);
+        Assert.Contains("switch (c.Type)", text);
+        Assert.Contains("case global::Rts2.Abilities.AbilityStep.Types.Sleep: ret.Sleep = global::Rts2.Abilities.SleepStepDeterministic.From(in c.Sleep, ctx); break;", text);
+        Assert.Contains("case global::Rts2.Abilities.AbilityStep.Types.Throw: ret.Throw = global::Rts2.Abilities.ThrowStepDeterministic.From(in c.Throw, ctx); break;", text);
+    }
+
+    [Fact]
+    public void SumTypeUnion_WithTheOptionToo_SameProxy()
+    {
+        var runResult = run(SumTypeUnionSource.Replace("[StructLayout(LayoutKind.Explicit)]", "[StructLayout(LayoutKind.Explicit)]\n    [EcsChecksumOptions(IsDiscriminatedUnion = true)]"));
+        assertNoErrors(runResult);
+
+        Assert.Contains("switch (c.Type)", generated(runResult, "Deterministic.AbilityStep.gen.cs"));
+    }
+
+    [Fact]
+    public void SumTypeUnion_NonPublicVariantField_IsAnError()
+    {
+        var source = SumTypeUnionSource.Replace("[FieldOffset(8)] public ThrowStep Throw;", "[FieldOffset(8)] internal ThrowStep Throw;");
+        var runResult = run(source);
+
+        Assert.Contains(runResult.Diagnostics, d => d.Id == "ECS011" && d.Severity == DiagnosticSeverity.Error);
+    }
+
     private static GeneratorDriverRunResult run(string source)
     {
         var compilation = CSharpCompilation.Create("EcsChecksumUnionTests",

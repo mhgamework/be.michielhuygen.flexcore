@@ -22,6 +22,13 @@ namespace FlexCore.SumTypes
     public sealed class SumTypeUnionAttribute : Attribute
     {
         public readonly Type InterfaceType;
+
+        /// <summary>
+        /// Opt-in size budget: generates <c>public const int MaxSizeBytes</c> on the union. The generator cannot measure a struct, so the check is
+        /// a test: <c>Assert.LessOrEqual(UnsafeUtility.SizeOf&lt;U&gt;(), U.MaxSizeBytes)</c>. 0 = no budget.
+        /// </summary>
+        public int MaxSizeBytes;
+
         public SumTypeUnionAttribute(Type interfaceType) => InterfaceType = interfaceType;
     }
 
@@ -142,15 +149,29 @@ namespace FlexCore.SumTypes.Rules
                     context.ReportDiagnostic(DiagnosticSeverity2.Error, "SUM012", $"Two sum type variants share a name, the kind enum needs unique names: {name}", iface);
                 if (duplicateNames.Count > 0) continue;
 
-                Emit(context, iface, iface, variants, isUnion: false);
+                Emit(context, iface, iface, variants, isUnion: false, maxSizeBytes: 0);
             }
 
             foreach (var union in unions)
             {
-                var iface = union.GetAttributes().First(a => a.Name == "SumTypeUnionAttribute").ConstructorArguments[0].TypeValue;
+                var attribute = union.GetAttributes().First(a => a.Name == "SumTypeUnionAttribute");
+                var iface = attribute.ConstructorArguments[0].TypeValue;
                 if (iface == null || iface.Kind != TypeKind.Interface)
                 {
                     context.ReportDiagnostic(DiagnosticSeverity2.Error, "SUM001", $"SumTypeUnion needs an interface type: {union.FullName}", union);
+                    continue;
+                }
+
+                // MaxSizeBytes: the attribute is the one definition, a hand-written member of that name would be a second
+                var maxSizeBytes = attribute.TryGetFieldValue(nameof(SumTypeUnionAttribute.MaxSizeBytes), out var maxSizeValue) && maxSizeValue.PrimitiveValue is int max ? max : 0;
+                if (maxSizeBytes < 0)
+                {
+                    context.ReportDiagnostic(DiagnosticSeverity2.Error, "SUM033", $"SumTypeUnion MaxSizeBytes must be positive (0 = no budget): {union.Name} has {maxSizeBytes}", union);
+                    continue;
+                }
+                if (maxSizeBytes > 0 && (union.GetFields().Any(f => f.Name == "MaxSizeBytes") || union.GetProperties().Any(p => p.Name == "MaxSizeBytes")))
+                {
+                    context.ReportDiagnostic(DiagnosticSeverity2.Error, "SUM034", $"{union.Name} declares MaxSizeBytes and sets it on [SumTypeUnion]: remove the member, the rule generates it", union);
                     continue;
                 }
 
@@ -190,7 +211,7 @@ namespace FlexCore.SumTypes.Rules
                 }
 
                 // Field order is the kind order.
-                Emit(context, union, iface, fields.Select(f => new Variant { Name = f.Name, Type = f.Type }).ToList(), isUnion: true);
+                Emit(context, union, iface, fields.Select(f => new Variant { Name = f.Name, Type = f.Type }).ToList(), isUnion: true, maxSizeBytes);
             }
         }
 
@@ -208,8 +229,8 @@ namespace FlexCore.SumTypes.Rules
             return implementers.Where(s => s.IsUnmanagedType).ToList();
         }
 
-        /// <summary>host: the type reopened (the interface for collect, the struct for a union).</summary>
-        static void Emit(IGenContext context, ITypeInfo host, ITypeInfo iface, List<Variant> variants, bool isUnion)
+        /// <summary>host: the type reopened (the interface for collect, the struct for a union). maxSizeBytes: 0 = no budget.</summary>
+        static void Emit(IGenContext context, ITypeInfo host, ITypeInfo iface, List<Variant> variants, bool isUnion, int maxSizeBytes)
         {
             var ifaceRef = iface.FullyQualifiedName;
             var sb = new StringBuilder();
@@ -234,6 +255,12 @@ namespace FlexCore.SumTypes.Rules
             {
                 sb.AppendLine();
                 sb.AppendLine("    [global::System.Runtime.InteropServices.FieldOffset(0)] public Types Type;");
+                if (maxSizeBytes > 0)
+                {
+                    sb.AppendLine();
+                    sb.AppendLine($"    /// <summary>Size budget from [SumTypeUnion(MaxSizeBytes = {maxSizeBytes})], checked by a test against UnsafeUtility.SizeOf&lt;{host.Name}&gt;().</summary>");
+                    sb.AppendLine($"    public const int MaxSizeBytes = {maxSizeBytes};");
+                }
                 sb.AppendLine();
                 foreach (var v in variants)
                     sb.AppendLine($"    public static implicit operator {host.Name}({v.Type.FullyQualifiedName} value) => new {host.Name} {{ Type = Types.{v.Name}, {v.Name} = value }};");
