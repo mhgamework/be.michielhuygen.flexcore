@@ -136,7 +136,7 @@ namespace FlexCore.Editor
             return rows;
         }
 
-        /// <summary>Junctions the package's checkout folder into Packages/. The path must be gitignored, so it can't be committed.</summary>
+        /// <summary>Junctions the package's checkout folder into Packages/, gitignoring that path first when nothing does yet.</summary>
         public static void Link(string project, string package)
         {
             if (!ManifestDependencies(project).Exists(d => d.Name == package))
