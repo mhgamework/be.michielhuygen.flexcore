@@ -27,7 +27,7 @@ namespace FlexCoreExample
             public float Area() => Side * Side;
         }
 
-        [SumTypeUnion(typeof(IShape), MaxSizeBytes = 16)] // generates Shape.MaxSizeBytes, a test checks the size against it
+        [SumTypeUnion(typeof(IShape), MaxSizeBytes = 16)] // generates Shape.MaxSizeBytes and a static constructor that checks the size
         [StructLayout(LayoutKind.Explicit)]
         public partial struct Shape
         {

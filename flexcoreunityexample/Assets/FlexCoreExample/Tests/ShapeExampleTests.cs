@@ -22,7 +22,11 @@ namespace FlexCoreExample.Tests
         [Test]
         public void Union_Fits_Its_MaxSizeBytes()
         {
-            Assert.LessOrEqual(System.Runtime.InteropServices.Marshal.SizeOf<Shape>(), Shape.MaxSizeBytes);
+            // The conversion runs Shape's generated static constructor, whose LogError (above MaxSizeBytes) fails the test
+            Shape shape = new Square { Side = 1 };
+
+            Assert.AreEqual(16, Shape.MaxSizeBytes);
+            Assert.AreEqual(Shape.Types.Square, shape.Type);
         }
 
         [Test]

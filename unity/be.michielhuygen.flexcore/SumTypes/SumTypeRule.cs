@@ -24,8 +24,9 @@ namespace FlexCore.SumTypes
         public readonly Type InterfaceType;
 
         /// <summary>
-        /// Opt-in size budget: generates <c>public const int MaxSizeBytes</c> on the union. The generator cannot measure a struct, so the check is
-        /// a test: <c>Assert.LessOrEqual(UnsafeUtility.SizeOf&lt;U&gt;(), U.MaxSizeBytes)</c>. 0 = no budget.
+        /// Opt-in size budget: generates <c>public const int MaxSizeBytes</c> and a static constructor that logs an error when
+        /// <c>UnsafeUtility.SizeOf</c> of the union is above it (the generator cannot measure a struct). The union then cannot declare its own
+        /// static constructor (CS0111). 0 = no budget.
         /// </summary>
         public int MaxSizeBytes;
 
@@ -258,8 +259,15 @@ namespace FlexCore.SumTypes.Rules
                 if (maxSizeBytes > 0)
                 {
                     sb.AppendLine();
-                    sb.AppendLine($"    /// <summary>Size budget from [SumTypeUnion(MaxSizeBytes = {maxSizeBytes})], checked by a test against UnsafeUtility.SizeOf&lt;{host.Name}&gt;().</summary>");
+                    sb.AppendLine($"    /// <summary>Size budget from [SumTypeUnion(MaxSizeBytes = {maxSizeBytes})], checked by the static constructor.</summary>");
                     sb.AppendLine($"    public const int MaxSizeBytes = {maxSizeBytes};");
+                    sb.AppendLine();
+                    sb.AppendLine("    // Runs before the first static member use (an implicit conversion, GetKind), once per domain. A const read or default(T) does not run it.");
+                    sb.AppendLine($"    static {host.Name}()");
+                    sb.AppendLine("    {");
+                    sb.AppendLine($"        var size = global::Unity.Collections.LowLevel.Unsafe.UnsafeUtility.SizeOf<{host.Name}>();");
+                    sb.AppendLine($"        if (size > MaxSizeBytes) global::UnityEngine.Debug.LogError($\"{host.Name} is {{size}} bytes, above its MaxSizeBytes {{MaxSizeBytes}}: move a variant's big data out or raise MaxSizeBytes on [SumTypeUnion]\");");
+                    sb.AppendLine("    }");
                 }
                 sb.AppendLine();
                 foreach (var v in variants)
