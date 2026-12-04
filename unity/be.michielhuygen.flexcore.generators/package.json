@@ -1,7 +1,7 @@
 {
   "name": "be.michielhuygen.flexcore.generators",
   "displayName": "FlexCore Generators",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "unity": "6000.0",
   "dependencies": {},
   "description": "Prebuilt Roslyn source generators and analyzers for the flex projects (DLLs only). Source: dotnet/FlexSourceGenerators in the flexcore repo; publish rebuilds the DLLs in this folder. Generators run only on assemblies that reference the be.michielhuygen.FlexSourceGenerators asmdef.",
