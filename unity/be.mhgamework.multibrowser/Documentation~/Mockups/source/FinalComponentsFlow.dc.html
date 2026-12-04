@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components: how they talk</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7fb6f2}a:hover{color:#a9cdf6}
+</style>
+</helmet>
+<div style="width: 1800px; height: 1560px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 20px; background: #161616; color: #d4d4d4; font-family: Inter, system-ui, sans-serif; font-size: 12px; overflow: hidden">
+
+<div style="color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">COMPONENT DIAGRAM · arrow: from the part that acts to the part it tells or asks; the label says what passes; answers come back on the same arrow</div>
+<svg width="1752" height="600" viewBox="0 0 1752 600" role="img" aria-label="Component diagram: five views talk only to the window shell; the shell asks the shared parts; the details pane asks the reference finder and badge providers; the asset index and reference finder talk to Unity" style="font-family: Inter, system-ui, sans-serif">
+<defs>
+<marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#bdbdbd"></path></marker>
+</defs>
+
+<rect x="10" y="10" width="1732" height="300" rx="8" fill="none" stroke="#e6e6e6" stroke-width="2" stroke-dasharray="8 6"></rect>
+<text x="26" y="34" fill="#e6e6e6" font-size="13" font-weight="700">ONE PER WINDOW · the shell creates and owns the five views</text>
+<rect x="10" y="350" width="1732" height="130" rx="8" fill="none" stroke="#6e6e6e" stroke-width="2" stroke-dasharray="8 6"></rect>
+<text x="26" y="374" fill="#bdbdbd" font-size="13" font-weight="700">SHARED · one per editor, used by every window</text>
+
+<g font-size="13" font-weight="600" text-anchor="middle">
+<rect x="30" y="60" width="200" height="52" rx="5" fill="#173a36" stroke="#4cc3b0" stroke-width="2"></rect><text x="130" y="91" fill="#c7efe8">3 Places rail</text>
+<rect x="330" y="60" width="200" height="52" rx="5" fill="#16304d" stroke="#4c9cf0" stroke-width="2"></rect><text x="430" y="91" fill="#cfe3fa">2 Top bar</text>
+<rect x="640" y="60" width="200" height="52" rx="5" fill="#3d2a1c" stroke="#e0955a" stroke-width="2"></rect><text x="740" y="91" fill="#f6dcc6">5 Filter bar</text>
+<rect x="950" y="60" width="200" height="52" rx="5" fill="#2c2440" stroke="#a68be6" stroke-width="2"></rect><text x="1050" y="91" fill="#e0d6f7">4 Asset view</text>
+<rect x="1350" y="60" width="220" height="52" rx="5" fill="#3a3118" stroke="#d4b13c" stroke-width="2"></rect><text x="1460" y="91" fill="#f1e3b0">6 Details pane</text>
+<rect x="330" y="220" width="820" height="56" rx="5" fill="#2a2a2a" stroke="#e6e6e6" stroke-width="2"></rect><text x="740" y="246" fill="#f0f0f0">1 Window shell</text>
+<text x="740" y="266" fill="#9a9a9a" font-size="11" font-weight="500">window state · layout · the one place that decides what an action does</text>
+
+<rect x="30" y="400" width="200" height="56" rx="5" fill="#222222" stroke="#8f8f8f" stroke-width="2"></rect><text x="130" y="433" fill="#e6e6e6">10 Pins and recent</text>
+<rect x="330" y="400" width="200" height="56" rx="5" fill="#222222" stroke="#8f8f8f" stroke-width="2"></rect><text x="430" y="433" fill="#e6e6e6">8 Search and filter</text>
+<rect x="640" y="400" width="200" height="56" rx="5" fill="#222222" stroke="#8f8f8f" stroke-width="2"></rect><text x="740" y="433" fill="#e6e6e6">7 Asset index</text>
+<rect x="950" y="400" width="200" height="56" rx="5" fill="#222222" stroke="#8f8f8f" stroke-width="2"></rect><text x="1050" y="433" fill="#e6e6e6">11 Asset actions</text>
+<rect x="1300" y="400" width="200" height="56" rx="5" fill="#222222" stroke="#8f8f8f" stroke-width="2"></rect><text x="1400" y="433" fill="#e6e6e6">9 Reference finder</text>
+<rect x="1530" y="400" width="200" height="56" rx="5" fill="#222222" stroke="#8f8f8f" stroke-width="2"></rect><text x="1630" y="433" fill="#e6e6e6">12 Badge providers</text>
+
+<rect x="10" y="530" width="1732" height="56" rx="5" fill="#1d1d1d" stroke="#5a5a5a" stroke-width="2"></rect><text x="876" y="563" fill="#bdbdbd">Unity editor · asset database · Search dependency index · project-changed events · Selection</text>
+</g>
+
+<g stroke="#bdbdbd" stroke-width="1.6" fill="none" marker-end="url(#ah)">
+<path d="M422 112V218"></path><path d="M438 220V114"></path>
+<path d="M732 112V218"></path><path d="M748 220V114"></path>
+<path d="M1042 112V218"></path><path d="M1058 220V114"></path>
+<path d="M200 112L330 228"></path>
+<path d="M1350 100L1152 228"></path><path d="M1152 244L1380 114"></path>
+<path d="M130 112V398"></path>
+<path d="M380 276L180 398"></path>
+<path d="M430 276V398"></path>
+<path d="M530 428H638"></path>
+<path d="M740 398V278"></path>
+<path d="M1050 276V398"></path>
+<path d="M1430 112L1400 398"></path>
+<path d="M1500 112L1620 398"></path>
+<path d="M1050 456V528"></path>
+<path d="M740 528V458"></path>
+<path d="M1400 456V528"></path>
+</g>
+
+<g font-size="11" fill="#bdbdbd">
+<text x="414" y="150" text-anchor="end">query, ×, 4 toggles,</text><text x="414" y="164" text-anchor="end">back / fwd, ⋯ settings</text>
+<text x="446" y="150">path, query, hit count</text>
+<text x="724" y="150" text-anchor="end">toggled type, Clear</text>
+<text x="756" y="150">active types, counts</text>
+<text x="1034" y="150" text-anchor="end">selection, expand,</text><text x="1034" y="164" text-anchor="end">open, rename</text>
+<text x="1066" y="150">rows + scroll policy</text>
+<text x="244" y="186">open, zoom to</text>
+<text x="1236" y="140">reveal, open, edited</text>
+<text x="1272" y="206">asset to show</text>
+<text x="140" y="330">reads lists</text>
+<text x="200" y="356">pin, real edit</text>
+<text x="438" y="330">query + types + scope</text><text x="438" y="344">→ hits, counts</text>
+<text x="584" y="420" text-anchor="middle">reads</text>
+<text x="748" y="330">project changed</text>
+<text x="1058" y="330">create, rename,</text><text x="1058" y="344">move, delete</text>
+<text x="1372" y="300" text-anchor="end">used by / uses?</text>
+<text x="1562" y="300">badges?</text>
+<text x="1058" y="500">changes assets</text>
+<text x="748" y="500">project changed</text>
+<text x="1408" y="500">dependencies, async</text>
+</g>
+</svg>
+
+<div style="display: flex; gap: 20px">
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<div style="color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">KEY FLOWS</div>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px">
+<sc-for list="{{flows}}" as="f" hint-placeholder-count="6">
+<div style="padding: 10px 14px; background: #202020; border: 1px solid #2e2e2e; border-radius: 4px; display: flex; flex-direction: column; gap: 4px">
+<div style="font-size: 13px; font-weight: 600; color: #f0f0f0">{{f.title}}</div>
+<sc-for list="{{f.steps}}" as="s" hint-placeholder-count="4">
+<div style="display: flex; gap: 6px; line-height: 16px"><span style="width: 14px; flex: none; color: #9a9a9a">{{s.i}}.</span><span>{{s.t}}</span></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+</div>
+
+<div style="width: 640px; flex: none; display: flex; flex-direction: column; gap: 10px">
+<div style="color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">PART → CODE · today vs after the split</div>
+<div style="display: flex; flex-direction: column; border: 1px solid #2e2e2e; border-radius: 4px; overflow: hidden">
+<div style="display: flex; height: 26px; align-items: center; padding: 0 10px; background: #2d2d2d; color: #a8a8a8; font-size: 11px; font-weight: 600"><div style="width: 150px">Part</div><div style="flex: 1">Today</div><div style="width: 180px">After</div></div>
+<sc-for list="{{map}}" as="m" hint-placeholder-count="12">
+<div style="display: flex; align-items: flex-start; padding: 5px 10px; background: {{m.bg}}; border-top: 1px solid #262626; line-height: 16px">
+<div style="width: 150px; flex: none; font-weight: 600; color: #e6e6e6">{{m.part}}</div>
+<div style="flex: 1; min-width: 0; color: #bdbdbd">{{m.now}}</div>
+<div style="width: 180px; flex: none; color: {{m.afterFg}}">{{m.after}}</div>
+</div>
+</sc-for>
+</div>
+<div style="color: #9a9a9a; font-size: 11px; line-height: 16px">Today the window file is 2265 lines: shell, top bar, filter chips, tree and Recent / Pinned sections live in it. The split moves parts 2 to 5 into their own view classes; the shell keeps state, layout and the one action handler.</div>
+</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":1560}}'>
+class Component extends DCLogic {
+  renderVals() {
+    function flow(title, steps) { return { title: title, steps: steps.map(function (t, i) { return { i: i + 1, t: t }; }) }; }
+    function m(part, now, after, isNew) { return { part: part, now: now, after: after, afterFg: isNew ? '#9fd9cf' : '#bdbdbd', bg: '#202020' }; }
+    return {
+      flows: [
+        flow('Type a search', [
+          'Top bar: the query goes to the shell after a 120 ms pause.',
+          'Shell stores it and asks Search and filter, which reads the Asset index: ranked hits + counts.',
+          'Asset view gets the hit rows with scroll policy "top"; the best hit is selected.',
+          'Details pane shows the best hit; Filter bar gets the new per-type counts.']),
+        flow('Click a type badge', [
+          'Filter bar → shell: type toggled.',
+          'Shell asks Search and filter; without a query the expand state stays, non-matching files and empty folders are hidden.',
+          'Asset view rebuilds with scroll policy "keep": the row under the cursor stays put.']),
+        flow('Select an asset', [
+          'Asset view → shell: selection; the shell adds a history step.',
+          'After 120 ms without arrowing, the shell hands the asset to the Details pane.',
+          'Details pane asks the Reference finder (async) and the Badge providers.',
+          'Only a real edit (dirty count) adds it to Pins and recent; the Places rail redraws, the tree never moves.']),
+        flow('Resize the window or change a ⋯ setting', [
+          'Shell picks the layout: wide (≥ 1100 px, ≥ 2.5 × height, 10 % hysteresis) or the Layout override.',
+          'It re-parents the same views: bottom or side, Split or One tree, Filter bar on the details or at the bottom when details are off.',
+          'No view is rebuilt from scratch; selection, scroll and expand state stay.']),
+        flow('Save or import in Unity', [
+          'Asset index refreshes and tells every window shell "project changed"; the Reference finder drops its cache.',
+          'Each shell stores its scroll anchor, asks Search and filter again, and hands the rows to its Asset view with policy "restore".']),
+        flow('Rename, create, move or delete', [
+          'Asset view (F2, menu) or a key → shell.',
+          'Shell asks Asset actions, which changes Unity\'s asset database.',
+          'The save flow above runs; the shell then selects the result (or the neighbour after a delete).'])
+      ],
+      map: [
+        m('1 Window shell', 'ProjectBrowserUitkWindow (state handling, Rebuild, keys, history) + ProjectBrowserWindowState', 'Window + WindowState, smaller'),
+        m('2 Top bar', 'Built inside ProjectBrowserUitkWindow', 'Own view class', true),
+        m('3 Places rail', 'Pinned / Recent tree sections inside ProjectBrowserUitkWindow', 'New view class', true),
+        m('4 Asset view', 'Tree, flat list, scroll anchor inside ProjectBrowserUitkWindow', 'Own view class (+ folder list for Split)', true),
+        m('5 Filter bar', 'Chip row inside ProjectBrowserUitkWindow', 'Own view class', true),
+        m('6 Details pane', 'ProjectBrowserDetailPane', 'Same'),
+        m('7 Asset index', 'ProjectBrowserAssetIndex, ProjectBrowserAssetEntry; owned by ProjectBrowserContext', 'Same'),
+        m('8 Search and filter', 'ProjectBrowserSearch', 'Same'),
+        m('9 Reference finder', 'ProjectBrowserReferences (+ unused search, GUID scan)', 'Same'),
+        m('10 Pins and recent', 'ProjectBrowserContext (AddRecent, pins), ProjectBrowserUserPrefs', 'Same'),
+        m('11 Asset actions', 'ProjectBrowserCreate, ProjectBrowserMoveToWindow, delete / duplicate inside the window', 'Delete / duplicate move out of the window'),
+        m('12 Badge providers', 'ProjectBrowserLfs, ProjectBrowserUitkPlugins', 'Same')
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -6,6 +6,7 @@ Core shared library for flex related projects, for now a catch all monorepo/mult
 unity/<package>/   one folder per Unity (UPM) package: package.json, asmdefs, .meta files committed
   be.michielhuygen.flexcore/             source package (SumTypes rule assembly, Local Packages editor window)
   be.michielhuygen.flexcore.generators/  prebuilt Roslyn generator/analyzer DLLs only
+  be.mhgamework.multibrowser/            MultiBrowser: editor-only project browser (IMGUI + UI Toolkit windows), opt-in per game
 dotnet/            pure .NET projects. Unity never sees these.
   FlexSourceGenerators/   generator + analyzer source (FlexSourceGenerators.sln)
   FlexLocalPackages/      the Local Packages switcher as a command, for agents and scripts
@@ -41,6 +42,9 @@ Unity rules that keep the .NET side out of the games:
 - Commit the `.meta` files. Git packages are read-only in the games, so Unity can't create them there.
 - A package is either all source or all prebuilt DLLs, never both for the same assembly.
 
+### MultiBrowser (`unity/be.mhgamework.multibrowser`)
+Editor-only project browser next to Unity's Project window: a shared core (catalogue, usages cache, search, `MultiBrowserController`) with an IMGUI and a UI Toolkit window. Opt-in: a game adds its own manifest line (below). The game is the host: it constructs `MultiBrowserController` with its `IDarkieDataProvider` and sets `MultiBrowserHost.Find` once per domain load; without a host the windows show "editor services not ready". Spec, rules for keeping it and mockups: `MultiBrowserSpec.md`, `CLAUDE.md` and `Documentation~/Mockups` in the package.
+
 ## Trying it in Unity: `flexcoreunityexample/`
 A Unity project (6000.3.3f1) whose manifest points at the packages in this repo with `file:../../unity/<package>`, so every edit here shows up on the next compile: no tag, no git URL, no switching.
 - `Assets/FlexCoreExample`: an assembly set up the way a game consumes FlexCore (references the rule assembly and `be.michielhuygen.FlexSourceGenerators`, names the rules). `Tests/`: EditMode tests on what the generators wrote.
@@ -56,6 +60,10 @@ Pin a release tag in the game's `Packages/manifest.json`:
 ```
 "be.michielhuygen.flexcore": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore#vX.Y.Z",
 "be.michielhuygen.flexcore.generators": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore.generators#vX.Y.Z"
+```
+Optional, the project browser:
+```
+"be.mhgamework.multibrowser": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.mhgamework.multibrowser#vX.Y.Z"
 ```
 Unity fetches it with the `git` on PATH, so the machine's SSH key needs read access to this repo (CI agents too).
 

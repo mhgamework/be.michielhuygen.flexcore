@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Final side dock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7fb6f2}a:hover{color:#a9cdf6}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1960px; height: 1040px; box-sizing: border-box; padding-top: 16px; display: flex; gap: 40px; background: #161616; color: #d4d4d4; font-family: Inter, system-ui, sans-serif; font-size: 12px; overflow: hidden">
+
+<sc-for list="{{states}}" as="s" hint-placeholder-count="4">
+<div style="width: 460px; flex: none; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 16px; color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; white-space: nowrap">{{s.caption}}</div>
+<div style="position: relative; width: 460px; height: 1000px; display: flex; flex-direction: column; background: #262626">
+
+<div style="height: 28px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 4px; padding: 0 4px; background: #2f2f2f; border-bottom: 1px solid #161616">
+<button aria-label="Back (Alt+Left)" style="width: 22px; height: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid #1f1f1f; border-radius: 3px; background: #3a3a3a; color: #d4d4d4"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button aria-label="Forward (Alt+Right)" style="width: 22px; height: 20px; display: flex; align-items: center; justify-content: center; border: 1px solid #1f1f1f; border-radius: 3px; background: #343434; color: #8c8c8c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<label style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; height: 22px; padding: 0 2px 0 8px; box-sizing: border-box; border-radius: 3px; background: #1f1f1f; border: 1px solid {{s.fieldBorder}}; color: #8f8f8f">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input aria-label="Search" placeholder="Search in Prefabs" value="{{s.query}}" style="flex: 1; min-width: 0; border: 0; outline: none; background: none; color: #f0f0f0; font-family: inherit; font-size: 12px">
+<span style="font-size: 11px; white-space: nowrap">{{s.hits}}</span>
+<sc-if value="{{s.searching}}" hint-placeholder-val="{{false}}">
+<button aria-label="Clear search (Esc)" title="Clear search (Esc)" style="width: 18px; height: 18px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 9px; background: #3a3a3a; color: #e0e0e0"><svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
+</sc-if>
+<span style="width: 1px; height: 14px; margin: 0 1px; background: #3a3a3a"></span>
+<sc-for list="{{toggles}}" as="g" hint-placeholder-count="4">
+<button aria-label="{{g.label}}" title="{{g.label}}" style="width: 22px; height: 18px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 2px; background: {{g.bg}}; color: {{g.fg}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{g.d}}"></path></svg></button>
+</sc-for>
+</label>
+<button aria-label="More options" style="width: 22px; height: 20px; border: 0; border-radius: 3px; background: none; color: #bdbdbd; font-size: 14px">⋯</button>
+</div>
+
+<nav aria-label="Zoom path" style="height: 22px; flex: none; display: flex; align-items: center; gap: 1px; padding: 0 6px 0 32px; background: #2a2a2a; border-bottom: 1px solid #1a1a1a">
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 11px; padding: 1px 3px">Assets</button><span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 11px; padding: 1px 3px">Source</button><span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 11px; padding: 1px 3px">SpearHat</button><span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #f0f0f0; font-size: 11px; font-weight: 600; padding: 1px 3px">Prefabs</button>
+</nav>
+
+<div style="flex: 1; min-height: 0; display: flex">
+<nav aria-label="Places, collapsed" style="width: 28px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 2px; padding-top: 3px; background: #202020; border-right: 1px solid #161616">
+<button aria-label="Pinned and recent (Alt+1)" title="Pinned and recent (Alt+1)" style="width: 24px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; border-radius: 3px; background: {{s.railBg}}; color: {{s.railFg}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></button>
+<div style="width: 16px; height: 1px; margin: 2px 0; background: #3a3a3a"></div>
+<sc-for list="{{pinned}}" as="p" hint-placeholder-count="4">
+<button aria-label="{{p.name}}" title="{{p.name}}" style="width: 24px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0; border: 0; background: none">
+<sc-if value="{{p.folder}}" hint-placeholder-val="{{true}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></sc-if>
+<sc-if value="{{p.file}}" hint-placeholder-val="{{false}}"><span style="width: 20px; height: 13px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{p.color}}; color: #111111; font-size: 7px; font-weight: 700">{{p.abbr}}</span></sc-if>
+</button>
+</sc-for>
+</nav>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; outline: 1px solid #4c87bd; outline-offset: -1px">
+<div style="height: 22px; flex: none; display: flex; align-items: center; padding: 0 10px; background: #2d2d2d; border-bottom: 1px solid #1a1a1a; color: #a8a8a8; font-size: 11px; font-weight: 600"><div style="flex: 1">Name</div><div style="width: 90px">Modified</div></div>
+<div style="flex: 1; min-height: 0; overflow: hidden">
+<sc-for list="{{s.tree}}" as="r" hint-placeholder-count="16">
+<div style="height: 22px; display: flex; align-items: center; padding-right: 10px; background: {{r.bg}}; color: {{r.fg}}">
+<div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding-left: {{r.pad}}px">
+<span style="width: 12px; flex: none; color: #8c8c8c; font-size: 9px">{{r.chev}}</span>
+<sc-if value="{{r.folder}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true" style="flex: none"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></sc-if>
+<sc-if value="{{r.file}}" hint-placeholder-val="{{true}}"><span style="flex: none; width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{r.color}}; color: #111111; font-size: 8px; font-weight: 700">{{r.abbr}}</span></sc-if>
+<span style="white-space: nowrap; font-weight: {{r.fw}}">{{r.name}}</span>
+<span style="color: {{r.dim}}; font-size: 10px">{{r.count}}</span>
+</div>
+<div style="width: 90px; color: {{r.dim}}">{{r.mod}}</div>
+</div>
+</sc-for>
+</div>
+</div>
+</div>
+
+<sc-if value="{{s.details}}" hint-placeholder-val="{{true}}">
+<div role="separator" aria-label="Resize detail pane" style="height: 4px; flex: none; background: #1a1a1a"></div>
+
+<aside aria-label="Details" style="height: 360px; flex: none; display: flex; flex-direction: column; background: #2b2b2b">
+<div role="group" aria-label="Filter by type" style="height: 28px; flex: none; box-sizing: border-box; padding: 0 6px; display: flex; align-items: center; gap: 2px; background: #262626; border-bottom: 1px solid #1a1a1a">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="9">
+<button aria-pressed="{{f.on}}" aria-label="{{f.label}}" title="{{f.label}} · {{f.count}}" style="width: 28px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid {{f.border}}; border-radius: 3px; background: {{f.badgeBg}}">
+<span style="width: 22px; height: 14px; border-radius: 2px; display: flex; align-items: center; justify-content: center; background: {{f.color}}; color: #111111; font-size: 7px; font-weight: 700; opacity: {{f.op}}">{{f.abbr}}</span>
+</button>
+</sc-for>
+<span style="flex: 1"></span>
+<span style="color: #9a9a9a; font-size: 11px; white-space: nowrap; padding-right: 4px">{{s.status}}</span>
+<button style="height: 20px; padding: 0 2px; border: 0; background: none; color: #7fb6f2; font-size: 11px">Clear</button>
+</div>
+<div style="padding: 7px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #1f1f1f">
+<span style="width: 30px; height: 20px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: #4c9cf0; color: #111111; font-size: 10px; font-weight: 700">PF</span>
+<span style="font-size: 14px; font-weight: 600; color: #f0f0f0">Barracks.prefab</span>
+<span style="flex: 1"></span>
+<span style="height: 18px; display: flex; align-items: center; padding: 0 7px; border-radius: 9px; background: #353535; color: #bdbdbd; font-size: 11px">48 KB</span>
+</div>
+<div style="padding: 8px 12px; display: flex; flex-direction: column; gap: 2px">
+<div style="height: 110px; flex: none; margin-bottom: 6px; border-radius: 4px; background: #1f1f1f; border: 1px solid #191919; display: flex; align-items: center; justify-content: center"><svg width="44" height="44" viewBox="0 0 64 64" fill="none" stroke="#6e6e6e" stroke-width="2" aria-hidden="true"><path d="M8 52h48"></path><path d="M14 52V28l18-12 18 12v24"></path><path d="M27 52V38h10v14"></path></svg></div>
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="font-size: 9px; color: #8c8c8c">▸</span>Inspector <span style="color: #9a9a9a; font-weight: 500">3 components</span></div>
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="font-size: 9px; color: #8c8c8c">▸</span>Used by <span style="color: #9a9a9a; font-weight: 500">3</span></div>
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="font-size: 9px; color: #8c8c8c">▸</span>Uses <span style="color: #9a9a9a; font-weight: 500">4</span></div>
+</div>
+</aside>
+</sc-if>
+
+<sc-if value="{{s.bar}}" hint-placeholder-val="{{false}}">
+<div role="group" aria-label="Filter by type" style="height: 28px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 2px; padding: 0 6px; background: #2a2a2a; border-top: 1px solid #161616">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="9">
+<button aria-pressed="{{f.on}}" aria-label="{{f.label}}" title="{{f.label}} · {{f.count}}" style="width: 28px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid {{f.border}}; border-radius: 3px; background: {{f.badgeBg}}">
+<span style="width: 22px; height: 14px; border-radius: 2px; display: flex; align-items: center; justify-content: center; background: {{f.color}}; color: #111111; font-size: 7px; font-weight: 700; opacity: {{f.op}}">{{f.abbr}}</span>
+</button>
+</sc-for>
+<span style="flex: 1"></span>
+<span style="color: #9a9a9a; font-size: 11px; white-space: nowrap; padding-right: 4px">{{s.status}}</span>
+<button style="height: 20px; padding: 0 2px; border: 0; background: none; color: #7fb6f2; font-size: 11px">Clear</button>
+</div>
+</sc-if>
+
+<sc-if value="{{s.placesOpen}}" hint-placeholder-val="{{false}}">
+<nav aria-label="Places" style="position: absolute; left: 28px; top: 50px; width: 230px; padding: 2px 0 6px; background: #202020; border: 1px solid #4c87bd; box-shadow: 0 8px 24px rgba(0,0,0,0.55)">
+<div style="height: 20px; display: flex; align-items: center; padding: 0 10px; color: #a8a8a8; font-size: 10px; font-weight: 700; letter-spacing: 0.06em">PINNED</div>
+<sc-for list="{{pinned}}" as="p" hint-placeholder-count="4">
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 12px">
+<sc-if value="{{p.folder}}" hint-placeholder-val="{{true}}"><svg width="13" height="13" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true" style="flex: none"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></sc-if>
+<sc-if value="{{p.file}}" hint-placeholder-val="{{false}}"><span style="flex: none; width: 20px; height: 13px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{p.color}}; color: #111111; font-size: 7px; font-weight: 700">{{p.abbr}}</span></sc-if>
+<span style="white-space: nowrap">{{p.name}}</span>
+</div>
+</sc-for>
+<div style="height: 20px; margin-top: 4px; display: flex; align-items: center; padding: 0 10px; color: #a8a8a8; font-size: 10px; font-weight: 700; letter-spacing: 0.06em">RECENT</div>
+<sc-for list="{{recent}}" as="p" hint-placeholder-count="7">
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; padding: 0 8px 0 12px; background: {{p.bg}}; color: {{p.fg}}">
+<span style="flex: none; width: 20px; height: 13px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{p.color}}; color: #111111; font-size: 7px; font-weight: 700">{{p.abbr}}</span>
+<span style="white-space: nowrap">{{p.name}}</span>
+</div>
+</sc-for>
+</nav>
+</sc-if>
+
+</div>
+</div>
+</sc-for>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1960,"height":1040}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var T = {
+      folder: { abbr: '', color: '' },
+      prefab: { abbr: 'PF', color: '#4c9cf0' },
+      mat: { abbr: 'MT', color: '#e0955a' },
+      fbx: { abbr: 'FBX', color: '#62c283' },
+      anim: { abbr: 'AN', color: '#d4b13c' },
+      so: { abbr: 'SO', color: '#a3a3a3' }
+    };
+    var D = {
+      zoom: 'M12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M12 10.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3',
+      tree: 'M6 4v16M6 8h5M6 16h5M13 6h6v4h-6zM13 14h6v4h-6z',
+      fuzzy: 'M3 14c3-5 6-5 9 0s6 5 9 0',
+      thirdParty: 'M4 8l8-4 8 4v8l-8 4-8-4zM3 3l18 18'
+    };
+    function tog(label, d, on) { return { label: label, d: d, bg: on ? '#2c5d87' : 'transparent', fg: on ? '#ffffff' : '#a8a8a8' }; }
+    function place(kind, name, sel) {
+      var t = T[kind];
+      return { folder: kind === 'folder', file: kind !== 'folder', abbr: t.abbr, color: t.color, name: name, bg: sel ? '#2c5d87' : 'transparent', fg: sel ? '#ffffff' : '#d4d4d4' };
+    }
+    function row(depth, kind, name, opts) {
+      opts = opts || {};
+      var t = T[kind];
+      var sel = !!opts.sel;
+      return { pad: 6 + depth * 16, chev: kind === 'folder' ? (opts.open ? '▾' : '▸') : '', folder: kind === 'folder', file: kind !== 'folder',
+        abbr: t.abbr, color: t.color, name: name, count: opts.count || '', mod: opts.mod || '', fw: kind === 'folder' ? 500 : 400,
+        bg: sel ? '#2c5d87' : 'transparent', fg: sel ? '#ffffff' : '#d4d4d4', dim: sel ? '#c6d7ea' : '#9a9a9a' };
+    }
+    function filter(label, abbr, color, count, on) {
+      return { label: label, abbr: abbr, color: color, count: count, on: on, bg: on ? '#2c5d87' : '#343434', border: on ? '#4c87bd' : '#1f1f1f',
+        badgeBg: on ? '#2c5d87' : 'transparent', op: count === 0 ? 0.45 : 1,
+        fg: on ? '#ffffff' : (count === 0 ? '#8f8f8f' : '#d4d4d4'), countFg: on ? '#c6d7ea' : '#9a9a9a' };
+    }
+    var browse = [
+      row(0, 'folder', 'AbilityIcons', { count: '12', mod: '12 Oct 10:04' }),
+      row(0, 'folder', 'Buildings', { open: true, count: '6', mod: '27 Oct 14:02' }),
+      row(1, 'prefab', 'Barracks.prefab', { sel: true, mod: '27 Oct 14:02' }),
+      row(1, 'mat', 'Barracks_Mat.mat', { mod: '26 Oct 17:15' }),
+      row(1, 'prefab', 'Farm.prefab', { mod: '19 Oct 13:20' }),
+      row(1, 'mat', 'Farm_Mat.mat', { mod: '19 Oct 13:02' }),
+      row(1, 'prefab', 'Watchtower.prefab', { mod: '15 Oct 09:55' }),
+      row(1, 'prefab', 'Wall_Segment.prefab', { mod: '11 Oct 12:10' }),
+      row(0, 'folder', 'Effects', { count: '9', mod: '24 Oct 08:31' }),
+      row(0, 'folder', 'Projectiles', { count: '4', mod: '22 Oct 16:10' }),
+      row(0, 'folder', 'UI', { count: '7', mod: '21 Oct 10:02' }),
+      row(0, 'folder', 'Units', { open: true, count: '12', mod: '26 Oct 11:44' }),
+      row(1, 'folder', 'Marine', { count: '3', mod: '26 Oct 11:44' }),
+      row(1, 'folder', 'Rat', { count: '2', mod: '18 Oct 15:03' }),
+      row(1, 'folder', 'Tank', { count: '2', mod: '17 Oct 09:27' }),
+      row(1, 'folder', 'Worker', { count: '2', mod: '16 Oct 13:50' })
+    ];
+    var hits = [
+      row(0, 'folder', 'Buildings', { open: true }),
+      row(1, 'prefab', 'Barracks.prefab', { sel: true, mod: '27 Oct 14:02' }),
+      row(1, 'mat', 'Barracks_Mat.mat', { mod: '26 Oct 17:15' }),
+      row(1, 'folder', '_Variants', { open: true }),
+      row(2, 'prefab', 'Barracks_Ruined.prefab', { mod: '25 Oct 16:48' }),
+      row(2, 'mat', 'Barracks_Ruined_Mat.mat', { mod: '25 Oct 16:40' }),
+      row(0, 'folder', 'UI', { open: true }),
+      row(1, 'folder', 'Buttons', { open: true }),
+      row(2, 'prefab', 'BuildBarracks_Button.prefab', { mod: '21 Oct 10:02' }),
+      row(2, 'mat', 'BuildBarracks_Icon.mat', { mod: '21 Oct 09:58' })
+    ];
+    return {
+      toggles: [tog('Scope: search in Prefabs (Alt+S)', D.zoom, false), tog('Results as tree (Alt+L)', D.tree, false), tog('Fuzzy match (Alt+Z)', D.fuzzy, false), tog('Hide third-party (Alt+H)', D.thirdParty, true)],
+      filters: [filter('Textures', 'TX', '#a68be6', 14, false), filter('Materials', 'MT', '#e0955a', 9, true), filter('Models', 'FBX', '#62c283', 6, false),
+        filter('Prefabs', 'PF', '#4c9cf0', 31, true), filter('Game prefabs', 'GP', '#6fb3f5', 12, false), filter('Scenes', 'SC', '#e07a76', 2, false),
+        filter('Configs', 'SO', '#a3a3a3', 5, false), filter('Audio', 'AU', '#4cc3b0', 0, false), filter('Animations', 'AN', '#d4b13c', 7, false)],
+      pinned: [place('folder', 'Buildings'), place('folder', 'Units'), place('folder', 'ThirdParty'), place('mat', 'Infested_Standard.mat')],
+      recent: [place('prefab', 'Marine.prefab', true), place('mat', 'Marine_Mat.mat'), place('prefab', 'Barracks.prefab'), place('fbx', 'Barracks.fbx'), place('anim', 'Rat_Run.anim'), place('so', 'MarineConfig.asset')],
+      states: [
+        { caption: 'BROWSING · filter badges on top of the details', query: '', searching: false, hits: '', fieldBorder: '#454545', tree: browse, placesOpen: false, railBg: 'transparent', railFg: '#a8a8a8', details: true, bar: false, status: '6 of 12' },
+        { caption: 'PINNED + RECENT · clock or Alt+1', query: '', searching: false, hits: '', fieldBorder: '#454545', tree: browse, placesOpen: true, railBg: '#2c5d87', railFg: '#ffffff', details: true, bar: false, status: '6 of 12' },
+        { caption: 'SEARCHING · "barr", × clears', query: 'barr', searching: true, hits: '6 hits', fieldBorder: '#4c87bd', tree: hits, placesOpen: false, railBg: 'transparent', railFg: '#a8a8a8', details: true, bar: false, status: '6 hits' },
+        { caption: 'DETAILS OFF · same badges at the bottom', query: '', searching: false, hits: '', fieldBorder: '#454545', tree: browse, placesOpen: false, railBg: 'transparent', railFg: '#a8a8a8', details: false, bar: true, status: '6 of 12' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

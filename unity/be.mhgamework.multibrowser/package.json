@@ -1,0 +1,19 @@
+{
+  "name": "be.mhgamework.multibrowser",
+  "version": "0.4.2",
+  "displayName": "MultiBrowser",
+  "description": "Editor-only project browser next to Unity's Project window: a shared core with an IMGUI and a UI Toolkit window",
+  "unity": "6000.0",
+  "keywords": [
+    "project",
+    "browser",
+    "assets",
+    "editor"
+  ],
+  "author": {
+    "name": "Michiel Huygen",
+    "email": "mhgamework@gmail.com",
+    "url": "https://www.michielhuygen.be"
+  },
+  "testables": ["be.mhgamework.multibrowser.Tests.Editor"]
+}

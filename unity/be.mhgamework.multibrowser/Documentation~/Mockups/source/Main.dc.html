@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Project Browser main view</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7fb6f2}a:hover{color:#a9cdf6}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1280px; height: 720px; box-sizing: border-box; display: flex; flex-direction: column; background: #1c1c1c; color: #d4d4d4; font-family: Inter, system-ui, sans-serif; font-size: 12px; overflow: hidden">
+
+<div style="height: 28px; display: flex; align-items: flex-end; gap: 2px; padding-left: 6px; background: #191919">
+<button style="height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 4px 4px 0 0; background: #2b2b2b; color: #e6e6e6; font-size: 12px; font-weight: 600">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c9a25a" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+Prefabs
+</button>
+<button style="height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 4px 4px 0 0; background: #222222; color: #a3a3a3; font-size: 12px">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#8c8c8c" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+Shaders
+</button>
+<button style="height: 24px; display: flex; align-items: center; gap: 6px; padding: 0 12px; border: 0; border-radius: 4px 4px 0 0; background: #222222; color: #a3a3a3; font-size: 12px">Inspector</button>
+</div>
+
+<div style="height: 36px; display: flex; align-items: center; gap: 8px; padding: 0 8px; background: #2f2f2f; border-bottom: 1px solid #161616">
+<button aria-label="Back" style="width: 26px; height: 24px; display: flex; align-items: center; justify-content: center; border: 1px solid #1f1f1f; border-radius: 4px; background: #3a3a3a; color: #d4d4d4">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+</button>
+<button aria-label="Forward" style="width: 26px; height: 24px; display: flex; align-items: center; justify-content: center; border: 1px solid #1f1f1f; border-radius: 4px; background: #343434; color: #8c8c8c">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg>
+</button>
+<nav aria-label="Zoom path" style="display: flex; align-items: center; gap: 2px; height: 24px; padding: 0 6px; border-radius: 4px; background: #262626; border: 1px solid #1f1f1f">
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 12px; padding: 2px 4px">Assets</button>
+<span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 12px; padding: 2px 4px">Source</button>
+<span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 12px; padding: 2px 4px">SpearHat</button>
+<span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #f0f0f0; font-size: 12px; font-weight: 600; padding: 2px 4px">Prefabs</button>
+</nav>
+<div style="flex: 1"></div>
+<label style="display: flex; align-items: center; gap: 6px; width: 300px; height: 24px; padding: 0 8px; box-sizing: border-box; border-radius: 4px; background: #1f1f1f; border: 1px solid #454545; color: #8f8f8f">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input aria-label="Search" placeholder="Search in Prefabs" style="flex: 1; min-width: 0; border: 0; outline: none; background: none; color: #e6e6e6; font-family: inherit; font-size: 12px">
+<span style="color: #8f8f8f; font-size: 11px">Ctrl+K</span>
+</label>
+<div role="group" aria-label="Search scope" style="display: flex; border: 1px solid #1f1f1f; border-radius: 4px; overflow: hidden">
+<button style="height: 24px; padding: 0 10px; border: 0; background: #2c5d87; color: #ffffff; font-size: 12px">Prefabs</button>
+<button style="height: 24px; padding: 0 10px; border: 0; background: #3a3a3a; color: #bdbdbd; font-size: 12px">Whole project</button>
+</div>
+</div>
+
+<div style="height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 8px; background: #2a2a2a; border-bottom: 1px solid #161616">
+<sc-for list="{{chips}}" as="c" hint-placeholder-count="9">
+<button style="height: 22px; padding: 0 10px; border-radius: 11px; border: 1px solid {{c.border}}; background: {{c.bg}}; color: {{c.fg}}; font-size: 11px; font-weight: 500">{{c.label}}</button>
+</sc-for>
+<div style="flex: 1"></div>
+<label style="display: flex; align-items: center; gap: 6px; color: #d4d4d4; font-size: 11px">
+<input type="checkbox" checked aria-label="Hide third-party" style="margin: 0; accent-color: #4c9cf0">
+Hide third-party
+</label>
+</div>
+
+<div style="flex: 1; min-height: 0; display: flex">
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; background: #262626">
+<div style="height: 24px; display: flex; align-items: center; padding: 0 12px 0 10px; background: #2d2d2d; border-bottom: 1px solid #1a1a1a; color: #a8a8a8; font-size: 11px; font-weight: 600">
+<div style="flex: 1">Name</div>
+<div style="width: 64px">Status</div>
+<div style="width: 90px">Type</div>
+<div style="width: 120px">Modified ▾</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding-top: 4px">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="20">
+<sc-if value="{{r.hdr}}" hint-placeholder-val="{{false}}">
+<div style="height: 24px; display: flex; align-items: center; gap: 6px; padding: 6px 12px 0 10px; box-sizing: border-box; color: #a8a8a8; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">
+<span style="width: 12px; font-size: 9px">{{r.chev}}</span>{{r.name}}
+<span style="color: #8f8f8f; font-weight: 500; letter-spacing: 0; text-transform: none; font-size: 11px">{{r.sub}}</span>
+</div>
+</sc-if>
+<sc-if value="{{r.item}}" hint-placeholder-val="{{true}}">
+<div style="height: 22px; display: flex; align-items: center; padding-right: 12px; background: {{r.bg}}; color: {{r.fg}}">
+<div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding-left: {{r.pad}}px">
+<span style="width: 12px; flex: none; color: #8c8c8c; font-size: 9px">{{r.chev}}</span>
+<sc-if value="{{r.folder}}" hint-placeholder-val="{{false}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true" style="flex: none"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+</sc-if>
+<sc-if value="{{r.file}}" hint-placeholder-val="{{true}}">
+<span style="flex: none; width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{r.color}}; color: #111111; font-size: 8px; font-weight: 700">{{r.abbr}}</span>
+</sc-if>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: {{r.fw}}">{{r.name}}</span>
+<span style="white-space: nowrap; color: {{r.dim}}; font-size: 11px">{{r.sub}}</span>
+</div>
+<div style="width: 64px; display: flex; align-items: center">
+<sc-if value="{{r.al}}" hint-placeholder-val="{{false}}">
+<svg role="img" aria-label="Used by asset loader" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4cc3b0" stroke-width="2.2"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>
+</sc-if>
+</div>
+<div style="width: 90px; color: {{r.dim}}">{{r.type}}</div>
+<div style="width: 120px; color: {{r.dim}}">{{r.mod}}</div>
+</div>
+</sc-if>
+</sc-for>
+</div>
+<div style="height: 24px; display: flex; align-items: center; gap: 16px; padding: 0 10px; background: #2d2d2d; border-top: 1px solid #1a1a1a; color: #a8a8a8; font-size: 11px">
+<span>812 items in Prefabs · 1 selected</span>
+<div style="flex: 1"></div>
+<label style="display: flex; align-items: center; gap: 6px">
+<input type="checkbox" aria-label="Follow Selection" style="margin: 0; accent-color: #4c9cf0">
+Follow Selection
+</label>
+</div>
+</div>
+
+<aside aria-label="Details" style="width: 400px; flex: none; display: flex; flex-direction: column; background: #2b2b2b; border-left: 1px solid #161616; overflow: hidden">
+<div style="padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #1f1f1f">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #4c9cf0; color: #111111; font-size: 10px; font-weight: 700">PF</span>
+<div style="font-size: 15px; font-weight: 600; color: #f0f0f0">Barracks.prefab</div>
+</div>
+<div style="display: flex; align-items: center; gap: 6px; color: #9a9a9a; font-size: 11px">
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">Assets/Source/SpearHat/Prefabs/Buildings/Barracks.prefab</span>
+<button aria-label="Copy path" style="flex: none; border: 0; background: none; color: #9a9a9a; padding: 2px">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>
+</button>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="height: 20px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 10px; background: #203a36; color: #7fdccc; font-size: 11px">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"></path><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"></path></svg>
+Asset loader · Buildings/Barracks
+</span>
+<span style="height: 20px; display: flex; align-items: center; padding: 0 8px; border-radius: 10px; background: #353535; color: #bdbdbd; font-size: 11px">Prefab · 48 KB · 27 Oct 14:02</span>
+<span style="height: 20px; display: flex; align-items: center; padding: 0 8px; border-radius: 10px; background: #353535; color: #bdbdbd; font-size: 11px">LFS: no</span>
+</div>
+</div>
+
+<div style="margin: 12px 16px 0; height: 168px; border-radius: 6px; background: #1f1f1f; border: 1px solid #191919; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: #8f8f8f">
+<svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6e6e6e" stroke-width="2" aria-hidden="true"><path d="M8 52h48"></path><path d="M14 52V28l18-12 18 12v24"></path><path d="M27 52V38h10v14"></path><path d="M20 32h6M38 32h6"></path></svg>
+<span style="font-size: 11px">Prefab preview · drag to orbit</span>
+</div>
+
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 0 0">
+<div style="height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 16px; color: #d4d4d4; font-weight: 600">
+<span style="width: 10px; font-size: 9px; color: #8c8c8c">▾</span>Inspector
+<div style="flex: 1"></div>
+<button style="border: 0; background: none; color: #7fb6f2; font-size: 11px">Open in Inspector</button>
+</div>
+<sc-for list="{{components}}" as="c" hint-placeholder-count="3">
+<div style="height: 22px; margin: 0 16px 2px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-radius: 3px; background: #333333; color: #cfcfcf">
+<span style="font-size: 9px; color: #8c8c8c">▸</span>{{c}}
+</div>
+</sc-for>
+
+<div style="height: 26px; margin-top: 8px; display: flex; align-items: center; gap: 6px; padding: 0 16px; color: #d4d4d4; font-weight: 600">
+<span style="width: 10px; font-size: 9px; color: #8c8c8c">▾</span>Used by <span style="color: #9a9a9a; font-weight: 500">3</span>
+</div>
+<sc-for list="{{usedBy}}" as="u" hint-placeholder-count="3">
+<div style="height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 32px">
+<span style="flex: none; width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{u.color}}; color: #111111; font-size: 8px; font-weight: 700">{{u.abbr}}</span>
+<span style="color: #dcdcdc; white-space: nowrap">{{u.name}}</span>
+<span style="color: #9a9a9a; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{u.sub}}</span>
+</div>
+</sc-for>
+
+<div style="height: 26px; margin-top: 8px; display: flex; align-items: center; gap: 6px; padding: 0 16px; color: #d4d4d4; font-weight: 600">
+<span style="width: 10px; font-size: 9px; color: #8c8c8c">▾</span>Uses <span style="color: #9a9a9a; font-weight: 500">4</span>
+</div>
+<sc-for list="{{uses}}" as="u" hint-placeholder-count="4">
+<div style="height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 32px">
+<span style="flex: none; width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{u.color}}; color: #111111; font-size: 8px; font-weight: 700">{{u.abbr}}</span>
+<span style="color: #dcdcdc; white-space: nowrap">{{u.name}}</span>
+<span style="color: #9a9a9a; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{u.sub}}</span>
+</div>
+</sc-for>
+</div>
+</aside>
+
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var T = {
+      folder: { abbr: '', color: '', type: 'Folder' },
+      prefab: { abbr: 'PF', color: '#4c9cf0', type: 'Prefab' },
+      mat: { abbr: 'MT', color: '#e0955a', type: 'Material' },
+      tex: { abbr: 'TX', color: '#a68be6', type: 'Texture' },
+      fbx: { abbr: 'FBX', color: '#62c283', type: 'Model' },
+      anim: { abbr: 'AN', color: '#d4b13c', type: 'Animation' },
+      so: { abbr: 'SO', color: '#a3a3a3', type: 'Config' },
+      cs: { abbr: 'CS', color: '#7ab3e0', type: 'Script' },
+      scene: { abbr: 'SC', color: '#e07a76', type: 'Scene' }
+    };
+    function hdr(name, sub) { return { hdr: true, item: false, chev: '▾', name: name, sub: sub || '' }; }
+    function row(depth, kind, name, opts) {
+      opts = opts || {};
+      var t = T[kind];
+      var sel = !!opts.sel;
+      return {
+        hdr: false, item: true,
+        pad: 10 + depth * 16,
+        chev: kind === 'folder' ? (opts.open ? '▾' : '▸') : '',
+        folder: kind === 'folder', file: kind !== 'folder',
+        abbr: t.abbr, color: t.color, type: t.type,
+        name: name, sub: opts.sub || '', al: !!opts.al,
+        mod: opts.mod || '',
+        fw: kind === 'folder' ? 500 : 400,
+        bg: sel ? '#2c5d87' : 'transparent',
+        fg: sel ? '#ffffff' : '#d4d4d4',
+        dim: sel ? '#c6d7ea' : '#9a9a9a'
+      };
+    }
+    var rows = [
+      hdr('Pinned'),
+      row(0, 'folder', 'Buildings', { sub: 'Prefabs', mod: '27 Oct 14:02' }),
+      row(0, 'so', 'Infested_Standard.asset', { sub: 'Assets', mod: '20 Oct 09:41' }),
+      hdr('Recent'),
+      row(0, 'prefab', 'Barracks.prefab', { sub: 'Prefabs/Buildings', al: true, mod: '27 Oct 14:02' }),
+      row(0, 'mat', 'Barracks_Mat.mat', { sub: 'Prefabs/Buildings', al: true, mod: '26 Oct 17:15' }),
+      row(0, 'anim', 'Rat_Run.anim', { sub: 'Prefabs/Animations/Rat', mod: '22 Oct 11:30' }),
+      hdr('Prefabs', 'zoom root'),
+      row(0, 'folder', 'AbilityIcons', { mod: '12 Oct 10:04' }),
+      row(0, 'folder', 'Animations', { mod: '22 Oct 11:30' }),
+      row(0, 'folder', 'Buildings', { open: true, mod: '27 Oct 14:02' }),
+      row(1, 'folder', '_Variants', { mod: '25 Oct 16:48' }),
+      row(1, 'prefab', 'Barracks.prefab', { al: true, sel: true, mod: '27 Oct 14:02' }),
+      row(1, 'fbx', 'Barracks.fbx', { mod: '03 Sep 08:12' }),
+      row(1, 'tex', 'Barracks_Albedo.png', { mod: '03 Sep 08:12' }),
+      row(1, 'mat', 'Barracks_Mat.mat', { al: true, mod: '26 Oct 17:15' }),
+      row(1, 'prefab', 'Farm.prefab', { al: true, mod: '19 Oct 13:20' }),
+      row(1, 'prefab', 'Watchtower.prefab', { al: true, mod: '15 Oct 09:55' }),
+      row(0, 'folder', 'Decals', { mod: '08 Oct 15:31' }),
+      row(0, 'folder', 'Effects', { mod: '24 Oct 12:07' }),
+      row(0, 'folder', 'Projectiles', { mod: '17 Oct 18:44' }),
+      row(0, 'folder', 'Units', { mod: '27 Oct 10:26' })
+    ];
+    function chip(label, on) {
+      return { label: label, bg: on ? '#2c5d87' : '#333333', fg: on ? '#ffffff' : '#cfcfcf', border: on ? '#4c87bd' : '#454545' };
+    }
+    return {
+      rows: rows,
+      chips: [chip('Textures'), chip('Materials'), chip('Models'), chip('Prefabs'), chip('Game prefabs'), chip('Scenes'), chip('Configs'), chip('Audio'), chip('Animations')],
+      components: ['Transform', 'Mesh Renderer', 'Building Authoring'],
+      usedBy: [
+        { abbr: 'CFG', color: '#4cc3b0', name: 'Config store', sub: 'Buildings/Barracks' },
+        { abbr: 'PF', color: '#4c9cf0', name: 'Barracks_Ruined.prefab', sub: 'Buildings/_Variants' },
+        { abbr: 'SC', color: '#e07a76', name: 'Tutorial.unity', sub: 'Prefabs/Scenarios' }
+      ],
+      uses: [
+        { abbr: 'FBX', color: '#62c283', name: 'Barracks.fbx', sub: 'Buildings' },
+        { abbr: 'MT', color: '#e0955a', name: 'Barracks_Mat.mat', sub: 'Buildings' },
+        { abbr: 'TX', color: '#a68be6', name: 'Barracks_Albedo.png', sub: 'Buildings' },
+        { abbr: 'CS', color: '#7ab3e0', name: 'BuildingAuthoring.cs', sub: 'Source/SpearHat/Core' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>
