@@ -22,8 +22,8 @@ namespace UnityEngine { public static class Debug { public static string Last; p
     // Its own syntax tree: an assembly attribute can't follow the target's namespaces.
     const string UseRule = "[assembly: FlexGenerators.Contracts.UseGeneratorRules(typeof(FlexCore.SumTypes.Rules.SumTypeRule))]";
 
-    // A tagged struct the way StarshipTroopers' UnitOrder is: its own enum with kinds that have no field (None, Retired),
-    // variants holding class references, a ref parameter.
+    // A tagged struct the way StarshipTroopers' UnitOrder is: its own enum, variants holding class references, a ref
+    // parameter. None has no field, like a union's None.
     const string Tagged = @"
 using FlexCore.SumTypes;
 namespace App
@@ -31,7 +31,7 @@ namespace App
     public class Target { public int Hp; }
     public struct Ctx { public int Calls; }
 
-    public enum OrderTypes { None, Attack, Retired, Move }
+    public enum OrderTypes { None, Attack, Move }
 
     public interface IOrder
     {
@@ -66,27 +66,28 @@ namespace App
 
     public static class Probe
     {
-        // calls|result per kind: the dispatch reaches the variant's field, fieldless kinds do nothing and return default
+        // results and calls: the dispatch reaches the variant's field; a kind without a field logs and returns default
         public static string Run()
         {
             var ctx = new Ctx();
             var attack = new Order { Type = OrderTypes.Attack, Attack = new AttackOrder { Target = new Target { Hp = 0 } } };
             var move = new Order { Type = OrderTypes.Move, Move = new MoveOrder { Distance = 5 } };
-            var none = new Order { Type = OrderTypes.None };
-            var retired = new Order { Type = OrderTypes.Retired };
-            var r = $""{attack.IsComplete(ref ctx, 0)} {move.IsComplete(ref ctx, 3)} {none.IsComplete(ref ctx, 0)} {retired.IsComplete(ref ctx, 0)}"";
-            attack.Update(ref ctx); move.Update(ref ctx); none.Update(ref ctx);
+            var r = $""{attack.IsComplete(ref ctx, 0)} {move.IsComplete(ref ctx, 3)}"";
+            attack.Update(ref ctx); move.Update(ref ctx);
+            UnityEngine.Debug.Last = null;
+            var noneDone = new Order { Type = OrderTypes.None }.IsComplete(ref ctx, 0);
+            var none = UnityEngine.Debug.Last;
             UnityEngine.Debug.Last = null;
             new Order { Type = (OrderTypes)42 }.Update(ref ctx);
-            return $""{r} calls={ctx.Calls} unknown={UnityEngine.Debug.Last}"";
+            return $""{r} {noneDone} calls={ctx.Calls} none={none} unknown={UnityEngine.Debug.Last}"";
         }
     }
 }";
 
     /// <summary>
     /// What: a tagged struct with managed variants generates dispatch bodies that compile and call the variant field.
-    /// Why: SumTypeTagged exists for structs that can't be unions (class references, savegamed layout); fieldless kinds
-    /// must stay silent (an Update on None runs every frame), an invalid kind still logs.
+    /// Why: SumTypeTagged exists for structs that can't be unions (class references, savegamed layout). Error logging is
+    /// the same as a union's: a kind without a field (None) and an invalid value both log "Unknown kind" and return default.
     /// </summary>
     [Fact]
     public void Tagged_Dispatches_To_The_Field_Of_The_Kind()
@@ -94,9 +95,9 @@ namespace App
         var assembly = Build(Tagged + UnityStub, out var errors, out var generated);
         Assert.Empty(errors);
         Assert.Contains("case global::App.OrderTypes.Attack: { return Attack.IsComplete(ref ctx, frame); }", generated);
-        Assert.Contains("case global::App.OrderTypes.Retired:", generated);
+        Assert.DoesNotContain("case global::App.OrderTypes.None", generated);
         var result = (string)assembly!.GetType("App.Probe")!.GetMethod("Run")!.Invoke(null, null)!;
-        Assert.Equal("True False False False calls=112 unknown=Unknown Order kind in Update: 42", result);
+        Assert.Equal("True False False calls=112 none=Unknown Order kind in IsComplete: None unknown=Unknown Order kind in Update: 42", result);
     }
 
     /// <summary>What: static dispatch on a tagged struct is SUM020. Why: there is no generated Types to take as kind.</summary>
