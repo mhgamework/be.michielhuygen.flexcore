@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Components: where each part sits</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7fb6f2}a:hover{color:#a9cdf6}
+</style>
+</helmet>
+<div style="width: 1800px; height: 1400px; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; gap: 22px; background: #161616; color: #d4d4d4; font-family: Inter, system-ui, sans-serif; font-size: 12px; overflow: hidden">
+
+<div style="display: flex; gap: 32px; align-items: flex-start">
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">BOTTOM DOCK · details on</div>
+<div style="position: relative; width: 1000px; height: 300px; box-sizing: border-box; padding: 8px; border: 2px dashed #e6e6e6; border-radius: 6px; display: flex; flex-direction: column; gap: 6px">
+<div style="height: 34px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: rgba(76,156,240,0.16); border: 2px solid #4c9cf0; border-radius: 4px; color: #cfe3fa"><span style="width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #4c9cf0; color: #111111; font-weight: 700">2</span>Top bar · back / fwd · breadcrumb · search field, ×, 4 toggles · ⋯ menu</div>
+<div style="flex: 1; min-height: 0; display: flex; gap: 6px">
+<div style="width: 150px; flex: none; display: flex; flex-direction: column; gap: 6px; padding: 10px; box-sizing: border-box; background: rgba(76,195,176,0.16); border: 2px solid #4cc3b0; border-radius: 4px; color: #c7efe8"><span style="width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #4cc3b0; color: #111111; font-weight: 700">3</span>Places rail<span style="color: #9fd9cf; font-size: 11px">Pinned · Recent</span></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; padding: 10px; box-sizing: border-box; background: rgba(166,139,230,0.16); border: 2px solid #a68be6; border-radius: 4px; color: #e0d6f7">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #a68be6; color: #111111; font-weight: 700">4</span>Asset view</div>
+<div style="flex: 1; display: flex; gap: 6px">
+<div style="width: 140px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px dashed #a68be6; border-radius: 3px; color: #c9b9ef; font-size: 11px; text-align: center">Folders<br>(Split only)</div>
+<div style="flex: 1; display: flex; align-items: center; justify-content: center; border: 1px dashed #a68be6; border-radius: 3px; color: #c9b9ef; font-size: 11px; text-align: center">Contents (Split) or the one tree (One tree)</div>
+</div>
+</div>
+<div style="width: 290px; flex: none; display: flex; flex-direction: column; gap: 6px">
+<div style="height: 32px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: rgba(224,149,90,0.18); border: 2px solid #e0955a; border-radius: 4px; color: #f6dcc6"><span style="width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #e0955a; color: #111111; font-weight: 700">5</span>Filter bar · type badges</div>
+<div style="flex: 1; display: flex; flex-direction: column; gap: 6px; padding: 10px; box-sizing: border-box; background: rgba(212,177,60,0.16); border: 2px solid #d4b13c; border-radius: 4px; color: #f1e3b0"><span style="width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #d4b13c; color: #111111; font-weight: 700">6</span>Details pane<span style="color: #d9c68a; font-size: 11px">header · preview · inspector · used by / uses</span></div>
+</div>
+</div>
+<div style="position: absolute; left: 12px; bottom: -26px; display: flex; align-items: center; gap: 8px; color: #e6e6e6"><span style="width: 20px; height: 20px; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: #e6e6e6; color: #111111; font-weight: 700">1</span>Window shell: the dashed frame; arranges 2 to 6 and decides what every action does</div>
+</div>
+
+<div style="margin-top: 26px; color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">BOTTOM DOCK · details off</div>
+<div style="width: 1000px; height: 150px; box-sizing: border-box; padding: 8px; border: 2px dashed #e6e6e6; border-radius: 6px; display: flex; flex-direction: column; gap: 6px">
+<div style="height: 26px; flex: none; display: flex; align-items: center; gap: 8px; padding: 0 10px; background: rgba(76,156,240,0.16); border: 2px solid #4c9cf0; border-radius: 4px; color: #cfe3fa; font-size: 11px">2 Top bar</div>
+<div style="flex: 1; display: flex; gap: 6px">
+<div style="width: 150px; flex: none; padding: 6px 10px; box-sizing: border-box; background: rgba(76,195,176,0.16); border: 2px solid #4cc3b0; border-radius: 4px; color: #c7efe8; font-size: 11px">3 Places rail</div>
+<div style="flex: 1; padding: 6px 10px; box-sizing: border-box; background: rgba(166,139,230,0.16); border: 2px solid #a68be6; border-radius: 4px; color: #e0d6f7; font-size: 11px">4 Asset view takes the width</div>
+</div>
+<div style="height: 26px; flex: none; display: flex; align-items: center; padding: 0 10px; background: rgba(224,149,90,0.18); border: 2px solid #e0955a; border-radius: 4px; color: #f6dcc6; font-size: 11px">5 Filter bar moves to the bottom: same part, other spot</div>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 8px">
+<div style="color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">SIDE DOCK · same parts, stacked</div>
+<div style="width: 240px; height: 520px; box-sizing: border-box; padding: 8px; border: 2px dashed #e6e6e6; border-radius: 6px; display: flex; flex-direction: column; gap: 6px">
+<div style="height: 44px; flex: none; padding: 4px 8px; box-sizing: border-box; background: rgba(76,156,240,0.16); border: 2px solid #4c9cf0; border-radius: 4px; color: #cfe3fa; font-size: 11px">2 Top bar<br>+ breadcrumb row</div>
+<div style="flex: 1; display: flex; gap: 6px">
+<div style="width: 26px; flex: none; display: flex; align-items: flex-start; justify-content: center; padding-top: 6px; box-sizing: border-box; background: rgba(76,195,176,0.16); border: 2px solid #4cc3b0; border-radius: 4px; color: #c7efe8; font-size: 11px">3</div>
+<div style="flex: 1; padding: 6px 8px; box-sizing: border-box; background: rgba(166,139,230,0.16); border: 2px solid #a68be6; border-radius: 4px; color: #e0d6f7; font-size: 11px">4 Asset view<br>(always one tree)</div>
+</div>
+<div style="height: 28px; flex: none; display: flex; align-items: center; padding: 0 8px; background: rgba(224,149,90,0.18); border: 2px solid #e0955a; border-radius: 4px; color: #f6dcc6; font-size: 11px">5 Filter bar</div>
+<div style="height: 150px; flex: none; padding: 6px 8px; box-sizing: border-box; background: rgba(212,177,60,0.16); border: 2px solid #d4b13c; border-radius: 4px; color: #f1e3b0; font-size: 11px">6 Details pane</div>
+</div>
+</div>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px">
+<div style="color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">SHARED · one per editor, all windows use them, nothing drawn</div>
+<sc-for list="{{shared}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; height: 40px; padding: 0 12px; background: #222222; border: 2px solid #6e6e6e; border-radius: 4px">
+<span style="width: 22px; height: 22px; flex: none; border-radius: 11px; display: flex; align-items: center; justify-content: center; background: #8f8f8f; color: #111111; font-weight: 700">{{c.n}}</span>
+<span style="font-weight: 600; color: #e6e6e6; white-space: nowrap">{{c.name}}</span>
+<span style="color: #9a9a9a; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.hint}}</span>
+</div>
+</sc-for>
+<div style="margin-top: 6px; color: #9a9a9a; font-size: 11px; line-height: 16px">Rule: 2 to 6 only draw what the shell gives them and report what the user did. Only the shell changes window state. Rules about assets (matching, counting, references) live in 7 to 12, never in a view.</div>
+</div>
+
+</div>
+
+<div style="color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em">WHAT EACH PART DOES</div>
+<div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="12">
+<div style="display: flex; flex-direction: column; gap: 5px; padding: 12px 14px; background: #202020; border: 1px solid #2e2e2e; border-top: 3px solid {{c.color}}; border-radius: 4px">
+<div style="display: flex; align-items: center; gap: 8px"><span style="width: 20px; height: 20px; flex: none; border-radius: 10px; display: flex; align-items: center; justify-content: center; background: {{c.color}}; color: #111111; font-weight: 700">{{c.n}}</span><span style="font-size: 14px; font-weight: 600; color: #f0f0f0">{{c.name}}</span><span style="flex: 1"></span><span style="color: #8f8f8f; font-size: 10px; font-weight: 600; letter-spacing: 0.04em">{{c.scope}}</span></div>
+<sc-for list="{{c.lines}}" as="l" hint-placeholder-count="4">
+<div style="display: flex; gap: 6px; line-height: 16px"><span style="width: 44px; flex: none; color: #9a9a9a; font-weight: 600">{{l.k}}</span><span style="color: #d4d4d4">{{l.v}}</span></div>
+</sc-for>
+</div>
+</sc-for>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1800,"height":1400}}'>
+class Component extends DCLogic {
+  renderVals() {
+    function card(n, name, color, scope, lines) {
+      return { n: n, name: name, color: color, scope: scope, lines: lines.map(function (l) { return { k: l[0], v: l[1] }; }) };
+    }
+    var grey = '#8f8f8f';
+    var win = 'PER WINDOW';
+    var ed = 'SHARED';
+    return {
+      shared: [
+        { n: 7, name: 'Asset index', hint: 'every asset, folder, type, size' },
+        { n: 8, name: 'Search and filter', hint: 'query + types + scope → rows, counts' },
+        { n: 9, name: 'Reference finder', hint: 'used by / uses' },
+        { n: 10, name: 'Pins and recent', hint: 'per-user lists' },
+        { n: 11, name: 'Asset actions', hint: 'create, rename, duplicate, move, delete' },
+        { n: 12, name: 'Badge providers', hint: 'LFS, asset loader, game plugins' }
+      ],
+      cards: [
+        card(1, 'Window shell', '#e6e6e6', win, [
+          ['For', 'Arranging the parts for the window\'s shape and settings, and deciding what every key, click and setting change does.'],
+          ['Holds', 'Window state: zoom folder, selection, expand state, history (50 steps), query, active types, ⋯ settings.'],
+          ['Gets', 'User actions from 2 to 6; "project changed" from the index.'],
+          ['Gives', 'Rows + scroll policy to 4, the asset to 6, counts to 5; where each part sits.']]),
+        card(2, 'Top bar', '#4c9cf0', win, [
+          ['For', 'Moving around (back / forward, breadcrumb) and typing a search.'],
+          ['Holds', 'Nothing; draws window state.'],
+          ['Gives', 'Query after a 120 ms pause, × / Esc, the 4 search toggles, ⋯ settings → shell.']]),
+        card(3, 'Places rail', '#4cc3b0', win, [
+          ['For', 'Jumping to a pinned or recent asset without scrolling the tree.'],
+          ['Holds', 'Its own scroll; full or collapsed to 28 px (side dock).'],
+          ['Gets', 'The lists from 10.'],
+          ['Gives', 'Open / zoom to folder → shell.'],
+          ['Never', 'Inside the tree, so the tree never shifts.']]),
+        card(4, 'Asset view', '#a68be6', win, [
+          ['For', 'Showing assets as rows: one tree, or Folders + Contents (Bottom dock: Split).'],
+          ['Holds', 'Scroll position and row widgets.'],
+          ['Gets', 'Rows + scroll policy (keep, top, reveal, restore) from the shell; row badges from 12.'],
+          ['Gives', 'Selection, expand, open, rename → shell.'],
+          ['Never', 'Searches or filters itself.']]),
+        card(5, 'Filter bar', '#e0955a', win, [
+          ['For', 'Switching asset types on and off with one click.'],
+          ['Holds', 'Nothing.'],
+          ['Gets', 'Active types and per-type counts from the shell.'],
+          ['Gives', 'Toggled type, Clear → shell. The shell puts it on the details pane or at the bottom.']]),
+        card(6, 'Details pane', '#d4b13c', win, [
+          ['For', 'Everything about the selected asset: preview, inspector, used by / uses.'],
+          ['Holds', 'What it shows; rebuilds only when that changes.'],
+          ['Gets', 'The asset from the shell, 120 ms after arrowing stops; answers from 9; badges from 12.'],
+          ['Gives', 'Reveal / open, "this asset was edited" → shell.']]),
+        card(7, 'Asset index', grey, ed, [
+          ['For', 'One list of every asset with folder, type and size, so nothing asks Unity per row.'],
+          ['Holds', '~23k entries in folder order, folder stats.'],
+          ['Gets', 'Unity\'s project-changed event.'],
+          ['Gives', 'Entries to 8; "changed" to every window shell (0.4 s full rebuild today).']]),
+        card(8, 'Search and filter', grey, ed, [
+          ['For', 'Turning query, type filters and scope into the rows to show.'],
+          ['Holds', 'Nothing.'],
+          ['Gets', 'Entries from 7.'],
+          ['Gives', 'Ranked hits, per-folder and per-type counts → shell.'],
+          ['Rules', 'Name tiers, fuzzy last and off by default; types without text keep the expand state.']]),
+        card(9, 'Reference finder', grey, ed, [
+          ['For', '"Who uses this asset?" and "what does it use?"'],
+          ['Holds', 'One cached answer per asset.'],
+          ['Gets', 'Unity Search\'s dependency index (async) and direct dependencies.'],
+          ['Gives', 'Answers to 6; drops the cache when the project changes.']]),
+        card(10, 'Pins and recent', grey, ed, [
+          ['For', 'The user\'s pinned items and recently edited assets.'],
+          ['Holds', 'Per-user lists, recent capped at 20.'],
+          ['Gets', 'Pin toggles and real edits from the shell.'],
+          ['Gives', 'The lists to 3.']]),
+        card(11, 'Asset actions', grey, ed, [
+          ['For', 'Create, rename, duplicate, move to, delete.'],
+          ['Holds', 'Nothing.'],
+          ['Gets', 'Requests from the shell (menus, keys).'],
+          ['Gives', 'Changes to Unity\'s asset database; the shell then selects the result.']]),
+        card(12, 'Badge providers', grey, ed, [
+          ['For', 'Extra marks per asset: LFS state, asset-loader use, game plugins.'],
+          ['Holds', 'One cache per provider.'],
+          ['Gives', 'Badges to rows (4) and to the details pane (6).']])
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

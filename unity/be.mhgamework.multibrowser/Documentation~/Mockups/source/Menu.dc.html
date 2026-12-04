@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Context menu and Move to</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7fb6f2}a:hover{color:#a9cdf6}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1000px; height: 640px; box-sizing: border-box; position: relative; background: #1c1c1c; color: #d4d4d4; font-family: Inter, system-ui, sans-serif; font-size: 12px; overflow: hidden">
+
+<div style="position: absolute; left: 20px; top: 20px; width: 600px; height: 600px; background: #262626; border: 1px solid #161616; border-radius: 4px; padding-top: 6px; box-sizing: border-box">
+<sc-for list="{{rows}}" as="r" hint-placeholder-count="14">
+<div style="height: 22px; display: flex; align-items: center; gap: 6px; padding-left: {{r.pad}}px; background: {{r.bg}}; outline: {{r.outline}}; color: #d4d4d4">
+<span style="width: 12px; color: #8c8c8c; font-size: 9px">{{r.chev}}</span>
+<sc-if value="{{r.folder}}" hint-placeholder-val="{{false}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+</sc-if>
+<sc-if value="{{r.file}}" hint-placeholder-val="{{true}}">
+<span style="width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{r.color}}; color: #111111; font-size: 8px; font-weight: 700">{{r.abbr}}</span>
+</sc-if>
+<span>{{r.name}}</span>
+</div>
+</sc-for>
+</div>
+
+<div role="menu" aria-label="Asset actions" style="position: absolute; left: 230px; top: 150px; width: 230px; padding: 4px 0; background: #383838; border: 1px solid #191919; border-radius: 5px; box-shadow: 0 8px 24px rgba(0,0,0,0.5)">
+<sc-for list="{{menu}}" as="m" hint-placeholder-count="13">
+<sc-if value="{{m.sep}}" hint-placeholder-val="{{false}}">
+<div style="height: 1px; margin: 4px 0; background: #2a2a2a"></div>
+</sc-if>
+<sc-if value="{{m.item}}" hint-placeholder-val="{{true}}">
+<button role="menuitem" style="width: 100%; height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: {{m.bg}}; color: {{m.fg}}; font-size: 12px; text-align: left">
+<span style="flex: 1">{{m.label}}</span>
+<span style="color: {{m.keyFg}}; font-size: 11px">{{m.key}}</span>
+</button>
+</sc-if>
+</sc-for>
+</div>
+
+<div role="menu" aria-label="Create" style="position: absolute; left: 462px; top: 247px; width: 240px; padding: 4px 0; background: #383838; border: 1px solid #191919; border-radius: 5px; box-shadow: 0 8px 24px rgba(0,0,0,0.5)">
+<button role="menuitem" style="width: 100%; height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: #2c5d87; color: #ffffff; font-size: 12px; text-align: left">
+<span style="width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: #e0955a; color: #111111; font-size: 8px; font-weight: 700">MT</span>Material
+</button>
+<button role="menuitem" style="width: 100%; height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: none; color: #e0e0e0; font-size: 12px; text-align: left">
+<span style="width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: #5fc0c9; color: #111111; font-size: 8px; font-weight: 700">SG</span>Shader Graph <span style="color: #9a9a9a; font-size: 11px">URP Lit</span>
+</button>
+<button role="menuitem" style="width: 100%; height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: none; color: #e0e0e0; font-size: 12px; text-align: left">
+<span style="width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: #d97cc4; color: #111111; font-size: 8px; font-weight: 700">VFX</span>VFX Graph
+</button>
+<div style="height: 1px; margin: 4px 0; background: #2a2a2a"></div>
+<button role="menuitem" style="width: 100%; height: 24px; display: flex; align-items: center; gap: 8px; padding: 0 12px; border: 0; background: none; color: #e0e0e0; font-size: 12px; text-align: left">
+<span style="width: 22px"></span>More… <span style="color: #9a9a9a; font-size: 11px">Unity Create menu</span>
+</button>
+</div>
+
+<div role="dialog" aria-label="Move to folder" style="position: absolute; left: 650px; top: 20px; width: 330px; display: flex; flex-direction: column; background: #2f2f2f; border: 1px solid #191919; border-radius: 6px; box-shadow: 0 8px 24px rgba(0,0,0,0.5); overflow: hidden">
+<div style="padding: 10px 12px 8px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #222222">
+<div style="font-weight: 600; color: #f0f0f0">Move Barracks.prefab to…</div>
+<label style="display: flex; align-items: center; gap: 6px; height: 26px; padding: 0 8px; border-radius: 4px; background: #1f1f1f; border: 1px solid #4c87bd; color: #8f8f8f">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input aria-label="Folder" value="bui/var" style="flex: 1; min-width: 0; border: 0; outline: none; background: none; color: #f0f0f0; font-family: inherit; font-size: 12px">
+</label>
+</div>
+<sc-for list="{{targets}}" as="t" hint-placeholder-count="4">
+<div style="height: 26px; display: flex; align-items: center; gap: 8px; padding: 0 12px; background: {{t.bg}}">
+<svg width="14" height="14" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<span style="color: {{t.fg}}">{{t.name}}</span>
+<span style="color: {{t.dim}}; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{t.path}}</span>
+</div>
+</sc-for>
+<div style="padding: 8px 12px; color: #9a9a9a; font-size: 11px; border-top: 1px solid #222222">Enter moves · Esc cancels · same fuzzy matching as search</div>
+</div>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1000,"height":640}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var T = {
+      folder: { abbr: '', color: '' },
+      prefab: { abbr: 'PF', color: '#4c9cf0' },
+      mat: { abbr: 'MT', color: '#e0955a' },
+      tex: { abbr: 'TX', color: '#a68be6' },
+      fbx: { abbr: 'FBX', color: '#62c283' }
+    };
+    function row(depth, kind, name, opts) {
+      opts = opts || {};
+      return {
+        pad: 10 + depth * 16, chev: kind === 'folder' ? (opts.open ? '▾' : '▸') : '',
+        folder: kind === 'folder', file: kind !== 'folder',
+        abbr: T[kind].abbr, color: T[kind].color, name: name,
+        bg: opts.sel ? '#2c5d87' : 'transparent',
+        outline: opts.ctx ? '1px solid #4c87bd' : 'none'
+      };
+    }
+    function item(label, key, hover) {
+      return { item: true, sep: false, label: label, key: key || '', bg: hover ? '#2c5d87' : 'transparent', fg: hover ? '#ffffff' : '#e0e0e0', keyFg: hover ? '#c6d7ea' : '#9a9a9a' };
+    }
+    var sep = { item: false, sep: true };
+    return {
+      rows: [
+        row(0, 'folder', 'AbilityIcons'),
+        row(0, 'folder', 'Animations'),
+        row(0, 'folder', 'Buildings', { open: true }),
+        row(1, 'folder', '_Variants'),
+        row(1, 'prefab', 'Barracks.prefab', { sel: true, ctx: true }),
+        row(1, 'fbx', 'Barracks.fbx'),
+        row(1, 'tex', 'Barracks_Albedo.png'),
+        row(1, 'mat', 'Barracks_Mat.mat'),
+        row(1, 'prefab', 'Farm.prefab'),
+        row(1, 'prefab', 'Watchtower.prefab'),
+        row(0, 'folder', 'Decals'),
+        row(0, 'folder', 'Effects'),
+        row(0, 'folder', 'Projectiles'),
+        row(0, 'folder', 'Units')
+      ],
+      menu: [
+        item('Rename', 'F2'), item('Duplicate', 'Ctrl+D'), item('Delete', 'Del'),
+        sep,
+        item('New folder', ''), item('Create', '›', true),
+        sep,
+        item('Move to…', 'Alt+Ctrl+M'), item('Find references', ''), item('Pin', 'Ctrl+P'),
+        sep,
+        item('Copy path', ''), item('Show in Explorer', '')
+      ],
+      targets: [
+        { name: '_Variants', path: 'Prefabs/Buildings/_Variants', bg: '#2c5d87', fg: '#ffffff', dim: '#c6d7ea' },
+        { name: 'Variants', path: 'ThirdParty/Medieval City Kit/Buildings/Variants', bg: 'transparent', fg: '#e0e0e0', dim: '#9a9a9a' },
+        { name: 'Buildings', path: 'Prefabs/Buildings', bg: 'transparent', fg: '#e0e0e0', dim: '#9a9a9a' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

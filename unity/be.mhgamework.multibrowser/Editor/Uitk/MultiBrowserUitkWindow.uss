@@ -1,0 +1,1477 @@
+/* Project Browser (UI Toolkit). Colours follow the Unity dark skin mockup (Design canvas, artboard Main) */
+
+.pb-root {
+    flex-grow: 1;
+    background-color: #1c1c1c;
+    color: #d4d4d4;
+    font-size: 12px;
+}
+
+.pb-spacer {
+    flex-grow: 1;
+}
+
+/* Top bar, one 28 px row (Design canvas, page Final layout). Items shrink by default, which lets text spill over its neighbours: only
+   the breadcrumb (clipped at its start) and the search field shrink, the window's minSize keeps the rest whole */
+
+.pb-topbar {
+    flex-shrink: 0;
+    background-color: #2f2f2f;
+    border-bottom-width: 1px;
+    border-bottom-color: #161616;
+}
+
+.pb-topbar-row {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    padding: 0 6px;
+}
+
+/* The breadcrumb's own row under the search row, where the top row has no room for it (artboard FinalSide) */
+.pb-breadcrumb-row {
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+    padding: 0 6px 0 32px;
+    border-top-width: 1px;
+    border-top-color: #262626;
+}
+
+/* Without the breadcrumb the search field fills the top row */
+.pb-topbar--stacked .pb-spacer {
+    display: none;
+}
+
+.pb-topbar--stacked .pb-search {
+    flex-grow: 1;
+    width: auto;
+}
+
+/* The Places and Folders toggles before back / forward, each highlighted while its column shows */
+.pb-column-toggle {
+    width: 22px;
+    height: 20px;
+    margin: 0 4px 0 0;
+    border-radius: 3px;
+    color: #d4d4d4;
+}
+
+.pb-column-toggle > .pb-icon {
+    width: 14px;
+    height: 14px;
+}
+
+.pb-column-toggle--on {
+    background-color: #2c5d87;
+    color: #ffffff;
+}
+
+.pb-column-toggle--on:hover {
+    background-color: #3569a0;
+}
+
+/* Line icons take the text colour of the button they sit in */
+.pb-icon {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+
+.pb-icon-button {
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: #a8a8a8;
+}
+
+.pb-icon-button:hover {
+    background-color: #3a3a3a;
+}
+
+.pb-nav-button {
+    width: 22px;
+    height: 20px;
+    margin: 0 4px 0 0;
+    border-width: 1px;
+    border-color: #1f1f1f;
+    border-radius: 3px;
+    background-color: #3a3a3a;
+    color: #d4d4d4;
+}
+
+.pb-nav-button:hover {
+    background-color: #454545;
+}
+
+.pb-nav-button:disabled {
+    background-color: #343434;
+    color: #8c8c8c;
+}
+
+.pb-breadcrumb {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-end;
+    flex-shrink: 4;
+    min-width: 0;
+    overflow: hidden;
+    height: 20px;
+    padding: 0 2px;
+}
+
+.pb-crumb {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 1px 3px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: #a8a8a8;
+    font-size: 12px;
+}
+
+.pb-crumb:hover {
+    background-color: rgba(0, 0, 0, 0);
+    color: #f0f0f0;
+}
+
+.pb-crumb--current {
+    color: #f0f0f0;
+    -unity-font-style: bold;
+}
+
+.pb-crumb-separator {
+    flex-shrink: 0;
+    margin: 0 1px;
+    padding: 0;
+    color: #6e6e6e;
+}
+
+/* Search field: the magnifier, the text, the hit count, x, a divider and the four search toggles inside it */
+
+.pb-search {
+    flex-direction: row;
+    align-items: center;
+    width: 460px;
+    flex-shrink: 1;
+    min-width: 260px;
+    height: 22px;
+    margin: 0 4px 0 6px;
+    padding: 0 2px 0 6px;
+    border-width: 1px;
+    border-color: #454545;
+    border-radius: 3px;
+    background-color: #1f1f1f;
+    color: #8f8f8f;
+}
+
+.pb-search--active {
+    border-color: #4c87bd;
+}
+
+.pb-icon.pb-search-icon {
+    width: 13px;
+    height: 13px;
+    margin-right: 2px;
+}
+
+.pb-search-field {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.pb-search-field > .unity-text-field__input {
+    padding: 0 2px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: #e6e6e6;
+}
+
+.pb-search-hits {
+    flex-shrink: 0;
+    margin: 0 4px 0 0;
+    padding: 0;
+    color: #8f8f8f;
+    font-size: 11px;
+}
+
+.pb-search-clear {
+    width: 18px;
+    height: 18px;
+    border-radius: 9px;
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+
+.pb-search-clear > .pb-icon {
+    width: 10px;
+    height: 10px;
+}
+
+.pb-search-divider {
+    width: 1px;
+    height: 14px;
+    flex-shrink: 0;
+    margin: 0 2px;
+    background-color: #3a3a3a;
+}
+
+.pb-search-toggles {
+    flex-direction: row;
+    flex-shrink: 0;
+}
+
+.pb-search-toggle {
+    width: 22px;
+    height: 18px;
+    margin-left: 1px;
+    border-radius: 2px;
+}
+
+.pb-search-toggle > .pb-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.pb-search-toggle--on {
+    background-color: #2c5d87;
+    color: #ffffff;
+}
+
+.pb-search-toggle--on:hover {
+    background-color: #3569a0;
+}
+
+/* The Locate button before ⋯ (canvas page Views v3, board V3Navigate) */
+.pb-locate-button {
+    width: 22px;
+    height: 20px;
+    margin: 0 4px 0 0;
+    border-radius: 3px;
+    color: #d4d4d4;
+}
+
+.pb-locate-button > .pb-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.pb-more-button {
+    width: 22px;
+    height: 20px;
+    border-radius: 3px;
+    color: #d4d4d4;
+}
+
+.pb-more-button > .pb-icon {
+    width: 14px;
+    height: 14px;
+}
+
+/* Filter bar: the type badges in the rows' tag colours, Clear, the file count. On top of the details pane; the window's bottom bar,
+   with a funnel icon, while the pane is off */
+
+.pb-filter {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    flex-shrink: 0;
+    padding: 0 8px;
+    background-color: #262626;
+    border-bottom-width: 1px;
+    border-bottom-color: #1a1a1a;
+}
+
+.pb-root > .pb-filter {
+    background-color: #2a2a2a;
+    border-bottom-width: 0;
+    border-top-width: 1px;
+    border-top-color: #161616;
+}
+
+.pb-filter-icon {
+    display: none;
+    margin-right: 4px;
+    color: #a8a8a8;
+}
+
+.pb-root > .pb-filter > .pb-filter-icon {
+    display: flex;
+}
+
+.pb-filter-badges {
+    flex-direction: row;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.pb-badge {
+    width: 28px;
+    height: 22px;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin: 0 2px 0 0;
+    padding: 0;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.pb-badge:hover {
+    background-color: #333333;
+}
+
+.pb-badge--on,
+.pb-badge--on:hover {
+    border-color: #4c87bd;
+    background-color: #2c5d87;
+}
+
+.pb-badge > .pb-tag {
+    margin: 0;
+}
+
+.pb-badge--empty > .pb-tag {
+    opacity: 0.45;
+}
+
+.pb-filter-clear {
+    height: 20px;
+    flex-shrink: 0;
+    margin: 0 0 0 4px;
+    padding: 0 6px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: #7fb6f2;
+    font-size: 11px;
+}
+
+.pb-filter-clear:hover {
+    background-color: rgba(0, 0, 0, 0);
+    color: #a9cdf6;
+}
+
+.pb-filter-clear:disabled {
+    color: #6e6e6e;
+}
+
+.pb-filter-status {
+    flex-shrink: 0;
+    margin: 0 0 0 6px;
+    padding: 0;
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+/* Body (Design canvas, pages Final layout and Views v3). Bottom dock: the lists (rail, Folders column, the asset view) beside the
+   details column. Side dock: the lists (the rail's strip, the asset view, the Folders flyout over it) over the details. The window sets
+   the lists' min-width in the bottom dock and hides the details below their minimum */
+
+.pb-body {
+    flex-direction: row;
+    flex-grow: 1;
+    min-height: 0;
+}
+
+.pb-body--side {
+    flex-direction: column;
+}
+
+.pb-lists {
+    flex-direction: row;
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    min-height: 0;
+}
+
+/* Folders column (artboards FinalBottom, Views v3): the zoom root and its folders, the Contents folder selected, folders without a hit
+   dimmed. Its width in the bottom dock is the window's FoldersWidth; in the side dock it is a flyout over the asset view, right of the
+   strip, as high as the lists */
+
+.pb-folders {
+    flex-shrink: 0;
+    background-color: #232323;
+    border-right-width: 1px;
+    border-right-color: #161616;
+}
+
+.pb-folders--flyout {
+    position: absolute;
+    left: 28px;
+    top: 0;
+    bottom: 0;
+    width: 230px;
+    border-width: 1px;
+    border-color: #4c87bd;
+}
+
+.pb-folders-header {
+    height: 22px;
+    flex-shrink: 0;
+    margin: 0;
+    padding: 0 10px;
+    -unity-text-align: middle-left;
+    background-color: #2d2d2d;
+    border-bottom-width: 1px;
+    border-bottom-color: #1a1a1a;
+    color: #a8a8a8;
+    font-size: 11px;
+    -unity-font-style: bold;
+}
+
+.pb-folders-tree {
+    flex-grow: 1;
+}
+
+.pb-folders-row {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    overflow: hidden;
+}
+
+.pb-folders-name {
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+/* The folder's file count after its name, dimmed */
+.pb-folders-count {
+    flex-shrink: 0;
+    margin: 0 0 0 6px;
+    padding: 0;
+    color: #8f8f8f;
+    font-size: 10px;
+}
+
+.pb-folders-row--dim > .pb-folder-icon {
+    opacity: 0.4;
+}
+
+.pb-folders-row--dim > .pb-folders-name {
+    color: #8f8f8f;
+}
+
+/* Places rail (Design canvas, pages Final layout and Views v3): Pinned then Recent in a column left of the asset view (width: the window's RailWidth), or in the side dock a
+   28 px strip (the clock, the Folders button, the pinned items as icons) with the list as a flyout over the tree */
+
+.pb-rail {
+    flex-shrink: 0;
+    padding: 2px 0;
+    background-color: #202020;
+    border-right-width: 1px;
+    border-right-color: #161616;
+}
+
+.pb-rail--strip {
+    width: 28px;
+    padding: 3px 0 0 0;
+}
+
+.pb-rail-list {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-height: 0;
+}
+
+.pb-rail-row {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    padding: 0 8px 0 12px;
+}
+
+.pb-rail-row--header {
+    padding: 0 10px;
+}
+
+.pb-rail-folder {
+    width: 14px;
+    height: 14px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+.pb-rail-row > .pb-tag {
+    width: 20px;
+    height: 13px;
+    font-size: 7px;
+}
+
+.pb-rail-name {
+    margin: 0;
+    padding: 0;
+    flex-shrink: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.pb-rail-name.pb-rail-header {
+    flex-grow: 1;
+    color: #a8a8a8;
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 0.6px;
+}
+
+.pb-rail-sub {
+    margin: 0 0 0 6px;
+    padding: 0;
+    flex-shrink: 100;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+.unity-collection-view__item--selected .pb-rail-sub {
+    color: #c6d7ea;
+}
+
+.pb-rail-strip {
+    align-items: center;
+}
+
+.pb-rail-clock,
+.pb-rail-folders,
+.pb-rail-pin {
+    width: 24px;
+    height: 22px;
+    margin-bottom: 2px;
+    border-radius: 3px;
+}
+
+.pb-rail-clock > .pb-icon,
+.pb-rail-folders > .pb-icon {
+    width: 13px;
+    height: 13px;
+}
+
+.pb-rail-clock--open,
+.pb-rail-clock--open:hover,
+.pb-rail-folders--open,
+.pb-rail-folders--open:hover {
+    background-color: #2c5d87;
+    color: #ffffff;
+}
+
+.pb-rail-pin > .pb-tag {
+    width: 20px;
+    height: 13px;
+    margin: 0;
+    font-size: 7px;
+}
+
+.pb-rail-pin > .pb-rail-folder {
+    margin: 0;
+}
+
+.pb-rail-divider {
+    width: 16px;
+    height: 1px;
+    margin: 0 0 4px 0;
+    background-color: #3a3a3a;
+}
+
+.pb-places-flyout {
+    position: absolute;
+    left: 28px;
+    width: 230px;
+    padding: 2px 0 6px 0;
+    background-color: #202020;
+    border-width: 1px;
+    border-color: #4c87bd;
+}
+
+/* The tree keeps its min-width; the detail pane shrinks first, and the window hides it once it gets too narrow */
+.pb-main {
+    flex-basis: 0;
+    flex-grow: 1;
+    flex-shrink: 0;
+    min-width: 280px;
+    background-color: #262626;
+}
+
+.pb-tree,
+.pb-flat {
+    flex-grow: 1;
+}
+
+.pb-tree .unity-multi-column-header,
+.pb-flat .unity-multi-column-header {
+    background-color: #2d2d2d;
+    border-bottom-color: #1a1a1a;
+    color: #a8a8a8;
+    font-size: 11px;
+}
+
+.pb-name-cell {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.pb-folder-icon {
+    width: 16px;
+    height: 16px;
+    margin-right: 6px;
+    flex-shrink: 0;
+}
+
+/* Shrinks with the Name column and ends in an ellipsis before the Status icons (text-overflow needs nowrap and a hidden overflow) */
+.pb-name {
+    flex-shrink: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pb-name--folder {
+    -unity-font-style: bold;
+}
+
+/* Cut assets (Ctrl+X) until they are pasted or the cut is cancelled */
+.pb-name-cell--cut,
+.pb-folders-row--cut {
+    opacity: 0.45;
+}
+
+/* Drag in: the folder a drop goes into, its row or (the shown folder itself) the whole view. The views' own hover marks stay off: the
+   hovered row is not always the target (a file drops into its folder), and the bar between rows reads as reordering. The target rule
+   comes last: a hovered folder row is both */
+.pb-root .unity-collection-view__item--drag-hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.pb-root .unity-collection-view__drag-hover-bar,
+.pb-root .unity-collection-view__drag-hover-marker {
+    display: none;
+}
+
+.pb-root .pb-drop-target {
+    background-color: rgba(76, 135, 189, 0.35);
+    border-color: #4c87bd;
+    border-width: 1px;
+}
+
+/* The label under the cursor naming a drop's action and folder, over the view the drag is in */
+.pb-drop-label {
+    position: absolute;
+    padding: 4px 8px;
+    border-radius: 3px;
+    border-width: 1px;
+    border-color: #4c87bd;
+    background-color: #2c5d87;
+    color: #ffffff;
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+/* Inline name edit: rename, new folder, new asset */
+
+.pb-name-field {
+    flex-grow: 1;
+    height: 18px;
+    margin: 0;
+}
+
+.pb-name-field > .unity-text-field__input {
+    padding: 0 4px;
+    border-color: #4c87bd;
+    background-color: #1f1f1f;
+    color: #f0f0f0;
+}
+
+.pb-cell-dim {
+    margin: 0;
+    padding: 0 0 0 4px;
+    height: 100%;
+    -unity-text-align: middle-left;
+    color: #9a9a9a;
+}
+
+/* Type tags */
+
+.pb-tag {
+    width: 22px;
+    height: 14px;
+    margin: 0 6px 0 0;
+    padding: 0;
+    flex-shrink: 0;
+    border-radius: 3px;
+    -unity-text-align: middle-center;
+    -unity-font-style: bold;
+    font-size: 8px;
+    color: #111111;
+}
+
+.pb-kind-prefab { background-color: #4c9cf0; }
+.pb-kind-material { background-color: #e0955a; }
+.pb-kind-texture { background-color: #a68be6; }
+.pb-kind-model { background-color: #62c283; }
+.pb-kind-scene { background-color: #e07a76; }
+.pb-kind-config { background-color: #a3a3a3; }
+.pb-kind-audio { background-color: #4cc3b0; }
+.pb-kind-animation { background-color: #d4b13c; }
+.pb-kind-script { background-color: #7ab3e0; }
+.pb-kind-shader { background-color: #c77dbb; }
+.pb-kind-shadergraph { background-color: #b58ad6; }
+.pb-kind-vfxgraph { background-color: #e0b45c; }
+.pb-kind-other { background-color: #6e6e6e; }
+
+/* Badge colours: usage tags, Status column badge icons, detail chips */
+
+.pb-tag.pb-colour-none { background-color: #a3a3a3; }
+.pb-tag.pb-colour-teal { background-color: #4cc3b0; }
+.pb-tag.pb-colour-blue { background-color: #4c9cf0; }
+
+.pb-status-cell {
+    flex-direction: row;
+    align-items: center;
+    height: 100%;
+    padding-left: 4px;
+}
+
+.pb-badge-icon {
+    width: 14px;
+    height: 14px;
+    margin-right: 4px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.pb-badge-icon.pb-colour-none { -unity-background-image-tint-color: #bdbdbd; }
+.pb-badge-icon.pb-colour-teal { -unity-background-image-tint-color: #4cc3b0; }
+.pb-badge-icon.pb-colour-blue { -unity-background-image-tint-color: #4c9cf0; }
+
+/* Footer, the status bar (canvas page Views v3): the view switch at its left, then the counts */
+
+.pb-footer {
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+    flex-shrink: 0;
+    padding: 0 8px 0 4px;
+    background-color: #2d2d2d;
+    border-top-width: 1px;
+    border-top-color: #1a1a1a;
+    color: #a8a8a8;
+    font-size: 11px;
+}
+
+.pb-view-switch {
+    flex-direction: row;
+    flex-shrink: 0;
+    height: 20px;
+    margin-right: 8px;
+    border-width: 1px;
+    border-color: #1f1f1f;
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.pb-view-button {
+    width: 22px;
+    height: 18px;
+    border-radius: 0;
+    background-color: #343434;
+    color: #a8a8a8;
+}
+
+.pb-view-button--on {
+    background-color: #2c5d87;
+    color: #ffffff;
+}
+
+.pb-view-button--on:hover {
+    background-color: #3569a0;
+}
+
+/* The counts take the room between the view switch and the Grid's tile size slider */
+.pb-footer-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.pb-tile-size {
+    width: 90px;
+    flex-shrink: 0;
+    margin: 0 0 0 8px;
+}
+
+/* Grid view (canvas page Views v3, Grid boards): rows of tiles, 8 px above each row and between tiles, 10 px in from the left. The code
+   sizes the tiles and the preview square from the tile size and counts on these paddings */
+
+.pb-grid {
+    flex-grow: 1;
+}
+
+.pb-grid .unity-collection-view__item,
+.pb-grid .unity-collection-view__item:hover {
+    background-color: rgba(0, 0, 0, 0);
+}
+
+.pb-grid-row {
+    flex-direction: row;
+    padding: 8px 0 0 10px;
+    overflow: hidden;
+}
+
+.pb-grid-tile {
+    flex-shrink: 0;
+    align-items: center;
+    margin-right: 8px;
+    padding: 6px 4px 4px 4px;
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 4px;
+}
+
+.pb-grid-tile--selected {
+    background-color: #2c5d87;
+    border-color: #4c87bd;
+}
+
+.pb-grid-tile--cut {
+    opacity: 0.45;
+}
+
+.pb-grid-preview {
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 3px;
+    border-radius: 3px;
+    background-color: #1f1f1f;
+}
+
+.pb-grid-image {
+    width: 100%;
+    height: 100%;
+}
+
+/* The folder icon and a mini thumbnail waiting for its preview: an icon in the square, not filling it */
+.pb-grid-image--icon {
+    width: 60%;
+    height: 60%;
+}
+
+.pb-tag.pb-grid-tag {
+    position: absolute;
+    left: 3px;
+    bottom: 3px;
+    width: 22px;
+    height: 13px;
+    margin: 0;
+    border-radius: 2px;
+    font-size: 7px;
+}
+
+/* A kind without a preview: its tag in the middle of the square */
+.pb-tag.pb-grid-tag.pb-grid-tag--large {
+    position: relative;
+    left: 0;
+    bottom: 0;
+    width: 34px;
+    height: 24px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.pb-grid-dot {
+    position: absolute;
+    right: 3px;
+    top: 3px;
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+}
+
+.pb-grid-dot.pb-colour-none { background-color: #a3a3a3; }
+.pb-grid-dot.pb-colour-teal { background-color: #4cc3b0; }
+.pb-grid-dot.pb-colour-blue { background-color: #4c9cf0; }
+
+.pb-grid-name,
+.pb-grid-folder {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    -unity-text-align: middle-center;
+}
+
+.pb-grid-name {
+    height: 18px;
+    font-size: 11px;
+    color: #d4d4d4;
+}
+
+.pb-grid-folder {
+    height: 12px;
+    font-size: 10px;
+    color: #8f8f8f;
+}
+
+.pb-grid-tile--selected > .pb-grid-name {
+    color: #ffffff;
+}
+
+.pb-grid-tile--selected > .pb-grid-folder {
+    color: #c6d7ea;
+}
+
+.pb-name-field.pb-grid-name-field {
+    flex-grow: 0;
+    width: 100%;
+}
+
+/* Detail pane (artboards Main, Details), under the filter bar: the body's right column in the bottom dock, its bottom row in the side
+   dock; it shrinks first */
+
+.pb-details-column {
+    width: 460px;
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    background-color: #2b2b2b;
+    border-left-width: 1px;
+    border-left-color: #161616;
+}
+
+.pb-body--side > .pb-details-column {
+    width: auto;
+    height: 360px;
+    min-height: 0;
+    border-left-width: 0;
+    border-top-width: 1px;
+    border-top-color: #161616;
+}
+
+.pb-detail {
+    flex-grow: 1;
+    min-height: 0;
+    overflow: hidden;
+    background-color: #2b2b2b;
+}
+
+.pb-detail-header {
+    flex-shrink: 0;
+    padding: 14px 16px 12px 16px;
+    border-bottom-width: 1px;
+    border-bottom-color: #1f1f1f;
+}
+
+.pb-detail-title-row {
+    flex-direction: row;
+    align-items: center;
+}
+
+.pb-tag.pb-detail-tag {
+    width: 34px;
+    height: 24px;
+    margin-right: 10px;
+    border-radius: 4px;
+    font-size: 10px;
+}
+
+.pb-detail-folder-icon {
+    width: 24px;
+    height: 24px;
+    margin-right: 10px;
+    flex-shrink: 0;
+}
+
+.pb-detail-name {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #f0f0f0;
+    font-size: 15px;
+    -unity-font-style: bold;
+}
+
+.pb-detail-button {
+    height: 20px;
+    margin: 0 0 0 8px;
+    padding: 0 10px;
+    flex-shrink: 0;
+    border-width: 1px;
+    border-color: #222222;
+    border-radius: 3px;
+    background-color: #4a4a4a;
+    color: #f0f0f0;
+    font-size: 11px;
+}
+
+.pb-detail-title-row > .pb-detail-button {
+    height: 22px;
+    background-color: #3a3a3a;
+    color: #e0e0e0;
+}
+
+.pb-detail-title-row > .pb-detail-button.pb-detail-button--on {
+    border-color: #4c87bd;
+    background-color: #2c5d87;
+    color: #ffffff;
+}
+
+.pb-detail-path-row {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 8px;
+}
+
+.pb-detail-path {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+.pb-detail-copy {
+    flex-shrink: 0;
+    margin: 0 0 0 6px;
+    padding: 0 4px;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+.pb-detail-copy:hover {
+    color: #f0f0f0;
+}
+
+.pb-detail-chips {
+    flex-direction: row;
+    flex-wrap: wrap;
+    margin-top: 8px;
+}
+
+.pb-detail-chip {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    margin: 0 6px 6px 0;
+    padding: 0 8px;
+    border-radius: 10px;
+    background-color: #353535;
+}
+
+.pb-detail-chip > Label {
+    margin: 0;
+    padding: 0;
+    color: #bdbdbd;
+    font-size: 11px;
+}
+
+.pb-detail-chip-icon {
+    width: 12px;
+    height: 12px;
+    margin-right: 5px;
+    flex-shrink: 0;
+    -unity-background-scale-mode: scale-to-fit;
+    -unity-background-image-tint-color: #bdbdbd;
+}
+
+.pb-detail-chip.pb-colour-teal { background-color: #203a36; }
+.pb-detail-chip.pb-colour-teal > Label { color: #7fdccc; }
+.pb-detail-chip.pb-colour-teal > .pb-detail-chip-icon { -unity-background-image-tint-color: #7fdccc; }
+.pb-detail-chip.pb-colour-blue { background-color: #2a3550; }
+.pb-detail-chip.pb-colour-blue > Label { color: #a9c4f5; }
+.pb-detail-chip.pb-colour-blue > .pb-detail-chip-icon { -unity-background-image-tint-color: #a9c4f5; }
+
+/* Preview */
+
+.pb-detail-preview {
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    height: 168px;
+    margin: 12px 16px 0 16px;
+    overflow: hidden;
+    border-width: 1px;
+    border-color: #191919;
+    border-radius: 6px;
+    background-color: #1f1f1f;
+}
+
+.pb-detail-preview-gui {
+    flex-grow: 1;
+    align-self: stretch;
+}
+
+.pb-detail-preview-image {
+    width: 128px;
+    height: 128px;
+    flex-shrink: 0;
+}
+
+.pb-detail-preview-info {
+    margin-left: 16px;
+}
+
+.pb-detail-preview-info > Label {
+    margin: 2px 0;
+    padding: 0;
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+/* Sections */
+
+.pb-detail-sections {
+    flex-grow: 1;
+    padding-top: 8px;
+}
+
+.pb-detail-section-header {
+    flex-direction: row;
+    align-items: center;
+    height: 26px;
+    padding: 0 16px;
+}
+
+.pb-detail-section-toggle {
+    flex-direction: row;
+    align-items: center;
+    flex-grow: 1;
+    height: 100%;
+}
+
+.pb-detail-section-toggle > Label {
+    margin: 0;
+    padding: 0;
+    color: #d4d4d4;
+    -unity-font-style: bold;
+}
+
+.pb-detail-section-toggle > .pb-detail-chevron {
+    width: 12px;
+    color: #8c8c8c;
+    font-size: 9px;
+    -unity-font-style: normal;
+}
+
+.pb-detail-link {
+    margin: 0;
+    padding: 0;
+    border-width: 0;
+    background-color: rgba(0, 0, 0, 0);
+    color: #7fb6f2;
+    font-size: 11px;
+}
+
+.pb-detail-link:hover {
+    color: #a9cdf6;
+}
+
+/* The inline inspector turned off: one dimmed line in the inspector's place, with Open in Inspector on its right */
+.pb-detail-inspector-off {
+    flex-grow: 1;
+    margin: 0;
+    padding: 0;
+    color: #8f8f8f;
+    font-size: 11px;
+}
+
+.pb-detail-section-body {
+    margin: 0 16px 8px 16px;
+}
+
+.pb-detail-component {
+    margin: 0 0 2px 0;
+    border-radius: 3px;
+    background-color: #333333;
+}
+
+.pb-detail-component > .unity-foldout__toggle {
+    height: 22px;
+    margin: 0;
+    padding: 0 8px;
+    color: #cfcfcf;
+}
+
+.pb-detail-component > .unity-foldout__content {
+    margin: 0;
+    padding: 4px 0;
+    background-color: #2b2b2b;
+}
+
+.pb-detail-component-missing {
+    height: 22px;
+    margin: 0 0 2px 0;
+    padding: 0 8px;
+    border-radius: 3px;
+    background-color: #3a2a2a;
+    color: #e07a76;
+    -unity-text-align: middle-left;
+}
+
+.pb-detail-section-count {
+    margin: 0;
+    padding: 0;
+    color: #9a9a9a;
+}
+
+/* Used by / Uses / unused rows */
+
+.pb-detail-usage {
+    flex-direction: row;
+    align-items: center;
+    height: 22px;
+    padding: 0 4px 0 16px;
+    border-radius: 3px;
+}
+
+.pb-detail-usage > .pb-tag {
+    margin-right: 8px;
+}
+
+.pb-detail-usage--link:hover {
+    background-color: #353535;
+}
+
+.pb-detail-usage-label {
+    flex-shrink: 0;
+    margin: 0 8px 0 0;
+    padding: 0;
+    color: #dcdcdc;
+}
+
+.pb-detail-usage-sub {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+.pb-detail-placeholder {
+    margin: 0;
+    padding: 2px 0 2px 16px;
+    color: #8f8f8f;
+    font-size: 11px;
+}
+
+.pb-detail-warning {
+    margin: 2px 0 2px 16px;
+}
+
+.pb-detail-empty {
+    margin-top: 40px;
+    color: #8f8f8f;
+    font-size: 11px;
+    -unity-text-align: middle-center;
+}
+
+/* Folder summary */
+
+.pb-detail-folder-body {
+    padding: 4px 16px 12px 16px;
+}
+
+.pb-detail-caption {
+    margin: 0 0 8px 0;
+    padding: 0;
+    color: #a8a8a8;
+    font-size: 10px;
+    -unity-font-style: bold;
+    letter-spacing: 0.6px;
+}
+
+.pb-detail-caption--spaced {
+    margin-top: 16px;
+}
+
+.pb-detail-kind-row {
+    flex-direction: row;
+    align-items: center;
+    height: 20px;
+    margin-bottom: 8px;
+}
+
+.pb-tag.pb-detail-kind-tag {
+    width: 26px;
+    margin-right: 10px;
+}
+
+.pb-detail-kind-name {
+    width: 90px;
+    margin: 0;
+    padding: 0;
+    color: #dcdcdc;
+}
+
+.pb-detail-bar {
+    flex-grow: 1;
+    height: 6px;
+    overflow: hidden;
+    border-radius: 3px;
+    background-color: #353535;
+}
+
+.pb-detail-kind-row > .pb-detail-bar {
+    margin-right: 10px;
+}
+
+.pb-detail-bar-fill {
+    height: 6px;
+    border-radius: 3px;
+    background-color: #7a7a7a;
+}
+
+.pb-detail-kind-count {
+    width: 34px;
+    margin: 0;
+    padding: 0;
+    color: #bdbdbd;
+    -unity-text-align: middle-right;
+}
+
+.pb-detail-unused {
+    flex-direction: row;
+    align-items: center;
+    height: 26px;
+    padding: 0 10px;
+    border-radius: 3px;
+    background-color: #333333;
+}
+
+.pb-detail-unused-text {
+    flex-grow: 1;
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #cfcfcf;
+}
+
+.pb-detail-progress {
+    flex-grow: 0;
+    margin-top: 8px;
+}
+
+.pb-detail-progress-fill {
+    width: 0;
+    height: 6px;
+    background-color: #4c9cf0;
+}
+
+/* Move to... picker (artboard Menu, right) */
+
+.pb-move {
+    flex-grow: 1;
+    background-color: #2f2f2f;
+    border-width: 1px;
+    border-color: #191919;
+    color: #e0e0e0;
+    font-size: 12px;
+}
+
+.pb-move-header {
+    flex-shrink: 0;
+    padding: 10px 12px 8px 12px;
+    border-bottom-width: 1px;
+    border-bottom-color: #222222;
+}
+
+.pb-move-title {
+    margin: 0 0 8px 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #f0f0f0;
+    -unity-font-style: bold;
+}
+
+.pb-move-search {
+    height: 26px;
+    margin: 0;
+}
+
+.pb-move-search > .unity-text-field__input {
+    padding: 0 8px;
+    border-color: #4c87bd;
+    border-radius: 4px;
+    background-color: #1f1f1f;
+    color: #f0f0f0;
+}
+
+.pb-move-list {
+    flex-grow: 1;
+}
+
+.pb-move-row {
+    flex-direction: row;
+    align-items: center;
+    height: 26px;
+    padding: 0 12px;
+}
+
+.pb-move-name {
+    flex-shrink: 0;
+    margin: 0 8px 0 0;
+    padding: 0;
+    color: #e0e0e0;
+}
+
+.pb-move-path {
+    flex-shrink: 1;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    color: #9a9a9a;
+    font-size: 11px;
+}
+
+.unity-collection-view__item--selected .pb-move-path {
+    color: #c6d7ea;
+}
+
+.pb-move-footer {
+    flex-shrink: 0;
+    margin: 0;
+    padding: 8px 12px;
+    border-top-width: 1px;
+    border-top-color: #222222;
+    color: #9a9a9a;
+    font-size: 11px;
+}

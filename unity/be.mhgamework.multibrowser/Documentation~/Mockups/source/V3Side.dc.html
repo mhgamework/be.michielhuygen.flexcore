@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Views v3: side dock</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7fb6f2}a:hover{color:#a9cdf6}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 1500px; height: 1000px; box-sizing: border-box; padding: 16px 20px; display: flex; gap: 40px; background: #161616; color: #d4d4d4; font-family: Inter, system-ui, sans-serif; font-size: 12px; overflow: hidden">
+
+<sc-for list="{{wins}}" as="s" hint-placeholder-count="3">
+<div style="width: 460px; flex: none; display: flex; flex-direction: column; gap: 8px">
+<div style="height: 42px; padding-left: 4px; color: #9a9a9a; font-size: 11px; font-weight: 600; letter-spacing: 0.04em; line-height: 14px">{{s.caption}}</div>
+<div style="position: relative; width: 460px; height: 910px; display: flex; flex-direction: column; background: #262626">
+
+<div style="height: 28px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 5px; padding: 0 6px; background: #2f2f2f; border-bottom: 1px solid #161616">
+<button aria-label="Sidebar (Places and Folders)" style="width: 22px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 3px; background: #2c5d87; color: #ffffff"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 5h18v14H3zM9 5v14"></path></svg></button>
+<button aria-label="Back (Alt+Left)" style="width: 22px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #1f1f1f; border-radius: 3px; background: #3a3a3a; color: #d4d4d4"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg></button>
+<button aria-label="Forward (Alt+Right)" style="width: 22px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; border: 1px solid #1f1f1f; border-radius: 3px; background: #343434; color: #8c8c8c"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 18l6-6-6-6"></path></svg></button>
+<label style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 4px; height: 22px; padding: 0 2px 0 8px; box-sizing: border-box; border-radius: 3px; background: #1f1f1f; border: 1px solid #454545; color: #8f8f8f">
+<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex: none"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+<input aria-label="Search" placeholder="Search · Ctrl+K" style="flex: 1; min-width: 0; border: 0; outline: none; background: none; color: #f0f0f0; font-family: inherit; font-size: 12px">
+<sc-for list="{{toggles}}" as="g" hint-placeholder-count="4">
+<button aria-label="{{g.label}}" title="{{g.label}}" style="width: 20px; height: 18px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 2px; background: {{g.bg}}; color: {{g.fg}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{g.d}}"></path></svg></button>
+</sc-for>
+</label>
+<button aria-label="Reveal Unity's selection (Alt+F1)" style="width: 22px; height: 20px; flex: none; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 3px; background: transparent; color: #d4d4d4"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M12 8a4 4 0 1 0 0 8a4 4 0 1 0 0-8"></path></svg></button>
+<button aria-label="More options" style="width: 22px; height: 20px; flex: none; border: 0; border-radius: 3px; background: transparent; color: #d4d4d4; font-size: 14px">⋯</button>
+</div>
+
+<nav aria-label="Current folder" style="height: 22px; flex: none; display: flex; align-items: center; gap: 1px; padding-left: 32px; background: #2a2a2a; border-bottom: 1px solid #1a1a1a">
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 12px; padding: 1px 3px">Assets</button><span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 12px; padding: 1px 3px">…</button><span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #a8a8a8; font-size: 12px; padding: 1px 3px">Prefabs</button><span style="color: #6e6e6e">›</span>
+<button style="border: 0; background: none; color: #f0f0f0; font-size: 12px; font-weight: 600; padding: 1px 3px">Buildings</button>
+</nav>
+
+<div style="position: relative; height: 470px; flex: none; display: flex">
+<nav aria-label="Sidebar strip" style="width: 28px; flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding-top: 4px; background: #202020; border-right: 1px solid #161616">
+<button aria-label="Pinned and recent" title="Pinned and recent" style="width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 3px; background: transparent; color: #c8c8c8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="8"></circle><path d="M12 8v4l3 2"></path></svg></button>
+<button aria-label="Folders" title="Folders" style="width: 22px; height: 22px; display: flex; align-items: center; justify-content: center; border: 0; border-radius: 3px; background: {{s.foldBtnBg}}; color: #c8c8c8"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></button>
+<span style="width: 16px; height: 1px; background: #3a3a3a"></span>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="4">
+<button aria-label="{{p.name}}" title="{{p.name}}" style="width: 22px; height: 20px; display: flex; align-items: center; justify-content: center; border: 0; background: transparent; padding: 0"><span style="width: 18px; height: 12px; border-radius: 2px; display: flex; align-items: center; justify-content: center; background: {{p.color}}; color: #111111; font-size: 6px; font-weight: 700">{{p.abbr}}</span></button>
+</sc-for>
+</nav>
+
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column; outline: 1px solid #4c87bd; outline-offset: -1px">
+<sc-if value="{{s.rowsOn}}" hint-placeholder-val="{{true}}">
+<div style="height: 22px; flex: none; display: flex; align-items: center; padding: 0 10px; background: #2d2d2d; border-bottom: 1px solid #1a1a1a; color: #a8a8a8; font-size: 11px; font-weight: 600"><div style="flex: 1">Name</div><div style="width: 96px">Modified</div></div>
+<sc-for list="{{s.rows}}" as="r" hint-placeholder-count="10">
+<div style="height: 22px; display: flex; align-items: center; padding-right: 10px; background: {{r.bg}}; color: {{r.fg}}">
+<div style="flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; padding-left: {{r.pad}}px">
+<span style="width: 12px; flex: none; color: #8c8c8c; font-size: 9px">{{r.chev}}</span>
+<sc-if value="{{r.folder}}" hint-placeholder-val="{{false}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true" style="flex: none"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg></sc-if>
+<sc-if value="{{r.file}}" hint-placeholder-val="{{true}}"><span style="flex: none; width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{r.color}}; color: #111111; font-size: 8px; font-weight: 700">{{r.abbr}}</span></sc-if>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{r.name}}</span>
+</div>
+<div style="width: 96px; color: {{r.dim}}">{{r.mod}}</div>
+</div>
+</sc-for>
+</sc-if>
+<sc-if value="{{s.gridOn}}" hint-placeholder-val="{{false}}">
+<div style="flex: none; overflow: hidden; padding: 8px; display: flex; flex-wrap: wrap; align-content: flex-start; gap: 6px">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="9">
+<div style="width: 94px; height: 108px; box-sizing: border-box; padding: 5px 3px 3px; display: flex; flex-direction: column; align-items: center; gap: 4px; border-radius: 4px; background: {{t.bg}}; border: 1px solid {{t.border}}">
+<div style="position: relative; width: 76px; height: 76px; border-radius: 3px; background: #1f1f1f; display: flex; align-items: center; justify-content: center">
+<svg width="52" height="52" viewBox="0 0 64 64" fill="{{t.fill}}" stroke="{{t.stroke}}" stroke-width="2.5" stroke-linejoin="round" aria-hidden="true"><path d="{{t.d}}"></path></svg>
+<sc-if value="{{t.file}}" hint-placeholder-val="{{true}}"><span style="position: absolute; left: 3px; bottom: 3px; width: 22px; height: 13px; border-radius: 2px; display: flex; align-items: center; justify-content: center; background: {{t.color}}; color: #111111; font-size: 7px; font-weight: 700">{{t.abbr}}</span></sc-if>
+</div>
+<span style="width: 88px; text-align: center; font-size: 11px; color: {{t.fg}}; overflow: hidden; text-overflow: ellipsis; white-space: nowrap">{{t.name}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+<div style="flex: 1"></div>
+<div style="height: 22px; flex: none; box-sizing: border-box; display: flex; align-items: center; gap: 8px; padding: 0 8px 0 4px; background: #2a2a2a; border-top: 1px solid #1a1a1a; color: #9a9a9a; font-size: 11px">
+<div role="group" aria-label="View" style="display: flex; height: 18px; border: 1px solid #1f1f1f; border-radius: 3px; overflow: hidden">
+<sc-for list="{{s.views}}" as="v" hint-placeholder-count="3">
+<button aria-pressed="{{v.on}}" aria-label="{{v.label}}" title="{{v.label}}" style="width: 22px; height: 18px; display: flex; align-items: center; justify-content: center; border: 0; background: {{v.bg}}; color: {{v.fg}}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{v.d}}"></path></svg></button>
+</sc-for>
+</div>
+<span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{s.footer}}</span>
+<span style="flex: 1"></span>
+<sc-if value="{{s.gridOn}}" hint-placeholder-val="{{false}}"><input type="range" min="48" max="160" value="88" aria-label="Tile size" style="width: 70px; accent-color: #4c9cf0"></sc-if>
+</div>
+</div>
+
+<sc-if value="{{s.flyout}}" hint-placeholder-val="{{false}}">
+<div role="dialog" aria-label="Folders" style="position: absolute; left: 28px; top: 0; width: 230px; height: 300px; box-sizing: border-box; padding: 2px 0; background: #232323; border: 1px solid #4c87bd; box-shadow: 0 8px 24px rgba(0,0,0,0.55)">
+<div style="height: 20px; display: flex; align-items: center; padding: 0 10px; color: #a8a8a8; font-size: 10px; font-weight: 700; letter-spacing: 0.06em">FOLDERS</div>
+<sc-for list="{{folders}}" as="r" hint-placeholder-count="10">
+<div style="height: 20px; display: flex; align-items: center; gap: 5px; padding-left: {{r.pad}}px; background: {{r.bg}}; color: {{r.fg}}">
+<span style="width: 10px; flex: none; color: #8c8c8c; font-size: 9px">{{r.chev}}</span>
+<svg width="13" height="13" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.8" aria-hidden="true" style="flex: none"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<span style="white-space: nowrap">{{r.name}}</span>
+</div>
+</sc-for>
+</div>
+</sc-if>
+</div>
+
+<div role="group" aria-label="Filter by type" style="height: 28px; flex: none; box-sizing: border-box; padding: 0 8px; display: flex; align-items: center; gap: 1px; background: #262626; border-top: 4px solid #1a1a1a; border-bottom: 1px solid #1a1a1a">
+<sc-for list="{{filters}}" as="f" hint-placeholder-count="9">
+<button aria-label="{{f.label}}" title="{{f.label}}" style="width: 28px; height: 22px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid transparent; border-radius: 3px; background: transparent"><span style="width: 22px; height: 14px; border-radius: 2px; display: flex; align-items: center; justify-content: center; background: {{f.color}}; color: #111111; font-size: 7px; font-weight: 700">{{f.abbr}}</span></button>
+</sc-for>
+<span style="flex: 1"></span><span style="color: #9a9a9a; font-size: 11px">9 files</span>
+</div>
+<aside aria-label="Details" style="flex: 1; min-height: 0; background: #2b2b2b; display: flex; flex-direction: column">
+<div style="padding: 7px 12px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #1f1f1f">
+<span style="width: 30px; height: 20px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: #4c9cf0; color: #111111; font-size: 10px; font-weight: 700">PF</span>
+<span style="font-size: 14px; font-weight: 600; color: #f0f0f0">Barracks.prefab</span>
+</div>
+<div style="margin: 10px 12px; height: 150px; border-radius: 4px; background: #1f1f1f; border: 1px solid #191919; display: flex; align-items: center; justify-content: center"><svg width="56" height="56" viewBox="0 0 64 64" fill="none" stroke="#6e6e6e" stroke-width="2" aria-hidden="true"><path d="M8 52h48M14 52V28l18-12 18 12v24M27 52V38h10v14"></path></svg></div>
+<div style="padding: 0 12px; display: flex; flex-direction: column; gap: 2px">
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="font-size: 9px; color: #8c8c8c">▸</span>Inspector</div>
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="font-size: 9px; color: #8c8c8c">▸</span>Used by <span style="color: #9a9a9a; font-weight: 500">3</span></div>
+<div style="height: 20px; display: flex; align-items: center; gap: 6px; font-weight: 600"><span style="font-size: 9px; color: #8c8c8c">▸</span>Uses <span style="color: #9a9a9a; font-weight: 500">4</span></div>
+</div>
+</aside>
+
+</div>
+</div>
+</sc-for>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1500,"height":1000}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var T = {
+      folder: { abbr: '', color: '' },
+      prefab: { abbr: 'PF', color: '#4c9cf0' },
+      mat: { abbr: 'MT', color: '#e0955a' },
+      tex: { abbr: 'TX', color: '#a68be6' },
+      fbx: { abbr: 'FBX', color: '#62c283' }
+    };
+    var TH = {
+      folder: { d: 'M8 18a4 4 0 0 1 4-4h12l4 4h24a4 4 0 0 1 4 4v24a4 4 0 0 1-4 4H12a4 4 0 0 1-4-4z', fill: '#5a4a2e', stroke: '#c9a25a' },
+      prefab: { d: 'M10 50h44M16 50V30l16-11 16 11v20M28 50V38h8v12', fill: 'none', stroke: '#8fb8e8' },
+      mat: { d: 'M32 12a20 20 0 1 0 0 40a20 20 0 1 0 0-40', fill: '#7a5032', stroke: '#e0955a' },
+      tex: { d: 'M12 12h40v40H12zM12 32h40M32 12v40', fill: '#3e3554', stroke: '#a68be6' },
+      fbx: { d: 'M32 10l20 11v22L32 54 12 43V21zM12 21l20 11 20-11M32 32v22', fill: 'none', stroke: '#62c283' }
+    };
+    var VD = {
+      tree: 'M4 4h6v4H4zM7 8v11h5M7 13h5M14 11h6v4h-6zM14 17h6v4h-6z',
+      list: 'M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1',
+      grid: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z'
+    };
+    function views(on) {
+      return [['tree', 'Tree view (Alt+1)'], ['list', 'List view (Alt+2)'], ['grid', 'Grid view (Alt+3)']].map(function (v) {
+        var o = v[0] === on;
+        return { label: v[1], d: VD[v[0]], bg: o ? '#2c5d87' : '#343434', fg: o ? '#ffffff' : '#a8a8a8' };
+      });
+    }
+    function tog(label, d, on) { return { label: label, d: d, bg: on ? '#2c5d87' : 'transparent', fg: on ? '#ffffff' : '#a8a8a8' }; }
+    function row(depth, kind, name, mod, opts) {
+      opts = opts || {};
+      var t = T[kind], sel = !!opts.sel;
+      return { pad: 8 + depth * 16, chev: kind === 'folder' ? (opts.closed ? '▸' : (opts.flat ? '' : '▾')) : '', folder: kind === 'folder', file: kind !== 'folder',
+        abbr: t.abbr, color: t.color, name: name, mod: mod, bg: sel ? '#2c5d87' : 'transparent', fg: sel ? '#ffffff' : '#d4d4d4', dim: sel ? '#c6d7ea' : '#9a9a9a' };
+    }
+    function folder(depth, name, opts) {
+      opts = opts || {};
+      var sel = !!opts.sel;
+      return { pad: 6 + depth * 12, chev: opts.leaf ? '' : (opts.open ? '▾' : '▸'), name: name, bg: sel ? '#2c5d87' : 'transparent', fg: sel ? '#ffffff' : '#d4d4d4' };
+    }
+    var content = [
+      ['folder', '_Variants', '25 Oct 16:48'], ['prefab', 'Barracks.prefab', '27 Oct 14:02', true], ['fbx', 'Barracks.fbx', '20 Oct 11:40'],
+      ['tex', 'Barracks_Albedo.png', '20 Oct 11:38'], ['mat', 'Barracks_Mat.mat', '26 Oct 17:15'], ['prefab', 'Farm.prefab', '19 Oct 13:20'],
+      ['mat', 'Farm_Mat.mat', '19 Oct 13:02'], ['prefab', 'Watchtower.prefab', '15 Oct 09:55'], ['prefab', 'Wall_Segment.prefab', '11 Oct 12:10']
+    ];
+    var treeRows = [row(0, 'folder', '_Variants', '25 Oct 16:48'), row(1, 'prefab', 'Barracks_Ruined.prefab', '25 Oct 16:48'), row(1, 'mat', 'Barracks_Ruined_Mat.mat', '25 Oct 16:40')]
+      .concat(content.slice(1).map(function (c) { return row(0, c[0], c[1], c[2], { sel: !!c[3] }); }));
+    var listRows = content.map(function (c) { return row(0, c[0], c[1], c[2], { sel: !!c[3], flat: true }); });
+    return {
+      toggles: [tog('Scope (Alt+S)', 'M12 5a7 7 0 1 0 0 14a7 7 0 1 0 0-14M12 10.5a1.5 1.5 0 1 0 0 3a1.5 1.5 0 1 0 0-3', false),
+        tog('Fuzzy (Alt+Z)', 'M3 14c3-5 6-5 9 0s6 5 9 0', false),
+        tog('Match case (Alt+C)', 'M3 18l4-12 4 12M4.5 14h5M16 12a3 3 0 1 0 0 6a3 3 0 1 0 0-6M19 11v7', false),
+        tog('Hide third-party (Alt+H)', 'M4 8l8-4 8 4v8l-8 4-8-4zM3 3l18 18', true)],
+      pins: [{ name: 'Buildings', abbr: 'DIR', color: '#c9a25a' }, { name: 'Units', abbr: 'DIR', color: '#c9a25a' }, { name: 'ThirdParty', abbr: 'DIR', color: '#c9a25a' }, { name: 'Infested_Standard.mat', abbr: 'MT', color: '#e0955a' }],
+      filters: [{ label: 'Textures', abbr: 'TX', color: '#a68be6' }, { label: 'Materials', abbr: 'MT', color: '#e0955a' }, { label: 'Models', abbr: 'FBX', color: '#62c283' },
+        { label: 'Prefabs', abbr: 'PF', color: '#4c9cf0' }, { label: 'Game prefabs', abbr: 'GP', color: '#4c9cf0' }, { label: 'Scenes', abbr: 'SC', color: '#e07a76' },
+        { label: 'Configs', abbr: 'SO', color: '#a3a3a3' }, { label: 'Audio', abbr: 'AU', color: '#4cc3b0' }, { label: 'Animations', abbr: 'AN', color: '#d4b13c' }],
+      folders: [folder(0, 'Prefabs', { open: true }), folder(1, 'AbilityIcons', { leaf: true }), folder(1, 'Buildings', { open: true, sel: true }), folder(2, '_Variants', { leaf: true }),
+        folder(1, 'Effects', {}), folder(1, 'Projectiles', { leaf: true }), folder(1, 'UI', {}), folder(1, 'Units', {})],
+      tiles: content.map(function (c) { var t = T[c[0]], th = TH[c[0]], sel = !!c[3]; return { name: c[1], file: c[0] !== 'folder', abbr: t.abbr, color: t.color, d: th.d, fill: th.fill, stroke: th.stroke,
+        bg: sel ? '#2c5d87' : 'transparent', border: sel ? '#4c87bd' : 'transparent', fg: sel ? '#ffffff' : '#d4d4d4' }; }),
+      wins: [
+        { caption: 'SIDE DOCK · TREE · view switch bottom-left in the status bar · strip: clock = Places flyout, folder = Folders flyout, then the pins',
+          views: views('tree'), footer: '11 items in Buildings · 1 selected', rowsOn: true, gridOn: false, rows: treeRows, flyout: false, foldBtnBg: 'transparent' },
+        { caption: 'SIDE DOCK · LIST · Folders flyout open over the list (230 px, zoom root Prefabs on top): a pick there is the second-level zoom, same close rules as the Places flyout',
+          views: views('list'), footer: '9 items in Buildings · 1 selected', rowsOn: true, gridOn: false, rows: listRows, flyout: true, foldBtnBg: '#2c5d87' },
+        { caption: 'SIDE DOCK · GRID · four tiles a row at 88 px · Up / Down move a row, Left / Right a tile · tile size at the status bar\'s right',
+          views: views('grid'), footer: '9 items in Buildings', rowsOn: false, gridOn: true, rows: [], flyout: false, foldBtnBg: 'transparent' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

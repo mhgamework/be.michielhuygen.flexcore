@@ -1,0 +1,14 @@
+{
+    "name": "be.mhgamework.multibrowser.Editor",
+    "rootNamespace": "MHGameWork.MultiBrowser",
+    "references": [],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

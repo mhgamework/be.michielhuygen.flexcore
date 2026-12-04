@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Detail pane variants</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#7fb6f2}a:hover{color:#a9cdf6}
+button{font-family:inherit}
+</style>
+</helmet>
+<div style="width: 900px; height: 720px; box-sizing: border-box; padding: 20px; display: flex; gap: 20px; background: #1c1c1c; color: #d4d4d4; font-family: Inter, system-ui, sans-serif; font-size: 12px">
+
+<aside aria-label="Texture details" style="width: 420px; display: flex; flex-direction: column; background: #2b2b2b; border: 1px solid #161616; border-radius: 4px; overflow: hidden">
+<div style="padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #1f1f1f">
+<div style="display: flex; align-items: center; gap: 10px">
+<span style="width: 34px; height: 24px; border-radius: 4px; display: flex; align-items: center; justify-content: center; background: #a68be6; color: #111111; font-size: 10px; font-weight: 700">TX</span>
+<div style="font-size: 15px; font-weight: 600; color: #f0f0f0">Barracks_Albedo.png</div>
+</div>
+<div style="color: #9a9a9a; font-size: 11px">Assets/Source/SpearHat/Prefabs/Buildings/Barracks_Albedo.png</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="height: 20px; display: flex; align-items: center; padding: 0 8px; border-radius: 10px; background: #353535; color: #bdbdbd; font-size: 11px">Texture · 2048×2048 · 5.6 MB</span>
+<span style="height: 20px; display: flex; align-items: center; gap: 5px; padding: 0 8px; border-radius: 10px; background: #2a3550; color: #a9c4f5; font-size: 11px">
+<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"></ellipse><path d="M5 6v12c0 1.7 3.1 3 7 3s7-1.3 7-3V6"></path><path d="M5 12c0 1.7 3.1 3 7 3s7-1.3 7-3"></path></svg>
+LFS: yes · rule *.[Pp][Nn][Gg]
+</span>
+</div>
+</div>
+<div style="margin: 12px 16px 0; height: 150px; border-radius: 6px; background: #1f1f1f; border: 1px solid #191919; display: flex; align-items: center; justify-content: center; gap: 16px">
+<div style="width: 120px; height: 120px; border-radius: 3px; background: #6b5440; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; padding: 2px; box-sizing: border-box">
+<sc-for list="{{tiles}}" as="t" hint-placeholder-count="16">
+<div style="background: {{t}}; border-radius: 1px"></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column; gap: 4px; color: #9a9a9a; font-size: 11px">
+<span>RGBA · sRGB</span>
+<span>BC7 · 5.3 MB on GPU</span>
+</div>
+</div>
+<div style="flex: 1; min-height: 0; overflow: hidden; padding: 8px 0 0">
+<div style="height: 26px; display: flex; align-items: center; gap: 6px; padding: 0 16px; font-weight: 600">
+<span style="width: 10px; font-size: 9px; color: #8c8c8c">▾</span>Inspector
+<div style="flex: 1"></div>
+<button style="border: 0; background: none; color: #7fb6f2; font-size: 11px">Open in Inspector</button>
+</div>
+<div style="margin: 0 16px; padding: 8px 10px; border-radius: 3px; background: #333333; display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{fields}}" as="f" hint-placeholder-count="5">
+<div style="display: flex; align-items: center; gap: 8px; height: 20px">
+<span style="width: 130px; color: #bdbdbd">{{f.label}}</span>
+<span style="flex: 1; height: 18px; display: flex; align-items: center; padding: 0 6px; border-radius: 3px; background: #2a2a2a; border: 1px solid #222222; color: #e0e0e0">{{f.value}}</span>
+</div>
+</sc-for>
+<div style="display: flex; justify-content: flex-end; gap: 6px; padding-top: 2px">
+<button style="height: 20px; padding: 0 10px; border: 1px solid #222222; border-radius: 3px; background: #3a3a3a; color: #cfcfcf; font-size: 11px">Revert</button>
+<button style="height: 20px; padding: 0 10px; border: 1px solid #222222; border-radius: 3px; background: #4a4a4a; color: #f0f0f0; font-size: 11px">Apply</button>
+</div>
+</div>
+<div style="height: 26px; margin-top: 8px; display: flex; align-items: center; gap: 6px; padding: 0 16px; font-weight: 600">
+<span style="width: 10px; font-size: 9px; color: #8c8c8c">▾</span>Used by <span style="color: #9a9a9a; font-weight: 500">1</span>
+</div>
+<div style="height: 22px; display: flex; align-items: center; gap: 8px; padding: 0 16px 0 32px">
+<span style="width: 22px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: #e0955a; color: #111111; font-size: 8px; font-weight: 700">MT</span>
+<span style="color: #dcdcdc">Barracks_Mat.mat</span><span style="color: #9a9a9a; font-size: 11px">Buildings</span>
+</div>
+<div style="height: 26px; margin-top: 4px; display: flex; align-items: center; gap: 6px; padding: 0 16px; font-weight: 600">
+<span style="width: 10px; font-size: 9px; color: #8c8c8c">▸</span>Uses <span style="color: #9a9a9a; font-weight: 500">0</span>
+</div>
+</div>
+</aside>
+
+<aside aria-label="Folder summary" style="width: 420px; display: flex; flex-direction: column; background: #2b2b2b; border: 1px solid #161616; border-radius: 4px; overflow: hidden">
+<div style="padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 8px; border-bottom: 1px solid #1f1f1f">
+<div style="display: flex; align-items: center; gap: 10px">
+<svg width="26" height="24" viewBox="0 0 24 24" fill="#5a4a2e" stroke="#c9a25a" stroke-width="1.6" aria-hidden="true"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path></svg>
+<div style="font-size: 15px; font-weight: 600; color: #f0f0f0">Buildings</div>
+<div style="flex: 1"></div>
+<button style="height: 22px; padding: 0 10px; border: 1px solid #222222; border-radius: 3px; background: #3a3a3a; color: #e0e0e0; font-size: 11px">Zoom in  Alt+.</button>
+</div>
+<div style="color: #9a9a9a; font-size: 11px">Assets/Source/SpearHat/Prefabs/Buildings</div>
+<div style="display: flex; flex-wrap: wrap; gap: 6px">
+<span style="height: 20px; display: flex; align-items: center; padding: 0 8px; border-radius: 10px; background: #353535; color: #bdbdbd; font-size: 11px">13 items · 1 folder · 38 MB</span>
+<span style="height: 20px; display: flex; align-items: center; padding: 0 8px; border-radius: 10px; background: #203a36; color: #7fdccc; font-size: 11px">Asset loader: 6 of 12</span>
+<span style="height: 20px; display: flex; align-items: center; padding: 0 8px; border-radius: 10px; background: #2a3550; color: #a9c4f5; font-size: 11px">LFS: 4 files</span>
+</div>
+</div>
+<div style="padding: 12px 16px; display: flex; flex-direction: column; gap: 8px">
+<div style="color: #a8a8a8; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Contents by type</div>
+<sc-for list="{{counts}}" as="c" hint-placeholder-count="6">
+<div style="display: flex; align-items: center; gap: 10px; height: 20px">
+<span style="width: 26px; height: 14px; border-radius: 3px; display: flex; align-items: center; justify-content: center; background: {{c.color}}; color: #111111; font-size: 8px; font-weight: 700">{{c.abbr}}</span>
+<span style="width: 90px; color: #dcdcdc">{{c.type}}</span>
+<div style="flex: 1; height: 6px; border-radius: 3px; background: #353535">
+<div style="width: {{c.w}}%; height: 6px; border-radius: 3px; background: #7a7a7a"></div>
+</div>
+<span style="width: 24px; text-align: right; color: #bdbdbd">{{c.n}}</span>
+</div>
+</sc-for>
+<div style="margin-top: 8px; color: #a8a8a8; font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase">Unused in this folder</div>
+<div style="display: flex; align-items: center; gap: 10px; height: 26px; padding: 0 10px; border-radius: 3px; background: #333333">
+<span style="flex: 1; color: #cfcfcf">Not computed yet (Unity Search, per asset)</span>
+<button style="height: 20px; padding: 0 10px; border: 1px solid #222222; border-radius: 3px; background: #4a4a4a; color: #f0f0f0; font-size: 11px">Find unused</button>
+</div>
+<div style="height: 6px; border-radius: 3px; background: #353535; overflow: hidden">
+<div style="width: 0%; height: 6px; background: #4c9cf0"></div>
+</div>
+</div>
+</aside>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":900,"height":720}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var shades = ['#7a5f47', '#6b5440', '#8a6c52', '#5e4a39', '#735a44', '#836650', '#66503d', '#7f634b'];
+    var tiles = [];
+    for (var i = 0; i < 16; i++) tiles.push(shades[(i * 5 + 3) % shades.length]);
+    var counts = [
+      { abbr: 'PF', color: '#4c9cf0', type: 'Prefab', n: 5 },
+      { abbr: 'TX', color: '#a68be6', type: 'Texture', n: 3 },
+      { abbr: 'MT', color: '#e0955a', type: 'Material', n: 2 },
+      { abbr: 'FBX', color: '#62c283', type: 'Model', n: 2 }
+    ];
+    counts.forEach(function (c) { c.w = Math.round(c.n / 5 * 100); });
+    return {
+      tiles: tiles,
+      counts: counts,
+      fields: [
+        { label: 'Texture Type', value: 'Default' },
+        { label: 'sRGB (Color Texture)', value: 'On' },
+        { label: 'Generate Mip Maps', value: 'On' },
+        { label: 'Max Size', value: '2048' },
+        { label: 'Compression', value: 'High Quality' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

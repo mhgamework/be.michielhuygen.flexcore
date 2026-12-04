@@ -1,0 +1,732 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "V3Views.dc.html": {
+      "h": 1220,
+      "page": "views3",
+      "title": "V3 views: Places + Folders columns, Folders pick = second-level zoom",
+      "w": 1800,
+      "x": 0,
+      "y": 0
+    },
+    "V3Search.dc.html": {
+      "h": 1220,
+      "page": "views3",
+      "title": "V3 grid + searching: the view decides tree / flat",
+      "w": 1800,
+      "x": 1880,
+      "y": 0
+    },
+    "V3Side.dc.html": {
+      "h": 1000,
+      "page": "views3",
+      "title": "V3 side dock: strip with Places + Folders flyouts, three views",
+      "w": 1500,
+      "x": 0,
+      "y": 1600
+    },
+    "V3Navigate.dc.html": {
+      "h": 1000,
+      "page": "views3",
+      "title": "V3 navigate to + drag in: inspector menu, Locate, Control Unity selection, Explorer drop",
+      "w": 1800,
+      "x": 1580,
+      "y": 1600
+    },
+    "Details.dc.html": {
+      "h": 720,
+      "title": "Detail pane: material + folder",
+      "w": 900,
+      "x": 0,
+      "y": 840
+    },
+    "FinalBottom.dc.html": {
+      "h": 1220,
+      "page": "final",
+      "title": "Bottom dock · ⋯ Bottom dock: Split (Folders | Contents)",
+      "w": 1800,
+      "x": 0,
+      "y": 0
+    },
+    "FinalBottomTree.dc.html": {
+      "h": 1220,
+      "page": "final",
+      "title": "Bottom dock · ⋯ Bottom dock: One tree (as today)",
+      "w": 1800,
+      "x": 1880,
+      "y": 0
+    },
+    "FinalComponents.dc.html": {
+      "h": 1400,
+      "page": "final",
+      "title": "Components: where each part sits + what each does",
+      "w": 1800,
+      "x": 0,
+      "y": 3260
+    },
+    "FinalComponentsFlow.dc.html": {
+      "h": 1560,
+      "page": "final",
+      "title": "Components: how they talk, key flows, part to code",
+      "w": 1800,
+      "x": 1880,
+      "y": 3260
+    },
+    "FinalSide.dc.html": {
+      "h": 1040,
+      "page": "final",
+      "title": "Side dock (tall window): browsing, pinned + recent, searching, details off",
+      "w": 1960,
+      "x": 0,
+      "y": 1760
+    },
+    "GridFolders.dc.html": {
+      "h": 720,
+      "title": "G-A Grid at a folder level: folder tiles + jump menu",
+      "w": 1280,
+      "x": 1360,
+      "y": 2000
+    },
+    "GridTiles.dc.html": {
+      "h": 720,
+      "title": "G-A Grid zoomed into a folder: folders first, then files",
+      "w": 1280,
+      "x": 2720,
+      "y": 2000
+    },
+    "Main.dc.html": {
+      "h": 720,
+      "title": "Main: tree, pinned/recent, detail pane",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "Menu.dc.html": {
+      "h": 640,
+      "title": "Context menu + Create",
+      "w": 1000,
+      "x": 980,
+      "y": 840
+    },
+    "PolishChromeChosen.dc.html": {
+      "h": 500,
+      "page": "polish1",
+      "title": "C-E C-A + C-B's icon toggles: Filter menu, tokens",
+      "w": 1440,
+      "x": 0,
+      "y": 7560
+    },
+    "PolishChromeFilterRow.dc.html": {
+      "h": 400,
+      "page": "polish1",
+      "title": "C-C Chips row only while a filter is on: 28 / 52 px",
+      "w": 1440,
+      "x": 3040,
+      "y": 1500
+    },
+    "PolishChromeInField.dc.html": {
+      "h": 400,
+      "page": "polish1",
+      "title": "C-B One row 28 px: toggles as icons at the field end",
+      "w": 1440,
+      "x": 1520,
+      "y": 1500
+    },
+    "PolishChromeOneRow.dc.html": {
+      "h": 560,
+      "page": "polish1",
+      "title": "C-A One row 30 px: Filter dropdown + tokens in the field",
+      "w": 1440,
+      "x": 0,
+      "y": 1500
+    },
+    "PolishChromeSearchMode.dc.html": {
+      "h": 400,
+      "page": "polish1",
+      "title": "C-D Row swaps breadcrumb / search: 28 px",
+      "w": 1440,
+      "x": 4560,
+      "y": 1500
+    },
+    "PolishChromeTypeToggles.dc.html": {
+      "h": 380,
+      "page": "polish1",
+      "title": "C-F Same row with type toggle buttons instead of the menu",
+      "w": 1440,
+      "x": 1520,
+      "y": 7560
+    },
+    "PolishDockFlat.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "L-C Bottom dock: flat folder list + collapsed detail",
+      "w": 1800,
+      "x": 3760,
+      "y": 3200
+    },
+    "PolishDockMiller.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "L-B Bottom dock: Miller columns",
+      "w": 1800,
+      "x": 1880,
+      "y": 3200
+    },
+    "PolishDockThreePane.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "L-A Bottom dock: folder tree | contents | detail",
+      "w": 1800,
+      "x": 0,
+      "y": 3200
+    },
+    "PolishFilterChips.dc.html": {
+      "h": 600,
+      "page": "polish1",
+      "title": "Filter chip without text: before / after",
+      "w": 1360,
+      "x": 2420,
+      "y": 4600
+    },
+    "PolishFilterColumn.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "F-D Filter column before the detail pane",
+      "w": 1800,
+      "x": 5640,
+      "y": 6160
+    },
+    "PolishFilterDetailStrip.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "F-B Toggle strip on the detail pane edge",
+      "w": 1800,
+      "x": 1880,
+      "y": 6160
+    },
+    "PolishFilterDetailTop.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "F-A Chips on top of the detail pane",
+      "w": 1800,
+      "x": 0,
+      "y": 6160
+    },
+    "PolishFilterRail.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "F-C Filter block at the bottom of the Places rail",
+      "w": 1800,
+      "x": 3760,
+      "y": 6160
+    },
+    "PolishFilterSide.dc.html": {
+      "h": 1000,
+      "page": "polish1",
+      "title": "Side dock: R-A collapsed to 28 px + filter row on the detail pane",
+      "w": 960,
+      "x": 3040,
+      "y": 7560
+    },
+    "PolishRecBottom.dc.html": {
+      "h": 350,
+      "page": "polish1",
+      "title": "Recommended: bottom dock (auto when wide)",
+      "w": 1800,
+      "x": 0,
+      "y": 4600
+    },
+    "PolishRecSide.dc.html": {
+      "h": 1000,
+      "page": "polish1",
+      "title": "Recommended: side dock (auto when tall)",
+      "w": 460,
+      "x": 1880,
+      "y": 4600
+    },
+    "PolishRecentChips.dc.html": {
+      "h": 560,
+      "page": "polish1",
+      "title": "R-C Pinned chips in the breadcrumb bar + recent in empty Ctrl+K",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "PolishRecentPopup.dc.html": {
+      "h": 560,
+      "page": "polish1",
+      "title": "R-B Ctrl+E popup: pinned + recent, type to filter",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "PolishRecentRail.dc.html": {
+      "h": 560,
+      "page": "polish1",
+      "title": "R-A Places rail: pinned + recent in a left column",
+      "w": 1280,
+      "x": 0,
+      "y": 0
+    },
+    "PolishRecentStrip.dc.html": {
+      "h": 560,
+      "page": "polish1",
+      "title": "R-D Bookmarks strip: pinned tabs + Recent dropdown",
+      "w": 1280,
+      "x": 4080,
+      "y": 0
+    },
+    "SearchFlat.dc.html": {
+      "h": 720,
+      "title": "Search: flat list toggle",
+      "w": 1280,
+      "x": 2720,
+      "y": 0
+    },
+    "SearchTree.dc.html": {
+      "h": 720,
+      "title": "Search: filtered tree (default)",
+      "w": 1280,
+      "x": 1360,
+      "y": 0
+    },
+    "Thumb.dc.html": {
+      "h": 160,
+      "title": "Thumbnail component (shared)",
+      "w": 160,
+      "x": 0,
+      "y": 2840
+    },
+    "ThumbRows.dc.html": {
+      "h": 720,
+      "title": "G-C List with 48/96 px thumbnail rows (extends Main)",
+      "w": 1280,
+      "x": 0,
+      "y": 2000
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-10-28T12:30:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "page": "final",
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "title",
+    "grid",
+    "p1q1",
+    "p1q1a",
+    "p1q1b",
+    "p1q1c",
+    "p1q1d",
+    "p1q2",
+    "p1q2a",
+    "p1q2b",
+    "p1q2c",
+    "p1q2d",
+    "p1q3",
+    "p1q3a",
+    "p1q3b",
+    "p1q3c",
+    "p1rec",
+    "p1reca",
+    "p1recb",
+    "p1q4",
+    "p1q4a",
+    "p1q4b",
+    "p1q4c",
+    "p1q4d",
+    "p1q5",
+    "p1q5a",
+    "p1q5b",
+    "p1q5c",
+    "fin",
+    "fina",
+    "finb",
+    "finc",
+    "fins",
+    "find",
+    "note-0j3p67",
+    "v3t",
+    "v3t2"
+  ],
+  "notes": {
+    "v3t": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "views3",
+      "text": "Views v3: Tree / List / Grid + one sidebar",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "v3t2": {
+      "kind": "title1",
+      "maxW": 3380,
+      "page": "views3",
+      "text": "Side dock, navigate to, drag in",
+      "w": 240,
+      "x": 0,
+      "y": 1320
+    },
+    "fin": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "final",
+      "text": "Final layout: decisions applied",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "fina": {
+      "fill": "orange",
+      "page": "final",
+      "text": "One window, layout picked from its shape: wide (≥ 1100 px and ≥ 2.5 × the height) = bottom dock, else the side dock below. ⋯ menu: Details pane on / off (Ctrl+I), Follow Selection, Layout Auto / Side / Bottom (Auto default), Bottom dock One tree / Split. All stored per window.",
+      "w": 620,
+      "x": 3760,
+      "y": 0
+    },
+    "finb": {
+      "fill": "blue",
+      "page": "final",
+      "text": "Top row 28 px: back / forward, breadcrumb, search field. Field end: hit count, × (only while there is text; same as Esc), the 4 search toggles. Pinned + Recent: Places rail on the left. Type filters: one row of colored badges (TX, MT, PF…, the row badges; tooltip = name + count) with Clear and the file count, on top of the details pane. With the details pane off the same row moves to a 28 px bar along the bottom.",
+      "w": 620,
+      "x": 3760,
+      "y": 300
+    },
+    "finc": {
+      "fill": "gray",
+      "page": "final",
+      "text": "Bottom dock content is a ⋯ setting (Bottom dock: One tree / Split), the two artboards are its two values. Split: Folders tree on the left, Contents lists the selected folder's files (Unity two-column style). One tree: the tree with columns, the same tree the window has today and the side dock uses. Both search the same way: hits as a tree.",
+      "w": 620,
+      "x": 3760,
+      "y": 640
+    },
+    "find": {
+      "fill": "blue",
+      "page": "final",
+      "text": "Today's tree, stacked over the details. Breadcrumb on its own 22 px row (no room beside the field at 460 px). Rail collapsed to 28 px: pinned as icons, the clock (or Alt+1) opens Pinned + Recent over the tree. Filter badges on top of the details (one 28 px row fits at 460 px); with details off the tree takes the space and the same row sits at the bottom.",
+      "w": 620,
+      "x": 2040,
+      "y": 1760
+    },
+    "finx": {
+      "kind": "title1",
+      "maxW": 3680,
+      "page": "final",
+      "text": "Components: 6 parts per window, 6 shared",
+      "x": 0,
+      "y": 2960
+    },
+    "fins": {
+      "kind": "title1",
+      "maxW": 1960,
+      "page": "final",
+      "text": "Side dock",
+      "w": 240,
+      "x": 0,
+      "y": 1460
+    },
+    "grid": {
+      "kind": "title1",
+      "maxW": 4000,
+      "text": "Previews: thumbnail rows + grid",
+      "w": 240,
+      "x": 0,
+      "y": 1720
+    },
+    "note-0j3p67": {
+      "page": "final",
+      "text": "why no filter color chips here? everywhere same filter color chips",
+      "w": 240,
+      "x": 1401,
+      "y": 490
+    },
+    "p1q1": {
+      "kind": "title1",
+      "maxW": 5360,
+      "page": "polish1",
+      "text": "1 · Recent + pinned outside the tree",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "p1q1a": {
+      "fill": "blue",
+      "page": "polish1",
+      "text": "R-A Places rail. Keys: Alt+1 focuses the rail, Up/Down, Enter opens, Ctrl+Enter zooms to the folder, Esc back to the tree. Own scroll, so the tree never moves. Cost: 200 px width (28 px collapsed), 0 height. Cheap in the bottom dock, expensive in a side dock.",
+      "w": 600,
+      "x": 0,
+      "y": 620
+    },
+    "p1q1b": {
+      "fill": "blue",
+      "page": "polish1",
+      "text": "R-B Ctrl+E popup (JetBrains recent files). Keys: Ctrl+E, type to filter, Enter opens, Ctrl+Enter zooms, Alt+1..9 jumps to a pinned item without the popup. Overlay, so the tree never moves. Cost: one 26 px toolbar button. Not glanceable.",
+      "w": 600,
+      "x": 1360,
+      "y": 620
+    },
+    "p1q1c": {
+      "fill": "blue",
+      "page": "polish1",
+      "text": "R-C Pinned as chips beside the breadcrumb, recent in the Ctrl+K dropdown while the query is empty. Keys: Alt+1..9 per chip, Ctrl+K then Down into recent. Cost: 0 rows, ~90 px toolbar width per chip, overflow ». One list to learn for recent + search.",
+      "w": 600,
+      "x": 2720,
+      "y": 620
+    },
+    "p1q1d": {
+      "fill": "blue",
+      "page": "polish1",
+      "text": "R-D Bookmarks strip: pinned as tabs, Recent ▾ at the end. Keys: Alt+1..9 pinned, Alt+0 opens Recent. Tree never moves. Cost: +22 px height on every layout, the wrong currency for the bottom dock.",
+      "w": 600,
+      "x": 4080,
+      "y": 620
+    },
+    "p1q2": {
+      "kind": "title1",
+      "maxW": 6000,
+      "page": "polish1",
+      "text": "2 · Less top chrome (current: 36 + 32 = 68 px)",
+      "w": 240,
+      "x": 0,
+      "y": 1200
+    },
+    "p1q2a": {
+      "fill": "green",
+      "page": "polish1",
+      "text": "C-A 30 px. Chips fold into Filter ▾, active filters are removable tokens in the field. Keys: Alt+F opens the filter menu (Up/Down, Space toggles), Backspace at the field start removes the last token. Scope and Tree | Flat stay labelled segments: readable, needs ~1000 px width.",
+      "w": 600,
+      "x": 0,
+      "y": 2120
+    },
+    "p1q2b": {
+      "fill": "green",
+      "page": "polish1",
+      "text": "C-B 28 px. As C-A, plus scope, Tree | Flat, Fuzzy and Hide third-party as icon toggles inside the field end. Keys: Alt+F filter, Alt+S scope, Alt+L layout, Alt+Z fuzzy, Alt+H third-party. Fits from ~640 px width; icons need tooltips.",
+      "w": 600,
+      "x": 1520,
+      "y": 1960
+    },
+    "p1q2c": {
+      "fill": "green",
+      "page": "polish1",
+      "text": "C-C 28 px idle, 52 px while filtering. The chips row appears when a filter is on or Alt+F is pressed (Left/Right, Space). Chips stay one click away; the tree jumps 24 px when the first filter goes on.",
+      "w": 600,
+      "x": 3040,
+      "y": 1960
+    },
+    "p1q2d": {
+      "fill": "green",
+      "page": "polish1",
+      "text": "C-D 28 px always. Idle row = breadcrumb; Ctrl+K swaps it to the search row (scope token, field, tokens, toggles), Esc swaps back keeping the selection. Each mode gets the full width; breadcrumb hidden while searching.",
+      "w": 600,
+      "x": 4560,
+      "y": 1960
+    },
+    "p1q3": {
+      "kind": "title1",
+      "maxW": 5560,
+      "page": "polish1",
+      "text": "3 · Bottom dock layouts (1800 × 350)",
+      "w": 240,
+      "x": 0,
+      "y": 2900
+    },
+    "p1q3a": {
+      "fill": "purple",
+      "page": "polish1",
+      "text": "L-A Folder tree | contents | detail. Keys: Tab / Shift+Tab cycle panes, Up/Down in folders updates the contents live, Enter or Right on a leaf folder moves into the contents, Backspace = parent. 12 rows visible. Known from Unity's two-column mode. Bottom dock only.",
+      "w": 600,
+      "x": 0,
+      "y": 3610
+    },
+    "p1q3b": {
+      "fill": "purple",
+      "page": "polish1",
+      "text": "L-B Miller columns. Keys: Left/Right = column, Up/Down = row, type-ahead per column, Enter opens. Spends width on depth, the whole path stays visible; deep paths scroll sideways, no multi-folder overview, search needs a separate flat result column. Bottom dock only.",
+      "w": 600,
+      "x": 1880,
+      "y": 3610
+    },
+    "p1q3c": {
+      "fill": "purple",
+      "page": "polish1",
+      "text": "L-C One flat level of the zoom folder, breadcrumb ▾ lists siblings, detail split collapsed to header + badges. Keys: Backspace = up, Alt+. = into folder, Alt+Down on a crumb opens its siblings, Ctrl+I expands the detail. Least chrome; one level at a time. Works side and bottom.",
+      "w": 600,
+      "x": 3760,
+      "y": 3610
+    },
+    "p1q4": {
+      "kind": "title1",
+      "maxW": 7440,
+      "page": "polish1",
+      "text": "4 · Filters in the side space (with R-A rail, no filter in the top row)",
+      "w": 240,
+      "x": 0,
+      "y": 5860
+    },
+    "p1q4a": {
+      "fill": "teal",
+      "page": "polish1",
+      "text": "F-A Chips as today, wrapped on top of the detail pane. Labels + counts, 2 rows = 56 px of the pane. One click. Keys: Alt+F, Left/Right, Space. Gone when the detail pane is collapsed.",
+      "w": 500,
+      "x": 0,
+      "y": 6570
+    },
+    "p1q4b": {
+      "fill": "teal",
+      "page": "polish1",
+      "text": "F-B Vertical strip on the pane's edge, the same colored badges as the rows. 32 px width, 0 height, no label (tooltip has name + count). One click. Stays when the pane collapses to its strip. Keys: Alt+F, Up/Down, Space.",
+      "w": 500,
+      "x": 1880,
+      "y": 6570
+    },
+    "p1q4c": {
+      "fill": "teal",
+      "page": "polish1",
+      "text": "F-C Fixed block under Pinned / Recent, so all side navigation sits in one column. Labels, no extra width. Takes 4 Recent rows at this height (120 px of 322).",
+      "w": 500,
+      "x": 3760,
+      "y": 6570
+    },
+    "p1q4d": {
+      "fill": "teal",
+      "page": "polish1",
+      "text": "F-D Own column before the pane: labels + counts, the easiest to read and hit (26 px rows). 136 px off the contents; independent of the pane being collapsed.",
+      "w": 500,
+      "x": 5640,
+      "y": 6570
+    },
+    "p1q5": {
+      "kind": "title1",
+      "maxW": 4000,
+      "page": "polish1",
+      "text": "5 · Chosen top row + side dock",
+      "w": 240,
+      "x": 0,
+      "y": 7300
+    },
+    "p1q5a": {
+      "fill": "green",
+      "page": "polish1",
+      "text": "C-E What you asked: C-A's labelled Filter button + tokens, C-B's icon toggles in the field. Filter takes 2 clicks, tokens remove in 1. No Recent button, the rail replaces it.",
+      "w": 600,
+      "x": 0,
+      "y": 8120
+    },
+    "p1q5b": {
+      "fill": "green",
+      "page": "polish1",
+      "text": "C-F Same row, type toggles on the row itself instead of the menu: 1 click, state always visible, no tokens. ~240 px width; under ~1000 px they fold back into Filter ▾. Works without the side-space filter.",
+      "w": 600,
+      "x": 1520,
+      "y": 8000
+    },
+    "p1q5c": {
+      "fill": "green",
+      "page": "polish1",
+      "text": "Side dock: 200 px of rail is too much at 460 wide, so it collapses to 28 px: pinned as icons, clock opens the full Pinned + Recent flyout over the tree (right state). Filter row sits on top of the detail pane, 28 px, same badges as F-B. The tree never moves.",
+      "w": 600,
+      "x": 3040,
+      "y": 8620
+    },
+    "p1rec": {
+      "kind": "title1",
+      "maxW": 3780,
+      "page": "polish1",
+      "text": "Recommended layout + filter-chip change",
+      "w": 240,
+      "x": 0,
+      "y": 4300
+    },
+    "p1reca": {
+      "fill": "orange",
+      "page": "polish1",
+      "text": "One window, two arrangements picked from its size: width ≥ 1100 and width ≥ 2.5 × height = bottom (Places | Folders | Contents | Detail), else side (tree over detail). 10 % hysteresis; override Auto / Side / Bottom in the ⋯ menu, stored per window. Same state either way, panes only re-parent. Chrome C-B and Ctrl+E recent in both.",
+      "w": 700,
+      "x": 0,
+      "y": 5010
+    },
+    "p1recb": {
+      "fill": "orange",
+      "page": "polish1",
+      "text": "Chip without text keeps the user's expand state and hides non-matching files and folders left empty; a collapsed folder shows its hit count. Typing text still expands to every result.",
+      "w": 600,
+      "x": 2420,
+      "y": 5260
+    },
+    "title": {
+      "kind": "title1",
+      "maxW": 4000,
+      "text": "Project Browser V2 — Unity editor window",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "SearchTree.dc.html",
+    "SearchFlat.dc.html",
+    "Details.dc.html",
+    "Menu.dc.html",
+    "ThumbRows.dc.html",
+    "GridFolders.dc.html",
+    "GridTiles.dc.html",
+    "Thumb.dc.html",
+    "PolishRecentRail.dc.html",
+    "PolishRecentPopup.dc.html",
+    "PolishRecentChips.dc.html",
+    "PolishRecentStrip.dc.html",
+    "PolishChromeOneRow.dc.html",
+    "PolishChromeInField.dc.html",
+    "PolishChromeFilterRow.dc.html",
+    "PolishChromeSearchMode.dc.html",
+    "PolishDockThreePane.dc.html",
+    "PolishDockMiller.dc.html",
+    "PolishDockFlat.dc.html",
+    "PolishRecBottom.dc.html",
+    "PolishRecSide.dc.html",
+    "PolishFilterChips.dc.html",
+    "PolishFilterDetailTop.dc.html",
+    "PolishFilterDetailStrip.dc.html",
+    "PolishFilterRail.dc.html",
+    "PolishFilterColumn.dc.html",
+    "PolishChromeChosen.dc.html",
+    "PolishChromeTypeToggles.dc.html",
+    "PolishFilterSide.dc.html",
+    "FinalBottom.dc.html",
+    "FinalBottomTree.dc.html",
+    "FinalSide.dc.html",
+    "FinalComponents.dc.html",
+    "FinalComponentsFlow.dc.html",
+    "V3Views.dc.html",
+    "V3Search.dc.html",
+    "V3Side.dc.html",
+    "V3Navigate.dc.html"
+  ],
+  "pages": [
+    {
+      "id": "v2",
+      "name": "V2 mockups"
+    },
+    {
+      "id": "polish1",
+      "name": "Polish round 1"
+    },
+    {
+      "id": "final",
+      "name": "Final layout"
+    },
+    {
+      "id": "views3",
+      "name": "Views v3"
+    }
+  ],
+  "title": "Project Browser V2"
+}
