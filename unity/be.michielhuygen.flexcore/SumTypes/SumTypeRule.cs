@@ -36,8 +36,9 @@ namespace FlexCore.SumTypes
     /// <summary>
     /// Sum type stored side by side: a plain struct with its own kind field (an enum) and one field per variant, each named
     /// like the enum member it belongs to. Nothing overlaps, so variants may be managed (hold class references), unlike
-    /// SumTypeUnion and SumTypeCollectPartials. Enum members without a field (None, a retired kind) are allowed: their
-    /// dispatch case does nothing and returns default. Generates only the bodies of instance [SumDispatch] /
+    /// SumTypeUnion and SumTypeCollectPartials. An enum member without a field goes to the default case like a union's
+    /// None: it logs "Unknown kind", so give every member that is dispatched a field (an empty variant struct for "no
+    /// order"). Generates only the bodies of instance [SumDispatch] /
     /// [SumSwitchTemplate] partial methods: the struct keeps its own enum, layout, ToString and Equals, so a savegamed
     /// struct can adopt it without changing its data.
     /// </summary>
@@ -123,14 +124,13 @@ namespace FlexCore.SumTypes.Rules
         }
 
         // How a dispatch switch names its kinds. Collect and union: the generated Types, switched on Type (instance) or on
-        // the kind parameter (static). Tagged: the struct's own enum and kind field, plus the enum members without a field.
+        // the kind parameter (static). Tagged: the struct's own enum and kind field.
         struct KindSpace
         {
             public string Prefix;            // the enum a case label qualifies with: Types, or the tagged enum's full name
             public string InstanceSwitchOn;  // the field an instance dispatch switches on
             public bool HasFields;           // union and tagged: variants are fields, so instance dispatch and {FIELD} exist
             public bool InstanceOnly;        // tagged: there is no generated Types for a static dispatch to take
-            public List<string> Fieldless;   // tagged: enum members without a variant field, their case does nothing
         }
 
         // What a dispatch passes on: its name, the switch variable, the data pointer (Pointer only), the parameters after those.
@@ -266,7 +266,8 @@ namespace FlexCore.SumTypes.Rules
                 }
 
                 // Variants are the fields whose type implements the interface, each named like an enum member. Managed
-                // variants are fine: nothing overlaps. Enum order is the case order; members without a field do nothing.
+                // variants are fine: nothing overlaps. Enum order is the case order; a member without a field goes to the
+                // default case and logs, like a union's None.
                 var members = kindField.Type.GetFields().Where(f => f.IsStatic).Select(f => f.Name).ToList();
                 var variantFields = fields.Where(f => f != kindField && Implements(f.Type, iface.FullyQualifiedName)).ToList();
                 var ok = true;
@@ -296,7 +297,6 @@ namespace FlexCore.SumTypes.Rules
                     InstanceSwitchOn = kindField.Name,
                     HasFields = true,
                     InstanceOnly = true,
-                    Fieldless = members.Where(m => variantFields.All(f => f.Name != m)).ToList(),
                 });
             }
         }
@@ -457,7 +457,6 @@ namespace FlexCore.SumTypes.Rules
                 InstanceSwitchOn = "Type",
                 HasFields = isUnion,
                 InstanceOnly = false,
-                Fieldless = new List<string>(),
             });
 
             sb.AppendLine("}");
@@ -571,15 +570,6 @@ namespace FlexCore.SumTypes.Rules
                 {
                     // Braces: each case is its own scope, so a template may declare locals.
                     sb.AppendLine($"            case {kinds.Prefix}.{v.Name}: {{ {Stamp(template, call, v, kinds.HasFields)} }}");
-                }
-                if (kinds.Fieldless.Count > 0)
-                {
-                    // Kinds without a variant field (tagged only): nothing to dispatch to.
-                    foreach (var f in kinds.Fieldless)
-                        sb.AppendLine($"            case {kinds.Prefix}.{f}:");
-                    foreach (var p in call.Rest.Where(p => p.PassingKind == ParameterPassingKind.Out))
-                        sb.AppendLine($"                {p.Name} = default;");
-                    sb.AppendLine(isVoid ? "                return;" : "                return default;");
                 }
                 sb.AppendLine("            default:");
                 foreach (var p in call.Rest.Where(p => p.PassingKind == ParameterPassingKind.Out))

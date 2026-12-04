@@ -6,11 +6,13 @@ using Unity.Collections.LowLevel.Unsafe;
 namespace FlexCore.SumTypes.Examples
 {
     /// <summary>
-    /// Both sum type kinds of SumTypeRule. Orders: a union, the variant stored inline, kind order = field order.
+    /// All three sum type kinds of SumTypeRule. Orders: a union, the variant stored inline, kind order = field order.
     /// Commands: a collect, the variant stored elsewhere (kind + bytes in a buffer), kind order = sorted by full name.
+    /// Activities: a tagged struct, the variants side by side with the struct's own enum, for variants that hold class
+    /// references (a union or collect needs unmanaged variants) or a savegamed layout that must not change.
     /// Every dispatch is a partial method: [SumDispatch] takes the default case body, [SumSwitchTemplate] writes it out.
     /// </summary>
-    public partial class SumTypeUnified // partial: SumTypeRule reopens it to reach the nested Order and ICommand
+    public partial class SumTypeUnified // partial: SumTypeRule reopens it to reach the nested Order, ICommand and Activity
     {
         public static void OrdersExample()
         {
@@ -47,6 +49,22 @@ namespace FlexCore.SumTypes.Examples
                 // Priority added as a "static per type data value"
                 ICommand.GetPriority(type);
                 ICommand.Execute(type, reader.ReadNext(ICommand.GetSize(type)), new CommandContext());
+            }
+        }
+
+        public static void ActivitiesExample()
+        {
+            var activities = new[]
+            {
+                new Activity { Type = ActivityTypes.Follow, Follow = new FollowActivity { Leader = new Leader() } },
+                new Activity { Type = ActivityTypes.Wait, Wait = new WaitActivity { Seconds = 2 } },
+            };
+            var context = new ActivityContext { DeltaTime = 0.5f };
+            for (var i = 0; i < activities.Length; i++)
+            {
+                // By index, not foreach: Update changes the variant in place (WaitActivity counts down)
+                activities[i].Update(ref context);
+                var done = activities[i].IsDone(context);
             }
         }
 
@@ -162,6 +180,59 @@ namespace FlexCore.SumTypes.Examples
         {
             public bool Execute(CommandContext context) => true;
             public CommandPriority GetPriority() => CommandPriority.Low;
+        }
+
+        // ---- Activities: tagged ----
+
+        public class Leader { } // a class: an activity that holds one can't be a union or collect variant
+
+        public interface IActivity
+        {
+            void Update(ref ActivityContext context);
+            bool IsDone(ActivityContext context);
+        }
+
+        // The struct's own enum, written by hand: savegames and other code keep using it. None has no field: like a union's
+        // None, dispatching on it logs "Unknown kind". Give a kind that is dispatched a field, an empty struct if need be.
+        public enum ActivityTypes { None, Follow, Wait }
+
+        [SumTypeTagged(typeof(IActivity))] // KindField = "Type" is the default
+        public partial struct Activity
+        {
+            public ActivityTypes Type;
+            public FollowActivity Follow; // the field name is the enum member: that is the kind mapping
+            public WaitActivity Wait;
+
+            [SumDispatch] // switch (Type) { case ActivityTypes.Follow: Follow.Update(ref context); return; ... default: log, return; }
+            public partial void Update(ref ActivityContext context);
+
+            [SumDispatch] // switch (Type) { case ActivityTypes.Follow: return Follow.IsDone(context); ... default: log, return default; }
+            public partial bool IsDone(ActivityContext context);
+
+            // Custom: the same as IsDone, as a template. Instance only: a tagged struct has no Types for a static dispatch.
+            [SumSwitchTemplate("return {FIELD}.IsDone(context);")]
+            public partial bool IsDoneCustom(ActivityContext context);
+        }
+
+        public struct ActivityContext
+        {
+            public float DeltaTime;
+        }
+
+        public struct FollowActivity : IActivity
+        {
+            public Leader Leader;
+
+            public void Update(ref ActivityContext context) { }
+            public bool IsDone(ActivityContext context) => Leader == null;
+        }
+
+        public struct WaitActivity : IActivity
+        {
+            public float Seconds;
+
+            public void Update(ref ActivityContext context) => Seconds -= context.DeltaTime;
+            public bool IsDone(ActivityContext context) => Seconds <= 0;
         }
     }
 }
