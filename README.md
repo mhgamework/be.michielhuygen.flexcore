@@ -60,14 +60,14 @@ A Unity project (6000.3.3f1) whose manifest points at the packages in this repo 
 ## Using it from a game
 Pin a release tag in the game's `Packages/manifest.json`:
 ```
-"be.michielhuygen.flexcore": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore#vX.Y.Z",
-"be.michielhuygen.flexcore.generators": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore.generators#vX.Y.Z"
+"be.michielhuygen.flexcore": "https://github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore#vX.Y.Z",
+"be.michielhuygen.flexcore.generators": "https://github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.michielhuygen.flexcore.generators#vX.Y.Z"
 ```
 Optional, the project browser:
 ```
-"be.mhgamework.multibrowser": "git+ssh://git@github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.mhgamework.multibrowser#vX.Y.Z"
+"be.mhgamework.multibrowser": "https://github.com/mhgamework/be.michielhuygen.flexcore.git?path=/unity/be.mhgamework.multibrowser#vX.Y.Z"
 ```
-Unity fetches it with the `git` on PATH, so the machine's SSH key needs read access to this repo (CI agents too).
+Unity fetches it over HTTPS with the `git` on PATH. The repo is public, so no GitHub account or SSH key is needed (CI agents too). A `git+ssh://` URL would fail on any machine without a registered SSH key.
 
 Releases are `vX.Y.Z` tags, one tag for all packages, with `version` in each `package.json` to match. Upgrading a game is editing the `#tag`.
 
